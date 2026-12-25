@@ -1387,6 +1387,7 @@ body.mobile #app .main-area, body.mobile .main-area { padding: 14px 14px calc(76
 body.mobile #app .view { gap: 12px; }
 body.mobile .mob-only { display: initial !important; }
 body.mobile .desk-only { display: none !important; }
+body.mobile #mobileTopbar[hidden] { display: none !important; }
 body.mobile #mobileTopbar {
   display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center;
   height: var(--topbar-h); padding: 0 14px; margin: -14px -14px 0; width: calc(100% + 28px);
