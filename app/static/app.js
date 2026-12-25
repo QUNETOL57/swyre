@@ -80,7 +80,6 @@ function setViewLoading(view,on){
   el.setAttribute('aria-busy',on?'true':'false');
   if(!on&&state.view===view)redrawActiveView();
 }
-const TOPBAR_PERIODS=[['day','День'],['week','Неделя'],['month','Месяц'],['year','Год'],['all','Всё']];
 function syncAgoShort(iso){
   if(!iso)return state.xiaomi?.connected?'синк':'подключить';
   const diffMs=Date.now()-new Date(iso).getTime();
@@ -97,22 +96,14 @@ function currentTopbarReadiness(){
   return d&&d.score!=null?d:null;
 }
 function updateMobileTopbar(){
-  const brand=$('.topbar-brand'),back=$('#topbarBack'),backLabel=$('#topbarBackLabel'),host=$('#topbarAction');
+  const host=$('#topbarAction');
   if(!host)return;
-  const isWorkout=state.view==='workout';
-  const isSettingsSub=state.view==='settings'&&!!state.settingsCategory;
-  const showBack=isWorkout||isSettingsSub;
-  if(brand)brand.hidden=showBack;
-  if(back)back.hidden=!showBack;
-  if(backLabel&&showBack)backLabel.textContent=isWorkout?'Тренировки':'Настройки';
   if(state.view==='dashboard'){
     const r=currentTopbarReadiness();
     if(!r){host.innerHTML='';return}
     const score=Math.round(Number(r.score));
     const tone=r.tone||(score>=75?'good':score>=55?'warn':'bad');
-    const color=tone==='bad'?'var(--red)':tone==='warn'?'var(--amber)':'var(--cyan)';
-    const dash=Math.max(0,Math.min(100,score))/100*56.55;
-    host.innerHTML=`<button type="button" class="tb-ready-pill ${esc(tone)}" data-tb="recovery" aria-label="Готовность ${score} — открыть Состояние"><svg class="tb-ready-ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--border-strong)" stroke-width="2.6"/><circle cx="12" cy="12" r="9" fill="none" stroke="${color}" stroke-width="2.6" stroke-dasharray="${dash.toFixed(1)} 56.55" stroke-linecap="round" transform="rotate(-90 12 12)"/></svg><span>${score}</span><small>${esc(r.label||'—')}</small></button>`;
+    host.innerHTML=`<button type="button" class="tb-ready-pill ${esc(tone)}" data-tb="recovery" aria-label="Готовность ${score} — открыть Состояние"><span class="tb-ready-dot" aria-hidden="true"></span><b>${score}</b><span>${esc(r.label||'—')}</span></button>`;
     return;
   }
   if(state.view==='recovery'){
@@ -128,8 +119,9 @@ function updateMobileTopbar(){
     return;
   }
   if(state.view==='statistics'){
-    const label=(TOPBAR_PERIODS.find(([k])=>k===state.period)||[])[1]||'Всё';
-    host.innerHTML=`<button type="button" class="tb-ctx-pill" data-tb="period" aria-label="Переключить период статистики">${esc(label)} ▾</button>`;
+    const active=state.period&&state.period!=='all';
+    const open=$('#periods')?.classList.contains('is-open-mobile')||false;
+    host.innerHTML=`<button type="button" class="tb-icon-btn${open?' active':''}" data-tb="statsFilters" aria-label="Фильтр периода статистики" aria-expanded="${open?'true':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${active?'<span class="tb-icon-dot" aria-hidden="true"></span>':''}</button>`;
     return;
   }
   if(state.view==='compare'||(state.view==='settings'&&state.settingsCategory!=='profile')){
@@ -140,11 +132,6 @@ function updateMobileTopbar(){
   host.innerHTML='';
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('#topbarBack')){
-    if(state.view==='workout')changeView('workouts');
-    else if(state.view==='settings'&&state.settingsCategory)setSettingsCategory(null);
-    return;
-  }
   const tb=e.target.closest('[data-tb]');if(!tb)return;
   const act=tb.dataset.tb;
   if(act==='recovery')return changeView('recovery');
@@ -159,11 +146,10 @@ document.addEventListener('click',e=>{
     if(state.woFiltersOpen)window.scrollTo({top:0,behavior:'smooth'});
     return;
   }
-  if(act==='period'){
-    const idx=TOPBAR_PERIODS.findIndex(([k])=>k===state.period);
-    const next=TOPBAR_PERIODS[(idx+1)%TOPBAR_PERIODS.length][0];
-    const btn=$(`#periods [data-period="${next}"]`);
-    if(btn)btn.click();
+  if(act==='statsFilters'){
+    const p=$('#periods');
+    if(p){p.classList.toggle('is-open-mobile');p.scrollIntoView({behavior:'smooth',block:'nearest'})}
+    updateMobileTopbar();
     return;
   }
   if(act==='profile'){
