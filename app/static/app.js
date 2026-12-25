@@ -1740,16 +1740,17 @@ function renderWorkoutList(rows){
   const limit=Math.max(50,Number(state.woListLimit)||50),shown=rows.slice(0,limit),rest=rows.length-shown.length;
   const iconCls=cat=>cat==='strength'?'pink':cat==='swimming'?'cyan':cat==='snowboarding'?'blue':cat==='running'?'amber':cat==='tennis'?'lime':'purple';
   el.innerHTML=shown.map(w=>{
-    const cat=sportCat(w),src=(w.source==='opengym'||w.kind==='opengym'||w.gym)?'Open Gym':'Mi Fitness';
+    const cat=sportCat(w),systems=workoutSystems(w);
+    const srcBadges=systems.map(s=>s==='opengym'?'<span class="badge lime wo-src-badge">Open Gym</span>':'<span class="badge orange wo-src-badge">Mi Fitness</span>').join('');
     const dur=w.duration_s?`${Math.round(w.duration_s/60)} мин`:'';
-    const bits=[fmtDate(isoDate(w.start_ts)),timeFmt(w.start_ts),src,dur,swimStyle(w)].filter(Boolean).join(' · ');
+    const bits=[fmtDate(isoDate(w.start_ts)),timeFmt(w.start_ts),dur,swimStyle(w)].filter(Boolean).join(' · ');
     const cal=w.calories!=null?`<b>${fmt(Math.round(w.calories))} ккал</b>`:'<b>—</b>';
     let extra='';
     const gym=w.gym?bentoGymStats(w):null;
     if(gym&&gym.vol>0)extra=`${fmt(Math.round(gym.vol))} кг`;
     else if(w.distance_m>0)extra=w.distance_m>=1000?`${(w.distance_m/1000).toFixed(1).replace('.',',')} км`:`${Math.round(w.distance_m)} м`;
     else if(w.avg_hr)extra=`${Math.round(w.avg_hr)} уд/мин`;
-    return `<div class="workout-row list-row" data-id="${esc(w.id)}"><span class="row-icon ${iconCls(cat)}">${sportIcon(w.kind,w)}</span><span class="row-body"><b>${esc(workoutTitle(w))}</b><small>${esc(bits)}</small></span><span class="row-tail"><span>${cal}${extra?`<br>${esc(extra)}`:''}</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></div>`;
+    return `<div class="workout-row list-row" data-id="${esc(w.id)}"><span class="row-icon ${iconCls(cat)}">${sportIcon(w.kind,w)}</span><span class="row-body"><span class="wo-title-row"><b>${esc(workoutTitle(w))}</b>${srcBadges}</span><small>${esc(bits)}</small></span><span class="row-tail"><span>${cal}${extra?`<br>${esc(extra)}`:''}</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></div>`;
   }).join('')+(rest>0?`<div class="wo-more-wrap"><button class="btn" type="button" id="woMoreBtn">Показать ещё (${rest})</button></div>`:'');
   $$('.workout-row',el).forEach(row=>row.addEventListener('click',()=>openWorkout(row.dataset.id,true)));
   const more=$('#woMoreBtn',el);
