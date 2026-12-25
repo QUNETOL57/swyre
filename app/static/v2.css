@@ -299,11 +299,11 @@ details.filter-acc > summary::-webkit-details-marker { display: none; }
   background: var(--card-inner); border: 1px solid var(--border); color: var(--accent);
 }
 .row-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-.row-icon.cyan { color: var(--cyan); background: rgba(0,206,179,.09); border-color: rgba(0,206,179,.22); }
-.row-icon.blue { color: var(--blue); background: rgba(96,165,250,.09); border-color: rgba(96,165,250,.22); }
-.row-icon.pink { color: var(--accent); background: rgba(247,79,158,.10); border-color: rgba(247,79,158,.22); }
-.row-icon.amber { color: var(--amber); background: rgba(254,154,0,.09); border-color: rgba(254,154,0,.22); }
-.row-icon.orange { color: #ff8c3b; background: rgba(255,107,22,.10); border-color: rgba(255,107,22,.22); }
+.row-icon.cyan { color: var(--cyan); background: var(--card-inner); border-color: rgba(0,206,179,.22); }
+.row-icon.blue { color: var(--blue); background: var(--card-inner); border-color: rgba(96,165,250,.22); }
+.row-icon.pink { color: var(--accent); background: var(--card-inner); border-color: rgba(247,79,158,.22); }
+.row-icon.amber { color: var(--amber); background: var(--card-inner); border-color: rgba(254,154,0,.22); }
+.row-icon.orange { color: #ff8c3b; background: var(--card-inner); border-color: rgba(255,107,22,.22); }
 .row-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .row-body b { font-size: 13.5px; font-weight: 600; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-body small { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1267,13 +1267,13 @@ html { color-scheme: dark; }
 #app .workout-row:first-child { border-top: 0; }
 #app .row-icon, #app .sport-icon { width: 34px; height: 34px; border-radius: var(--r-sm); flex: none; display: grid; place-items: center; background: var(--card-inner); border: 1px solid var(--border); color: var(--accent); }
 #app .row-icon svg, #app .sport-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-#app .row-icon.cyan, #app .sport-icon.cat-swimming { color: var(--cyan); background: rgba(0,206,179,.09); border-color: rgba(0,206,179,.22); }
-#app .row-icon.blue { color: var(--blue); background: rgba(96,165,250,.09); border-color: rgba(96,165,250,.22); }
-#app .row-icon.pink, #app .sport-icon.cat-strength { color: var(--accent); background: rgba(247,79,158,.10); border-color: rgba(247,79,158,.22); }
-#app .row-icon.amber, #app .sport-icon.cat-running { color: var(--amber); background: rgba(254,154,0,.09); border-color: rgba(254,154,0,.22); }
-#app .row-icon.orange { color: #ff8c3b; background: rgba(255,107,22,.10); border-color: rgba(255,107,22,.22); }
-#app .row-icon.lime, #app .sport-icon.cat-tennis { color: var(--lime); background: rgba(155,231,0,.09); border-color: rgba(155,231,0,.22); }
-#app .row-icon.purple, #app .sport-icon.cat-cycling, #app .sport-icon.cat-walking { color: var(--purple); background: rgba(180,140,255,.09); border-color: rgba(180,140,255,.22); }
+#app .row-icon.cyan, #app .sport-icon.cat-swimming { color: var(--cyan); background: var(--card-inner); border-color: rgba(0,206,179,.22); }
+#app .row-icon.blue { color: var(--blue); background: var(--card-inner); border-color: rgba(96,165,250,.22); }
+#app .row-icon.pink, #app .sport-icon.cat-strength { color: var(--accent); background: var(--card-inner); border-color: rgba(247,79,158,.22); }
+#app .row-icon.amber, #app .sport-icon.cat-running { color: var(--amber); background: var(--card-inner); border-color: rgba(254,154,0,.22); }
+#app .row-icon.orange { color: #ff8c3b; background: var(--card-inner); border-color: rgba(255,107,22,.22); }
+#app .row-icon.lime, #app .sport-icon.cat-tennis { color: var(--lime); background: var(--card-inner); border-color: rgba(155,231,0,.22); }
+#app .row-icon.purple, #app .sport-icon.cat-cycling, #app .sport-icon.cat-walking { color: var(--purple); background: var(--card-inner); border-color: rgba(180,140,255,.22); }
 #app .row-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
 #app .row-body b { font-size: 13.5px; font-weight: 600; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #app .row-body small { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

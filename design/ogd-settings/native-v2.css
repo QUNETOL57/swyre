@@ -299,10 +299,10 @@ details.filter-acc > summary::-webkit-details-marker { display: none; }
   background: var(--card-inner); border: 1px solid var(--border); color: var(--accent);
 }
 .row-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-.row-icon.cyan { color: var(--cyan); background: rgba(0,206,179,.09); border-color: rgba(0,206,179,.22); }
-.row-icon.blue { color: var(--blue); background: rgba(96,165,250,.09); border-color: rgba(96,165,250,.22); }
-.row-icon.pink { color: var(--accent); background: rgba(247,79,158,.10); border-color: rgba(247,79,158,.22); }
-.row-icon.amber { color: var(--amber); background: rgba(254,154,0,.09); border-color: rgba(254,154,0,.22); }
+.row-icon.cyan { color: var(--cyan); background: var(--card-inner); border-color: rgba(0,206,179,.22); }
+.row-icon.blue { color: var(--blue); background: var(--card-inner); border-color: rgba(96,165,250,.22); }
+.row-icon.pink { color: var(--accent); background: var(--card-inner); border-color: rgba(247,79,158,.22); }
+.row-icon.amber { color: var(--amber); background: var(--card-inner); border-color: rgba(254,154,0,.22); }
 .row-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .row-body b { font-size: 13.5px; font-weight: 600; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-body small { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
