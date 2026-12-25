@@ -88,20 +88,19 @@ input[type=file]:focus-visible{outline:none;border-color:var(--pink);box-shadow:
   .main-area{margin:0;padding:0 13px calc(84px + env(safe-area-inset-bottom));max-width:none}
   .view{gap:12px}
   .view>*{min-width:0}
-  .topbar{height:auto;min-height:56px;gap:8px;margin-bottom:14px;padding:8px 0;flex-wrap:wrap}
-  .topbar-head{gap:9px;min-width:0}
+  .topbar{height:auto;min-height:56px;gap:8px;margin-bottom:14px;padding:calc(8px + env(safe-area-inset-top)) 0 8px;flex-wrap:nowrap;justify-content:space-between}
+  .topbar-head{gap:12px;min-width:0;width:100%;justify-content:space-between}
   .topbar-head>div{min-width:0}
   .topbar-brand{display:inline-flex;flex:none;align-items:center}
   .topbar-brand .brand-logo{--logo-size:19px;gap:2px}
   .topbar-brand .logo-caption{font-size:8px;color:var(--pink)}
-  .topbar-title{display:none}
-  .topbar-title h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-title{display:flex;align-items:center;min-width:0;margin-left:auto}
+  .topbar-title .breadcrumb{display:none}
+  .topbar-title h1{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .breadcrumb{font-size:9px}
   .tz-tag{display:none}
   .top-actions{gap:6px;flex:none;min-width:0;margin-left:auto}
   .top-actions .btn{font-size:11px;padding:8px 10px;min-height:38px}
-  #logout,#logoutMobile{display:inline-flex;align-items:center;min-height:38px;padding:8px 6px}
-  #logout{display:none}
   .toolbar{gap:10px;margin:0;flex-direction:column;align-items:stretch;min-width:0}
   .toolbar h2{font-size:20px}
   .toolbar>.pills{min-width:0;flex-wrap:wrap;overflow:visible;padding:4px}
@@ -137,17 +136,16 @@ input[type=file]:focus-visible{outline:none;border-color:var(--pink);box-shadow:
   .consent{align-items:flex-start}
   .consent .switch{flex:none;margin-top:2px}
   .settings-grid,.settings-hub{grid-template-columns:1fr}
-  .settings-grid .actions,.settings-detail .actions{flex-direction:column;align-items:stretch}
-  .settings-grid .actions .btn,.settings-detail .actions .btn{width:100%;min-height:42px}
+  .settings-grid .actions,.settings-detail .actions{flex-direction:column;align-items:stretch;gap:10px}
+  .settings-grid .actions .btn,.settings-detail .actions .btn{width:100%;min-height:44px}
+  .settings-detail .actions .text-btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:7px}
+  .settings-detail .actions .text-btn.danger-text{border-color:var(--status-bad-border);background:var(--status-bad-bg)}
   .actions{min-width:0}
   .actions .btn{min-height:40px}
   .btn{min-height:38px;padding:9px 13px}
   .btn.full{min-height:46px}
-  input:not([type=checkbox]){font-size:16px;min-height:46px;padding:11px 12px}
-  input[type=number]{font-size:13px}
-  select{font-size:13px;min-height:44px;padding:11px 12px}
+  input:not([type=checkbox]),input[type=number],input[type=search],select,.select{font-size:16px;min-height:44px;padding:10px 12px}
   label{font-size:12px}
-  .select{font-size:13px;min-height:44px}
   .dialog{
     position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;
     border-radius:16px 16px 0 0;border-bottom:0;
@@ -159,7 +157,7 @@ input[type=file]:focus-visible{outline:none;border-color:var(--pink);box-shadow:
   .detail-dialog{max-height:92vh;max-height:92dvh}
   .detail-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .detail-kpis div{padding:10px}
-  .toast{left:14px;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateY(16px);z-index:30}
+  .toast{left:14px;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateY(16px);z-index:40}
   .toast.show{transform:none}
   .auth-wrap{padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
   .auth-card{padding:22px 20px;border-radius:14px}
@@ -1148,8 +1146,25 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 }
 
 /* ---------- Sticky footer: всегда внизу контента или экрана ---------- */
-.main-area{display:flex;flex-direction:column;min-height:100vh}
+.main-area{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .main-area>footer{margin-top:auto;width:100%}
+body.sheet-open{overflow:hidden}
+.btn.danger-outline{background:var(--status-bad-bg);border-color:var(--status-bad-border);color:var(--status-bad-text)}
+.btn.danger-outline:hover{border-color:var(--red);color:var(--red)}
+.account-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:4px}
+.account-meta{display:flex;align-items:center;gap:11px;min-width:0}
+.account-meta b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-meta small{display:block}
+.confirm-dialog{width:min(100% - 24px,400px)}
+.confirm-body{display:grid;gap:10px}
+.confirm-body h2{margin:-2px 0 0}
+.confirm-body p{font-size:13px;line-height:1.45}
+@media(max-width:960px){
+  .account-row{flex-direction:column;align-items:stretch}
+  .account-row .btn{width:100%;min-height:44px}
+  .confirm-dialog .dialog-actions{flex-direction:column-reverse;gap:8px;margin-top:8px}
+  .confirm-dialog .dialog-actions .btn{width:100%;min-height:44px}
+}
 
 /* ---------- Настройки: категории и детальные разделы ---------- */
 .settings-back{min-height:34px;padding:7px 12px;white-space:nowrap}
@@ -1266,3 +1281,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
 /* Keep browser autofill in the dark palette */
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px var(--surface-hover) inset!important;box-shadow:0 0 0 1000px var(--surface-hover) inset!important;-webkit-text-fill-color:var(--foreground)!important;caret-color:var(--foreground);transition:background-color 5000s ease-in-out 0s}
+
+/* Mobile ergonomics overrides (placed last to win component cascade) */
+@media(max-width:960px){
+  .multi-select-menu input[type=search],.xiaomi-custom-days input,.day-nav input{font-size:16px;min-height:44px;padding:10px 12px}
+  .xiaomi-days-pills button{min-height:40px;padding:8px 9px}
+  .settings-back{min-height:42px;padding:9px 14px}
+  .day-nav .btn,.day-nav input{min-height:42px;height:42px;min-width:42px}
+  .rec-info-btn{width:28px;height:28px}
+  .rec-info-btn::after{content:"";position:absolute;inset:-8px}
+  #view-dashboard .bento-ready-tools .rec-info-btn{position:relative;width:28px;height:28px}
+  #view-dashboard .bento-ready-tools .rec-info-btn::after{content:"";position:absolute;inset:-8px}
+  .wo-info-btn{position:relative}
+  .wo-info-btn::after{content:"";position:absolute;inset:-8px}
+}
