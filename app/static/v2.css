@@ -427,7 +427,7 @@ body.compact-360 .day-nav .today-btn { padding: 0 9px; font-size: 11px; }
 .phase-bar > span { display: block; height: 100%; min-width: 2px; }
 .phase-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 10.5px; color: var(--muted); }
 .phase-legend span { display: inline-flex; align-items: center; gap: 5px; }
-.phase-legend i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+.phase-legend i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; flex: none; }
 
 .mini-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .mini-stat { background: var(--card-inner); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 10px; min-width: 0; }
@@ -1204,6 +1204,8 @@ html { color-scheme: dark; }
 #app .heatmap-wrap::-webkit-scrollbar-thumb { background: var(--subtle); border-radius: 99px; }
 #app .heatmap-wrap canvas { width: auto; height: auto; display: block; }
 #app .stats-row1 { align-items: stretch; }
+#app .stats-row1 > .card { grid-column: 1 / -1; }
+#app .heat-caption { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 10.5px; color: var(--muted); }
 #app .stats-bento3 { margin-top: 0; }
 #app .stats-desktop-extra { display: grid; gap: 12px; }
 #app .rec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -1241,7 +1243,7 @@ html { color-scheme: dark; }
 #app .filter-acc-body { padding: 12px 13px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
 #app .filter-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; width: 100%; }
 #app .filter-group { display: grid; gap: 6px; min-width: 0; }
-#app .filter-grow { flex: 1; }
+#app .filter-grow { flex: 0 1 280px; }
 #app .filter-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 #app .multi-select { position: relative; }
 #app .multi-select-toggle, #app .select { min-height: 36px; padding: 0 11px; border-radius: var(--r-sm); border: 1px solid var(--border-strong); background: var(--card-inner); color: var(--fg); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 140px; width: auto; }
@@ -1387,6 +1389,9 @@ body.mobile #app .main-area, body.mobile .main-area { padding: 14px 14px calc(76
 body.mobile #app .view { gap: 12px; }
 body.mobile .mob-only { display: initial !important; }
 body.mobile .desk-only { display: none !important; }
+body.mobile #app .segmented.mode-switch.mob-only { display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; }
+body.mobile #app .stats-mobile-controls.mob-only { display: grid !important; gap: 8px; }
+body.mobile #app .page-head.stats-day-head.mob-only { display: flex !important; }
 body.mobile #mobileTopbar[hidden] { display: none !important; }
 body.mobile #mobileTopbar {
   display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center;
@@ -1480,8 +1485,8 @@ body.mobile #app .notice { margin-top: 0; }
 #app .rec-info-btn svg{width:13px;height:13px;display:block;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 #app .rec-info-btn:hover,#app .rec-info-btn:focus-visible{color:var(--fg);border-color:var(--subtle);background:var(--surface-hover);outline:none}
 #app .rec-head-tools,#app .rec-kpi-tools{display:inline-flex;align-items:center;gap:5px;flex:none}
-#app .rec-mid-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#app .rec-mid-grid>.rec-hints-card,#app .rec-mid-grid>.rec-muscle-panel{grid-column:auto}
+#app .rec-mid-grid{grid-template-columns:1fr;gap:12px}
+#app .rec-mid-grid>.rec-hints-card,#app .rec-mid-grid>.rec-muscle-panel{grid-column:1 / -1}
 #app .rec-charts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #app .rec-chart-card .panel-head>div:first-child{flex:auto}
 #app .rec-chart-card .rec-info-btn{position:relative;top:auto;right:auto}

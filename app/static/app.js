@@ -687,10 +687,11 @@ function renderBentoSleep(day,weekDates,byDay,goals,rec){
   const badge=$('#bentoSleepBadge'),stages=$('#bentoSleepStages'),legend=$('#bentoSleepLegend');
   const setText=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
   if(!day||day.sleep_min==null){
-    if(badge)badge.textContent='нет данных';if(stages)stages.innerHTML='';if(legend)legend.innerHTML='';
+    if(badge){badge.textContent='нет данных';badge.className='badge'}if(stages)stages.innerHTML='';if(legend)legend.innerHTML='';
     ['bentoBedtime','bentoWakeTime','bentoSleepDebt','bentoSleepConsistency'].forEach(id=>setText(id,'—'));
     if($('#bentoSleepWeek'))$('#bentoSleepWeek').innerHTML='';if($('#bentoSleepWeekLabels'))$('#bentoSleepWeekLabels').innerHTML='';return;
   }
+  if(badge)badge.className='badge good dot';
   const sleep=Number(day.sleep_min),deep=Number(day.sleep_deep)||0,rem=Number(day.sleep_rem)||0,light=Math.max(0,sleep-deep-rem),total=deep+rem+light||1;
   const sleepNorm=effectiveSleepNorm(goals,rec);
   if(badge){badge.textContent=bentoHours(sleep);badge.className='badge good dot'}
@@ -3632,7 +3633,7 @@ function renderRecovery(){
       <div class="kpi"><div class="kpi-top"><span>ACWR</span><span class="rec-kpi-tools"><span class="badge ${acwrTone}">${acwrLabel}</span>${recInfoBtn('acwr')}</span></div><div class="kpi-val">${acwr??'—'}</div><div class="kpi-corridor"><div class="kpi-corridor-ok" style="left:30%;width:35%"></div><span class="kpi-corridor-pin" style="left:${acwrPin}%;background:${acwrTone==='bad'?'var(--red)':acwrTone==='warn'?'var(--amber)':'var(--cyan)'}"></span></div><div class="kpi-foot"><span class="muted">коридор 0.8–1.3 · скачок 1.5</span></div></div>
       <div class="kpi"><div class="kpi-top"><span>Монотонность</span><span class="rec-kpi-tools"><span class="badge ${monoTone}">${mono==null?'—':mono>2?'Высокая':'Норма'}</span>${recInfoBtn('monotony')}</span></div><div class="kpi-val">${mono??'—'}<small>/ ${s.strain!=null?Math.round(s.strain):'—'}</small></div><div class="track"><i style="width:${mono!=null?Math.min(100,mono/2.5*100):0}%;background:var(--purple)"></i></div><div class="kpi-foot"><span class="muted">Foster 1998 · порог &gt; 2.0</span></div></div>
       <div class="kpi"><div class="kpi-top"><span>Долг сна</span><span class="rec-kpi-tools"><span class="badge ${debtTone}">${debt>0?'−'+Math.round(debt)+' мин':'Нет'}</span>${recInfoBtn('sleepDebt')}</span></div><div class="kpi-val">${debt>0?'−'+Math.round(debt):'0'}<small>мин</small></div><div class="track"><i style="width:${Math.min(100,debt/180*100)}%;background:var(--amber)"></i></div><div class="kpi-foot"><span class="muted">${debt>0?`~${s.sleep_debt_recovery_days} ночи до погашения`:'Режим в норме'}${s.midpoint_sd_min!=null?` · сдвиг ±${s.midpoint_sd_min} мин`:''}</span></div></div>
-      <div class="kpi"><div class="kpi-top"><span>Ночной провал</span><span class="rec-kpi-tools"><span class="badge ${dipTone}">${dip!=null?dip+'%':'—'}</span>${recInfoBtn('nocturnalDip')}</span></div><div class="kpi-val">${s.sleep_min_hr!=null?Math.round(s.sleep_min_hr):'—'}<small>уд/мин мин.</small></div><div class="track"><i style="width:${dip!=null?Math.min(100,Math.max(10,dip/22*100)):0}%;background:var(--cyan)"></i></div><div class="kpi-foot"><span class="muted">норма 10–20% · SpO₂ ${s.spo2_avg!=null?s.spo2_avg.toFixed(1)+'%':'—'}</span></div></div>`;
+      <div class="kpi"><div class="kpi-top"><span>Ночной провал</span><span class="rec-kpi-tools"><span class="badge ${dipTone}">${dip!=null?dip+'%':'—'}</span>${recInfoBtn('nocturnalDip')}</span></div><div class="kpi-val">${s.sleep_min_hr!=null?Math.round(s.sleep_min_hr):'—'}<small>уд/мин</small></div><div class="track"><i style="width:${dip!=null?Math.min(100,Math.max(10,dip/22*100)):0}%;background:var(--cyan)"></i></div><div class="kpi-foot"><span class="muted">норма 10–20% · SpO₂ ${s.spo2_avg!=null?s.spo2_avg.toFixed(1)+'%':'—'}</span></div></div>`;
   }
 
   const hc=$('#recHintsCard');
