@@ -328,9 +328,10 @@ h3 { font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
   .topbar { height: auto; min-height: 56px; margin-bottom: 14px; padding: calc(8px + env(safe-area-inset-top)) 0 8px; flex-wrap: nowrap; justify-content: space-between; }
   .topbar-head { width: 100%; justify-content: space-between; gap: 12px; }
   .topbar-brand { display: inline-flex; flex: none; }
-  .topbar-title { display: flex; align-items: center; min-width: 0; margin-left: auto; }
-  .topbar-title .breadcrumb { display: none; }
-  .topbar-title h1 { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-title { display: none; }
+  .tb-actions { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+  .tb-sync-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-raised); color: var(--muted); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+  .tb-sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex: none; }
   .tz-tag { display: none; }
   .top-grid, .charts-grid, .settings-grid { grid-template-columns: 1fr; }
 }
