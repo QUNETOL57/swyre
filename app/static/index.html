@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/swyre-icon.svg?v=153">
   <link rel="stylesheet" href="/styles.css?v=153">
   <link rel="stylesheet" href="/extras.css?v=157">
-  <link rel="stylesheet" href="/v2.css?v=5">
+  <link rel="stylesheet" href="/v2.css?v=6">
 </head>
 <body>
 <main id="auth" class="auth-wrap" hidden>
@@ -302,28 +302,22 @@
       </section>
 
       <section class="view" id="view-workouts" hidden>
-        <div class="page-head" data-dc-id="page-head">
+        <div class="page-head wo-page-head" data-dc-id="page-head">
           <div class="page-head-left">
             <div class="eyebrow">История тренировок</div>
             <h1 class="page-title">Тренировки</h1>
             <div class="page-sub" id="woListSub">—</div>
           </div>
-          <div class="page-actions"><button class="filter-chip" id="woDayChip" type="button" hidden></button><span class="badge pink" id="woFiltersCount" hidden>0</span><button class="btn desk-only" id="woFiltersToggle" type="button" aria-expanded="false" hidden>Фильтры</button></div>
+          <div class="page-actions wo-page-actions"><button class="filter-chip" id="woDayChip" type="button" hidden></button><button class="btn btn-icon" id="woFiltersToggle" type="button" aria-label="Фильтры" title="Фильтры" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="btn-dot" id="woFiltersDot" hidden></span></button></div>
         </div>
-        <details class="filter-panel filter-acc" id="woFilterPanel" data-dc-id="filter-panel">
-          <summary>
-            <span class="filter-acc-left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><b>Фильтры</b><span class="filter-acc-summary" id="woFilterSummary">Год · Все виды спорта</span></span>
-            <span class="filter-acc-right"><span class="ex-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></span>
-          </summary>
-          <div class="filter-acc-body">
-            <div class="filter-row">
-              <div class="filter-group"><span class="filter-label">Период</span><div class="multi-select" id="woPeriodSelect"><button class="multi-select-toggle" id="woPeriodToggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span id="woPeriodSummary">Год</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="multi-select-menu" id="woPeriodMenu" hidden><div class="multi-select-options" id="woPeriodOptions"></div></div></div></div>
-              <div class="filter-group filter-grow"><span class="filter-label">Вид спорта</span><div class="multi-select" id="woSportSelect"><button class="multi-select-toggle" id="woSportToggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span id="woSportSummary">Все виды спорта</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="multi-select-menu" id="woSportMenu" hidden><input id="woSportSearch" type="search" placeholder="Поиск вида спорта" autocomplete="off"><div class="multi-select-options" id="woSportOptions"></div></div></div></div>
-              <div class="filter-group"><span class="filter-label">Система</span><div class="system-tags" id="woSystemFilters"></div></div>
-              <button class="btn" id="woFiltersReset" type="button">Сбросить</button>
-            </div>
+        <div class="filter-panel" id="woFilterPanel" data-dc-id="filter-panel" hidden>
+          <div class="filter-row">
+            <div class="filter-group"><span class="filter-label">Период</span><div class="multi-select" id="woPeriodSelect"><button class="multi-select-toggle" id="woPeriodToggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span id="woPeriodSummary">Год</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="multi-select-menu" id="woPeriodMenu" hidden><div class="multi-select-options" id="woPeriodOptions"></div></div></div></div>
+            <div class="filter-group filter-grow"><span class="filter-label">Вид спорта</span><div class="multi-select" id="woSportSelect"><button class="multi-select-toggle" id="woSportToggle" type="button" aria-expanded="false" aria-haspopup="listbox"><span id="woSportSummary">Все виды спорта</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="multi-select-menu" id="woSportMenu" hidden><input id="woSportSearch" type="search" placeholder="Поиск вида спорта" autocomplete="off"><div class="multi-select-options" id="woSportOptions"></div></div></div></div>
+            <div class="filter-group"><span class="filter-label">Система</span><div class="system-tags" id="woSystemFilters"></div></div>
+            <div class="filter-group filter-actions"><button class="btn" id="woFiltersReset" type="button">Сбросить</button></div>
           </div>
-        </details>
+        </div>
         <div class="grid cols-main-side wo-layout">
           <article class="card wo-list-card" id="woListCard">
             <div id="workoutList" class="workout-list"></div>
@@ -484,6 +478,6 @@
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
   <script src="/body-geometry.js?v=149" defer></script>
-  <script src="/app.js?v=155" defer></script>
+  <script src="/app.js?v=156" defer></script>
 </body>
 </html>

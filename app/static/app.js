@@ -1717,10 +1717,11 @@ function renderWorkoutFilters(){
   const systemEl=$('#woSystemFilters');
   if(systemEl)systemEl.innerHTML=WO_FILTER_SYSTEMS.map(([key,label])=>`<button type="button" class="system-tag${state.woSystems.includes(key)?' active':''}" data-system="${key}">${label}</button>`).join('');
   const panel=$('#woFilterPanel');
-  if(panel){const isMob=window.innerWidth<=960;if(!state._woDetailsInit){panel.open=!isMob;state._woDetailsInit=true}if(!isMob)panel.open=true}
-  const fsum=$('#woFilterSummary');if(fsum){const pLbl=(WO_PERIODS.find(([k])=>k===state.woPeriod)||[])[1]||'Год';const sLbl=summary?.textContent||'Все виды спорта';const sysLbl=state.woSystems.length?state.woSystems.map(k=>(WO_FILTER_SYSTEMS.find(([kk])=>kk===k)||[])[1]).filter(Boolean).join(', '):'';fsum.textContent=[pLbl,sLbl,sysLbl].filter(Boolean).join(' · ')}
+  if(panel)panel.hidden=!state.woFiltersOpen;
+  const activeCount=state.woSports.length+state.woSystems.length+(state.woPeriod!=='year'?1:0)+(state.woDay?1:0);
+  const fdot=$('#woFiltersDot');if(fdot)fdot.hidden=activeCount===0;
   const toggle=$('#woFiltersToggle');
-  if(toggle){toggle.classList.toggle('active',state.woFiltersOpen);toggle.setAttribute('aria-expanded',state.woFiltersOpen?'true':'false')}
+  if(toggle){toggle.classList.toggle('active',state.woFiltersOpen||activeCount>0);toggle.setAttribute('aria-expanded',state.woFiltersOpen?'true':'false')}
   const periodSummary=$('#woPeriodSummary');
   if(periodSummary)periodSummary.textContent=(WO_PERIODS.find(([key])=>key===state.woPeriod)||[])[1]||'Год';
   const periodToggle=$('#woPeriodToggle');if(periodToggle)periodToggle.setAttribute('aria-expanded',state.woPeriodMenuOpen?'true':'false');
