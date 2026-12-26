@@ -780,7 +780,7 @@ body.mobile .kpi-val { font-size: 20px; }
 body.mobile .kpi-val small { font-size: 10.5px; margin-left: 2px; }
 body.mobile .kpi-foot { font-size: 10.5px; gap: 5px; min-width: 0; }
 body.mobile .kpi-foot .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-body.mobile .kpi .badge { font-size: 9.5px; padding: 1.5px 5.5px; }
+body.mobile .kpi .badge { font-size: 10.5px; padding: 3px 8px; }
 body.mobile .rec-info-btn { width: 20px; height: 20px; }
 body.mobile .rec-info-btn svg { width: 12px; height: 12px; }
 body.mobile .cols-4 > .kpi:nth-child(odd) .rec-tip-pop,
@@ -1443,7 +1443,7 @@ body.mobile #app .kpi-top > span:first-child { min-width: 0; overflow: hidden; t
 body.mobile #app .kpi-val { font-size: 20px; }
 body.mobile #app .kpi-val small { font-size: 10.5px; margin-left: 2px; }
 body.mobile #app .kpi-foot { font-size: 10.5px; gap: 5px; min-width: 0; }
-body.mobile #app .kpi .badge { font-size: 9.5px; padding: 1.5px 5.5px; }
+body.mobile #app .kpi .badge { font-size: 10.5px; padding: 3px 8px; }
 body.mobile #app .kpi .kpi-spark-row { display: none; }
 body.mobile #app .dash-bottom { display: none !important; }
 body.mobile #app .dash-readiness { padding: 14px; }
@@ -1573,7 +1573,7 @@ body.mobile #app #view-workout .page-title{font-size:22px}
 body.mobile #app #view-workout .page-head.compact{flex-direction:column;align-items:stretch;gap:8px}
 body.mobile #app #view-workout .page-actions{width:100%;justify-content:flex-start}
 body.mobile #app .kpi-top{font-size:10.5px}
-body.mobile #app .kpi-top>.badge,body.mobile #app .kpi-top>.rec-kpi-tools>.badge{font-size:9px;padding:1px 5px}
+body.mobile #app .kpi-top>.badge,body.mobile #app .kpi-top>.rec-kpi-tools>.badge{font-size:10.5px;padding:3px 8px}
 
 body.mobile #app .wo-hr-ex-item{white-space:normal;max-width:100%;min-width:0}
 body.mobile #app .wo-hr-ex-item small{white-space:nowrap}
