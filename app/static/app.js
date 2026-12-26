@@ -1150,7 +1150,6 @@ function renderSteps(rows){
 }
 
 function renderHeatmap(){
-  renderHeatmapTo('heatmapStepsChart','steps');
   renderHeatmapTo('heatmapWorkoutsChart','workouts');
 }
 
@@ -1512,7 +1511,6 @@ function renderAnalytics(){
   renderRecords(rows,wos);
   const jobs=[
     ['activityChart',()=>renderSteps(rows)],
-    ['heatmapStepsChart',()=>renderHeatmapTo('heatmapStepsChart','steps')],
     ['heatmapWorkoutsChart',()=>renderHeatmapTo('heatmapWorkoutsChart','workouts')],
     ['weekdayChart',()=>renderWeekday(rows,wos)],
     ['monthlyWorkoutsChart',()=>renderMonthlyWorkouts()],
