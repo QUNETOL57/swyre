@@ -606,7 +606,7 @@ function renderDailyDashboard(){
   const todayIso=isoDate(Math.floor(Date.now()/1000)),currentDate=latestKnownDate(),todayBtn=$('#dayToday');
   if(todayBtn){todayBtn.disabled=date===currentDate;todayBtn.title=date===currentDate?'Вы на текущем дне':(todayIso===currentDate?'Вернуться к текущему дню':'Вернуться к последнему дню с данными')}
   $('#dailyCaption').textContent=day?`${bentoDateLong(date)} · Mi Fitness + Open Gym`:'За эту дату данных нет';
-  const hmDate=$('#homeMetaDate');if(hmDate)hmDate.textContent=bentoDateLong(date).replace(/^./,c=>c.toUpperCase());
+  const hmDate=$('#homeMetaDate');if(hmDate)hmDate.textContent=bentoDateLong(date);
   const hmSync=$('#homeMetaSync');if(hmSync){const x=state.xiaomi||{};hmSync.textContent=x.syncing?'Синхронизация…':(x.connected?`Синхр. ${syncAgoShort(x.last_sync_at)} назад`:'Mi Fitness не подключён')}
   if(state.statsMode==='day')renderStatsDay(false);
   const goals=state.user?.goals||{};
