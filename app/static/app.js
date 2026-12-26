@@ -1150,6 +1150,12 @@ function renderSteps(rows){
 }
 
 function renderHeatmap(){
+  renderHeatmapTo('heatmapStepsChart','steps');
+  renderHeatmapTo('heatmapWorkoutsChart','workouts');
+}
+
+function renderHeatmapTo(canvasId,mode){
+  const canvasEl=document.getElementById(canvasId);if(!canvasEl)return;
   const daily=state.heatDaily.length?state.heatDaily:state.daily;
   const wos=state.heatWorkouts.length?state.heatWorkouts:(state.allWorkouts??state.workouts);
   const lastIso=daily.at(-1)?.date||isoDate(Math.floor(Date.now()/1000));
@@ -1166,9 +1172,8 @@ function renderHeatmap(){
   const size=14;
   const gridW=left+cols*(size+gap)-gap;
   const canvasW=gridW+4;
-  const canvasEl=$('#heatmapChart');if(!canvasEl)return;
   canvasEl.style.height=Math.round(top+7*(size+gap)+4)+'px';
-  const d=setupCanvas('heatmapChart',canvasW);if(!d)return;
+  const d=setupCanvas(canvasId,canvasW);if(!d)return;
   const{ctx}=d,pal=palette();
   const labelSize=Math.max(7.5,Math.min(9.5,size));
   const byDay=new Map(daily.map(r=>[r.date,r])),woByDay=new Map();
@@ -1181,7 +1186,7 @@ function renderHeatmap(){
     if(c.row===0&&c.d.getUTCMonth()!==lastMonth){lastMonth=c.d.getUTCMonth();ctx.fillStyle=pal.muted;ctx.fillText(MONTHS[lastMonth],left+c.col*(size+gap),10)}
     const x=left+c.col*(size+gap),y=top+c.row*(size+gap);
     let alpha=0.08,color=pal.muted;
-    if(state.hm==='steps'){
+    if(mode==='steps'){
       const s=byDay.get(c.iso)?.steps||0;
       if(s>0){color=pal.c1;alpha=s>=10000?1:s>=7500?0.72:s>=5000?0.48:0.3}
     }else{
@@ -1201,8 +1206,8 @@ function renderHeatmap(){
     if(!cell){clearActiveChart(canvas);return false}
     const dr=byDay.get(cell.iso),ws=woByDay.get(cell.iso)||[];
     const lines=[fmtDate(cell.iso)];
-    if(dr?.steps!=null)lines.push(`Шаги: ${fmt(dr.steps)}`);
-    if(ws.length)lines.push('Тренировки: '+ws.map(w=>`${workoutTitle(w)} (${Math.round((w.duration_s||0)/60)} мин)`).join(', '));
+    if(mode==='steps'&&dr?.steps!=null)lines.push(`Шаги: ${fmt(dr.steps)}`);
+    if(mode==='workouts'&&ws.length)lines.push('Тренировки: '+ws.map(w=>`${workoutTitle(w)} (${Math.round((w.duration_s||0)/60)} мин)`).join(', '));
     if(lines.length===1)lines.push('Нет данных');
     const gridW=cols*(size+gap)-gap,gridH=7*(size+gap)-gap;
     const gx=left+col*(size+gap)+size/2,gy=top+row*(size+gap)+size/2;
@@ -3823,7 +3828,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#sdNext')){const rows=state.heatDaily.length?state.heatDaily:state.daily;const av=rows.map(r=>r.date).filter(Boolean).sort();const idx=av.indexOf(state.statsDayDate);if(idx>=0&&idx<av.length-1){state.statsDayDate=av[idx+1];state.selectedDate=state.statsDayDate;renderStatsDay(true)}return}
   if(e.target.closest('#sdToday')){const d=latestKnownDate();if(d){state.statsDayDate=d;state.selectedDate=d;renderStatsDay(true)}return}
 });
-window.addEventListener('resize',()=>{syncBodyMode();updateMobileTopbar();if(state.view==='workout'&&state.activeWorkout)renderWorkoutPage(state.activeWorkout);scheduleViewRedraw(150)});window.addEventListener('orientationchange',()=>{syncBodyMode();updateMobileTopbar();scheduleViewRedraw(220)});$('#hmPills').addEventListener('click',e=>{const btn=e.target.closest('button[data-hm]');if(!btn)return;state.hm=btn.dataset.hm;$$('#hmPills button').forEach(b=>b.classList.toggle('active',b===btn));renderHeatmap()});
+window.addEventListener('resize',()=>{syncBodyMode();updateMobileTopbar();if(state.view==='workout'&&state.activeWorkout)renderWorkoutPage(state.activeWorkout);scheduleViewRedraw(150)});window.addEventListener('orientationchange',()=>{syncBodyMode();updateMobileTopbar();scheduleViewRedraw(220)});$('#hmPills')?.addEventListener('click',e=>{const btn=e.target.closest('button[data-hm]');if(!btn)return;state.hm=btn.dataset.hm;$$('#hmPills button').forEach(b=>b.classList.toggle('active',b===btn));renderHeatmap()});
 document.addEventListener('click',e=>{let changed=false;if(state.woSportMenuOpen&&!e.target.closest('#woSportSelect')){state.woSportMenuOpen=false;changed=true}if(state.woPeriodMenuOpen&&!e.target.closest('#woPeriodSelect')){state.woPeriodMenuOpen=false;changed=true}if(changed)renderWorkoutFilters()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(state.woSportMenuOpen||state.woPeriodMenuOpen)){state.woSportMenuOpen=false;state.woPeriodMenuOpen=false;renderWorkoutFilters()}});
 document.addEventListener('click',e=>{const open=e.target.closest('.bento-wo-open');if(open){e.preventDefault();openWorkout(open.dataset.id,true)}});

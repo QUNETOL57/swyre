@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/swyre-icon.svg?v=153">
   <link rel="stylesheet" href="/styles.css?v=153">
   <link rel="stylesheet" href="/extras.css?v=157">
-  <link rel="stylesheet" href="/v2.css?v=10">
+  <link rel="stylesheet" href="/v2.css?v=11">
 </head>
 <body>
 <main id="auth" class="auth-wrap" hidden>
@@ -241,8 +241,13 @@
               <div class="phase-legend"><span><i style="background:var(--cyan)"></i>≥ 10k</span><span><i style="background:var(--amber)"></i>Среднее 14 дн.</span><span><i style="background:var(--lime)"></i>Цель</span><span><i style="background:var(--accent)"></i>Сегодня</span></div>
             </div>
             <div class="card">
-              <div class="card-head"><div><div class="card-title">Календарь за 12 месяцев</div><div class="card-sub">Активность по дням</div></div><span class="badge">12 месяцев</span><div class="segmented mob-only" id="hmPills"><button data-hm="steps" class="active">Шаги</button><button data-hm="workouts">Тренировки</button></div></div>
-              <div class="heatmap-wrap"><canvas id="heatmapChart"></canvas></div>
+              <div class="card-head"><div><div class="card-title">Календарь шагов</div><div class="card-sub">Активность по дням за 12 месяцев</div></div><span class="badge">12 месяцев</span></div>
+              <div class="heatmap-wrap"><canvas id="heatmapStepsChart"></canvas></div>
+              <div class="heat-caption"><span>меньше</span><span class="heat-legend-scale accent" aria-hidden="true"><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></span><span>больше</span></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><div class="card-title">Календарь тренировок</div><div class="card-sub">Длительность занятий по дням за 12 месяцев</div></div><span class="badge">12 месяцев</span></div>
+              <div class="heatmap-wrap"><canvas id="heatmapWorkoutsChart"></canvas></div>
               <div class="heat-caption"><span>меньше</span><span class="heat-legend-scale accent" aria-hidden="true"><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></span><span>больше</span></div>
             </div>
           </div>
@@ -251,7 +256,7 @@
             <div class="card"><div class="card-head"><div><div class="card-title">Пульсовые зоны</div><div class="card-sub">Время по зонам, часы</div></div><span class="badge pink" id="statsZonesBadge">—</span></div><div id="statsZonesSummary"></div></div>
             <div class="card"><div class="card-head"><div><div class="card-title">Сон: фазы и длительность</div><div class="card-sub">Средние за период</div></div><span class="badge good dot" id="statsSleepBadge">—</span></div><div id="statsSleepSummary"></div></div>
           </div>
-          <div class="stats-desktop-extra desk-only">
+          <div class="stats-desktop-extra">
             <div class="grid cols-2">
               <div class="card"><div class="card-head"><div><div class="card-title">Профиль недели (Пн–Вс)</div><div class="card-sub">Средние шаги и тренировки по дням недели</div></div></div><div class="chart-box short"><canvas id="weekdayChart"></canvas></div></div>
               <div class="card"><div class="card-head"><div><div class="card-title">Сравнение тренировок</div><div class="card-sub">Топ-6 самых частых видов за период</div></div><span class="unit" id="sportSub"></span></div><div id="sportBreakdown" class="sport-breakdown"></div></div>
@@ -478,6 +483,6 @@
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
   <script src="/body-geometry.js?v=149" defer></script>
-  <script src="/app.js?v=158" defer></script>
+  <script src="/app.js?v=159" defer></script>
 </body>
 </html>

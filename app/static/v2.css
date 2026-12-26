@@ -1224,18 +1224,22 @@ html { color-scheme: dark; }
 #app .stats-row1 > .card { grid-column: 1 / -1; }
 #app .heat-caption { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 10.5px; color: var(--muted); }
 #app .stats-bento3 { margin-top: 0; }
-#app .stats-desktop-extra { display: grid; gap: 12px; }
+#app .stats-desktop-extra { display: grid; gap: 16px; }
+body.mobile #app .stats-desktop-extra { gap: 12px; }
+body.mobile #app .stats-desktop-extra .grid.cols-2 { grid-template-columns: 1fr; }
 #app .rec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 #app .rec { background: var(--card-inner); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 10px; }
 #app .sport-breakdown { display: grid; gap: 13px; }
 #app .sport-row { display: grid; grid-template-columns: minmax(80px,145px) minmax(50px,1fr) auto; align-items: center; gap: 12px; font-size: 12px; }
 #app .sport-track { height: 8px; background: var(--surface); border-radius: 99px; overflow: hidden; }
 #app .sport-track i { display: block; height: 100%; border-radius: inherit; }
-#app .segmented.mode-switch { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
-#app .segmented.mode-switch button { text-align: center; padding: 7px 10px; border-radius: var(--r-xs); font-size: 12px; font-weight: 650; }
+#app #statsOverview { display: grid; gap: 16px; align-content: start; min-width: 0; }
+body.mobile #app #statsOverview { gap: 12px; }
+#app .segmented.mode-switch { width: 100%; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; }
+#app .segmented.mode-switch button { text-align: center; height: 32px; padding: 0 10px; border-radius: var(--r-xs); font-size: 12px; font-weight: 650; }
 #app .stats-mobile-controls { display: grid; gap: 8px; }
-#app .stats-mobile-controls .segmented { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); width: 100%; }
-#app .stats-mobile-controls .segmented button { text-align: center; padding: 6px 4px; }
+#app .stats-mobile-controls .segmented { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); width: 100%; padding: 3px; }
+#app .stats-mobile-controls .segmented button { text-align: center; height: 32px; padding: 0 6px; font-size: 12px; font-weight: 600; }
 #app .week-strip { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 6px; }
 #app .week-day { display: grid; place-items: center; gap: 2px; padding: 6px 0; border-radius: var(--r-sm); font-variant-numeric: tabular-nums; color: var(--muted); background: none; border: 0; }
 #app .week-day span { font-size: 9.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
