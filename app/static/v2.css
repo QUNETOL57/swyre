@@ -1520,7 +1520,6 @@ body.mobile #app .notice { margin-top: 0; }
 #app .rec-charts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #app .rec-chart-card .panel-head>div:first-child{flex:auto}
 #app .rec-chart-card .rec-info-btn{position:relative;top:auto;right:auto}
-#app .stats-desktop-extra{display:none!important}
 #app #statsDay[hidden]{display:none!important}
 #app .kpi-foot-mobile{display:none}
 #app .dash-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
