@@ -1481,12 +1481,9 @@ body.mobile #app .rec-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)
 body.mobile #app .muscle-layout { grid-template-columns: 1fr; gap: 12px; }
 body.mobile #app .bm-v { height: 190px; }
 body.mobile #app .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-body.mobile #app .stats-desktop-extra { display: none !important; }
 body.mobile #app .stats-row1 { grid-template-columns: 1fr; }
-body.mobile #app .stats-bento3 { display: none !important; }
-body.mobile #app .stats-records-card { display: none !important; }
-body.mobile #app .stats-row1 .card:first-child { order: 1; }
-body.mobile #app .stats-row1 .card:last-child { order: 2; }
+body.mobile #app .stats-bento3 { grid-template-columns: 1fr; }
+body.mobile #app .rec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 body.mobile #app .page-head .segmented.mode-switch { width: 100%; }
 body.mobile #app .stats-mobile-controls { display: block; }
 body.mobile #app #statsOverview .kpis { display: grid !important; }

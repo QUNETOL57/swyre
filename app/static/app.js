@@ -1512,7 +1512,8 @@ function renderAnalytics(){
   renderRecords(rows,wos);
   const jobs=[
     ['activityChart',()=>renderSteps(rows)],
-    ['heatmapChart',()=>renderHeatmap()],
+    ['heatmapStepsChart',()=>renderHeatmapTo('heatmapStepsChart','steps')],
+    ['heatmapWorkoutsChart',()=>renderHeatmapTo('heatmapWorkoutsChart','workouts')],
     ['weekdayChart',()=>renderWeekday(rows,wos)],
     ['monthlyWorkoutsChart',()=>renderMonthlyWorkouts()],
     ['statsZonesSummary',()=>renderZonesSummary(wos)],
