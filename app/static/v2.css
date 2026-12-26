@@ -1253,10 +1253,12 @@ body.mobile #app #statsOverview { gap: 12px; }
 /* workouts */
 #app .wo-page-head { flex-direction: row !important; align-items: flex-end !important; justify-content: space-between; }
 #app .wo-page-actions { width: auto !important; flex: none; display: inline-flex; align-items: center; gap: 8px; }
-#app #woFiltersToggle { width: 34px; height: 34px; min-width: 34px; min-height: 34px; flex: 0 0 34px; padding: 0; border-radius: var(--r-sm); display: inline-flex; align-items: center; justify-content: center; position: relative; background: var(--card); border: 1px solid var(--border-strong); color: var(--fg); }
-#app #woFiltersToggle svg { width: 16px; height: 16px; display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#app #woFiltersToggle.active { border-color: var(--accent); color: var(--accent); background: var(--card-inner); }
-#app #woFiltersDot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+#app #woFiltersToggle, #app .filter-icon-btn { width: 34px; height: 34px; min-width: 34px; min-height: 34px; flex: 0 0 34px; padding: 0; border-radius: var(--r-sm); display: inline-flex; align-items: center; justify-content: center; position: relative; background: var(--card); border: 1px solid var(--border-strong); color: var(--fg); }
+#app #woFiltersToggle svg, #app .filter-icon-btn svg { width: 16px; height: 16px; display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#app #woFiltersToggle.active, #app .filter-icon-btn.active { border-color: var(--accent); color: var(--accent); background: var(--card-inner); }
+#app #woFiltersDot, #app #recFilterDot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+#app #recFilterPanel .day-nav { width: 100%; display: flex; }
+#app #recFilterPanel .day-date { flex: 1; min-width: 0; }
 #app .filter-panel[hidden] { display: none !important; }
 #app .filter-panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px 16px; display: block; overflow: visible; }
 #app .filter-row { display: grid; grid-template-columns: minmax(120px, 160px) minmax(180px, 1fr) auto auto; align-items: end; gap: 12px 14px; width: 100%; }

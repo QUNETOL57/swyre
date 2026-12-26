@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/swyre-icon.svg?v=153">
   <link rel="stylesheet" href="/styles.css?v=153">
   <link rel="stylesheet" href="/extras.css?v=157">
-  <link rel="stylesheet" href="/v2.css?v=14">
+  <link rel="stylesheet" href="/v2.css?v=15">
 </head>
 <body>
 <main id="auth" class="auth-wrap" hidden>
@@ -124,19 +124,22 @@
       </section>
 
       <section class="view" id="view-recovery" hidden>
-        <div class="page-head" data-dc-id="page-head">
+        <div class="page-head wo-page-head" data-dc-id="page-head">
           <div class="page-head-left">
             <div class="eyebrow">Здоровье</div>
             <h1 class="page-title">Состояние</h1>
             <div class="page-sub" id="recCaption">—</div>
           </div>
-          <div class="page-actions">
-            <div class="day-nav" data-dc-id="day-nav">
-              <button class="btn day-arrow" id="recDayPrev" type="button" aria-label="Предыдущий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-              <input class="day-date" id="recDayPicker" type="date" aria-label="Выбрать дату">
-              <button class="btn day-arrow" id="recDayNext" type="button" aria-label="Следующий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-              <button class="btn today-btn" id="recDayToday" type="button">Сегодня</button>
-            </div>
+          <div class="page-actions wo-page-actions">
+            <button class="btn btn-icon filter-icon-btn" id="recFilterToggle" type="button" aria-label="Выбрать дату" title="Выбрать дату" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="btn-dot" id="recFilterDot" hidden></span></button>
+          </div>
+        </div>
+        <div class="filter-panel" id="recFilterPanel" hidden>
+          <div class="day-nav" data-dc-id="day-nav">
+            <button class="btn day-arrow" id="recDayPrev" type="button" aria-label="Предыдущий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <input class="day-date" id="recDayPicker" type="date" aria-label="Выбрать дату">
+            <button class="btn day-arrow" id="recDayNext" type="button" aria-label="Следующий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+            <button class="btn today-btn" id="recDayToday" type="button">Сегодня</button>
           </div>
         </div>
         <div class="grid cols-main-side rec-top-grid2">
@@ -478,6 +481,6 @@
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
   <script src="/body-geometry.js?v=149" defer></script>
-  <script src="/app.js?v=161" defer></script>
+  <script src="/app.js?v=162" defer></script>
 </body>
 </html>
