@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "title": "SWYRE — UI-элементы",
+  "artboards": [
+    {
+      "id": "ui-elements",
+      "file": "ui-elements.html",
+      "title": "UI-элементы и токены SWYRE",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 2200
+    }
+  ]
+}
