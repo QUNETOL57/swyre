@@ -607,7 +607,7 @@ function renderDailyDashboard(){
   if(todayBtn){todayBtn.disabled=date===currentDate;todayBtn.title=date===currentDate?'Вы на текущем дне':(todayIso===currentDate?'Вернуться к текущему дню':'Вернуться к последнему дню с данными')}
   $('#dailyCaption').textContent=day?`${bentoDateLong(date)} · Mi Fitness + Open Gym`:'За эту дату данных нет';
   const hmDate=$('#homeMetaDate');if(hmDate)hmDate.textContent=bentoDateLong(date);
-  const hmSync=$('#homeMetaSync');if(hmSync){const x=state.xiaomi||{};hmSync.textContent=x.syncing?'Синхронизация…':(x.connected?`Синхр. ${syncAgoShort(x.last_sync_at)} назад`:'Mi Fitness не подключён')}
+  const hmSync=$('#homeMetaSync');if(hmSync){updateHomeMetaSync()}
   if(state.statsMode==='day')renderStatsDay(false);
   const goals=state.user?.goals||{};
   const weekDates=dayRange(date,7),prevDates=dayRange(date,7,-7);
@@ -3027,9 +3027,16 @@ function xiaomiMoment(value){return value?new Intl.DateTimeFormat('ru-RU',{timeZ
 function syncEvery(hours){const n=Math.max(1,Math.round(Number(hours)||1));if(n<24)return n===1?'раз в час':`раз в ${n} ч`;const d=Math.round(n/24);return d===1?'раз в сутки':`раз в ${d} сут`}
 function stopXiaomiPoll(){if(state.xiaomiPoll)clearInterval(state.xiaomiPoll);state.xiaomiPoll=null}
 function setImportSection(open){const body=$('#importSectionBody'),toggle=$('#importToggle');if(!body||!toggle)return;body.hidden=!open;toggle.setAttribute('aria-expanded',open?'true':'false')}
+function updateHomeMetaSync(){
+  const hmSync=$('#homeMetaSync');if(!hmSync)return;
+  const x=state.xiaomi;
+  if(!x){hmSync.textContent='';return}
+  hmSync.textContent=x.syncing?'Синхронизация…':(x.connected?`Синхр. ${syncAgoShort(x.last_sync_at)} назад`:'Mi Fitness не подключён');
+}
 function renderXiaomi(s){
   const hxb=$('#hubXiaomiBadge');if(hxb){hxb.textContent=s.connected?'Подключено':'Не подключено';hxb.className='badge dot '+(s.connected?'good':'')}
   state.xiaomi=s;
+  updateHomeMetaSync();
   const connected=!!s.connected,login=s.login;
   if(state.importOpen==null)setImportSection(!connected);
   $('#xiaomiConnected').hidden=!connected;
