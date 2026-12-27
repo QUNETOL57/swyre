@@ -2,6 +2,10 @@
   "version": 1,
   "agents": {
     "ogd-pages": "thr_tpeus8qbza",
+    "ogd-catalog": "thr_tpeus8qbza",
+    "recovery-page": "thr_zvejvzjewk",
+    "ogd-menu-variants": "thr_25ndpdzu9k",
+    "swyre-native-v2": "thr_sjn8yfr3um",
     "ogd-settings": "thr_3vmzsze536"
   }
 }

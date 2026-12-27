@@ -1,0 +1,819 @@
+{
+  "version": 1,
+  "nextNumber": 36,
+  "comments": [
+    {
+      "id": "c-42959d22e5fa",
+      "number": 1,
+      "body": "мне не нравится это блок для главной, давай проработаем это как какую то вложенную возможность, типо внутреннюю страницу переключения дней, хочу что бы главная страница содержала только информационные блоки думаю текущий функционал надо перетащить в статистику и сделать статистику по дням и общую ( то чтоесть сейчас )",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "page-head",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "ПЯТНИЦА, 18 ДЕКАБРЯ Сводка дня Синхр. 12 мин назад · Mi Fitness + Open Gym 18 дек Сегодня",
+        "html": "<div class=\"page-head \" data-dc-id=\"page-head\">\n  <div class=\"page-head-left\">\n    <div class=\"eyebrow\">Пятница, 18 декабря</div>\n    <h1 class=\"page-title\">Сводка дня</h1>\n    <div class=\"page-sub\"><span class=\"sync-dot\" aria-hidden=\"true\"></span>Синхр. 12 мин назад · Mi Fitness + Open Gym</div>\n  </div>\n  <div class=\"page-actions\"><div class=\"day-nav\" data-dc-id=\"day-nav\">\n  <button class=\"btn\" type=\"button\" aria-label=\"Предыдущий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 18l-6-6 6-6\"></path></svg></button>\n  <span class=\"day-date\">18 дек</span>\n  <button class=\"btn\" type=\"button\" aria-label=\"Следующий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 18l6-6-6-6\"></path></svg></button>\n  <button class=\"btn today-btn\" type=\"button\">Сегодня</button>\n</div></div>\n</div>",
+        "rect": {
+          "x": 14,
+          "y": 101.9453125,
+          "width": 347,
+          "height": 110.21875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798448074549,
+      "sentAt": 1798448100338,
+      "resolvedAt": 1798448182281,
+      "resolution": "Убрал заголовок «Сводка дня» и переключатель дней с dash-390/dash-360 (оставил тихую строку даты/синка с сохранением data-dc-id=\"page-head\"), перенёс переключатель дней (day-nav + полоса недели) во вложенный экран stats-day-390.html и добавил переключатель «Общая / По дням» в stats-390.html."
+    },
+    {
+      "id": "c-2f6d4b7da79f",
+      "number": 2,
+      "body": "хочу что бы витжет на главной отличался от виджета в состиянии, тут он должен быть чуть проще как в старом дизайне",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "readiness-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Готовность организма 18 декабря · 84 из 100 В форме 84 / 100 Вегетатика (35%) 88% Сон и долг (35%) 76% Баланс нагрузки (30%) 89%",
+        "html": "<article class=\"card\" data-dc-id=\"readiness-card\">\n  <div class=\"card-head\">\n    <div><div class=\"card-title\">Готовность организма</div><div class=\"card-sub\">18 декабря · 84 из 100</div></div>\n    <span class=\"badge good dot\">В форме</span>\n  </div>\n  <div class=\"readiness-hero\">\n    <div class=\"ring\" data-dc-id=\"readiness-ring\">\n  <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#1d1d1d\" stroke-width=\"7\"></circle><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#58e2cf\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"263.89\" stroke-dashoffset=\"42.22\" transform=\"rotate(-90 50 50)\"></circle></svg>\n  <div class=\"ring-val\"><b>84</b><small>/ 100</small></div>\n</div>\n    <div class=\"ready-bars\">\n      <div class=\"ready-bar-row\"><div class=\"ready-bar-lbl\"><span>Вегетатика (35%)</span><b>88%</b></div><div class=\"track\"><i style=\"width:88%;background:var(--good-fg)\"></i></div></div>\n      <div class=\"ready-bar-row\"><div class=\"ready-bar-lbl\"><span>Сон и долг (35%)</span><b>76%</b></div><div class=\"track\"><i style=\"width:76%;background:var(--accent)\"></i></div></div>\n      <div class=\"ready-bar-row\"><div class=\"ready-bar-lbl\"><span",
+        "rect": {
+          "x": 14,
+          "y": 130.6171875,
+          "width": 347,
+          "height": 170.4375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798449187608,
+      "sentAt": 1798449558747,
+      "resolvedAt": 1798450095466,
+      "resolution": "Упростил readiness-card на главной (dash-390 и dash-360): компактное кольцо, заголовок «Готовность», бейдж «В форме», короткий вывод и ссылка «Подробнее в Состоянии ›» без трёх детальных полос."
+    },
+    {
+      "id": "c-31a6d5be3a79",
+      "number": 3,
+      "body": "этот виджет на маленьком экране выглядит перегруженно, убери полоску с разделением пульзса на разминка жиросжигание и тд, это касается только графика на главной",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "pulse-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Пульс за день Шкала 40–180 уд/мин · тренировки и зоны ср. 68 · пик 142 40 75 110 145 180 ср. 68 00 06 12 18 24 Плавание 08:10 Силовая 19:05 Средний 68уд/мин Пик 142уд/мин Покой 54уд/мин Разминка 24м Ж",
+        "html": "<article class=\"card\" data-dc-id=\"pulse-card\">\n  <div class=\"card-head\">\n    <div><div class=\"card-title\">Пульс за день</div><div class=\"card-sub\">Шкала 40–180 уд/мин · тренировки и зоны</div></div>\n    <span class=\"badge pink\">ср. 68 · пик 142</span>\n  </div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 128\" role=\"img\" aria-label=\"Пульс за день\">\n    <defs><linearGradient id=\"hrFillM\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--b-hr)\" stop-opacity=\".22\"></stop><stop offset=\"1\" stop-color=\"var(--b-hr)\" stop-opacity=\"0\"></stop></linearGradient></defs>\n    <line x1=\"30\" y1=\"108.0\" x2=\"332\" y2=\"108.0\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"111.0\" text-anchor=\"end\" class=\"b-axis\">40</text>\n    <line x1=\"30\" y1=\"83.5\" x2=\"332\" y2=\"83.5\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"86.5\" text-anchor=\"end\" class=\"b-axis\">75</text>\n    <line x1=\"30\" y1=\"59.0\" x2=\"332\" y2=\"59.0\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"62.0\" text-anchor=\"end\" class=\"b-axis\">110</text>\n    <line x1=\"30\" y1=\"34.5\" x2=\"332\" y2=\"34.5\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"37.5\" text-anchor=\"end\" class=\"b-axis\">145</text>\n    <line x1=\"30\" y1=\"10.0\" x2=\"332\" y2=\"10.0\" class=\"b-grid",
+        "rect": {
+          "x": 14,
+          "y": 544.875,
+          "width": 347,
+          "height": 352.5
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798449247700,
+      "sentAt": 1798449558747,
+      "resolvedAt": 1798450095466,
+      "resolution": "Убрал полоску и легенду пульсовых зон (разминка/жиросжигание и т.д.) только с графика пульса на главной (dash-390 и dash-360), сохранив их на экране тренировки и десктопе."
+    },
+    {
+      "id": "c-c6d6887cc688",
+      "number": 4,
+      "body": "тут плывет дизайн проверь все что бы помещалось",
+      "anchor": {
+        "artboardId": "recovery-390",
+        "dcId": "kpi",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "Монотонность норма 1.42/ 485 Foster 1998",
+        "html": "<div class=\"kpi\" data-dc-id=\"kpi\">\n    <div class=\"kpi-top\"><span>Монотонность</span><span class=\"rec-kpi-tools\"><span class=\"badge good\">норма</span><button type=\"button\" class=\"rec-info-btn has-rich-tip\" data-dc-id=\"info-monotony\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg><span class=\"rec-tip-pop\"><span class=\"rec-tip\"><span class=\"rec-tip-intro\">Монотонность (Foster, 1998) — средняя дневная нагрузка за 7 дней, делённая на её стандартное отклонение; Strain = недельная нагрузка × монотонность.</span><span class=\"rec-tip-section\">Возможные варианты</span><span class=\"rec-tip-list\"><span class=\"rec-tip-item\"><span class=\"rec-tip-head\"><span class=\"rec-tip-badge good\">Разнообразно</span><span class=\"rec-tip-range\">&lt;1.5</span></span><span class=\"rec-tip-desc\">Достаточно контраста нагрузок и отдыха</span></span><span class=\"rec-tip-item\"><span class=\"rec-tip-head\"><span class=\"rec-tip-badge good\">Норма</span><span class=\"rec-tip-range\">1.5–2.0</span></span><span class=\"rec-tip-desc\">Допустимый микр",
+        "rect": {
+          "x": 193.5,
+          "y": 325.1015625,
+          "width": 167.5,
+          "height": 112.0390625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798449277746,
+      "sentAt": 1798449558747,
+      "resolvedAt": 1798450095466,
+      "resolution": "Поправил переполнение KPI-карточек на recovery-390: в верхней строке оставлены заголовок и кнопка [i], бейджи перенесены в строку со значением (.kpi-val-row), подкорректированы размеры/отступы и позиция тултипа для нечётных колонок."
+    },
+    {
+      "id": "c-f80faac1363c",
+      "number": 5,
+      "body": "пульс за тренировку должен быть цветным на графике соответственно разминке жиросжиганию и тд. на этом графике эта полоска должна оставаться",
+      "anchor": {
+        "artboardId": "workout-390",
+        "dcId": "wo-hr-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Пульс за тренировку Шкала 60–180 уд/мин · 86% времени в Z2–Z3 62 мин Z2–Z3 60 90 120 150 180 ср. 128 0′ 15′ 30′ 45′ 62′ Разминка 17м Жиросжиг. 24м Аэробная 15м Анаэробная 6м",
+        "html": "<article class=\"card\" data-dc-id=\"wo-hr-card\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Пульс за тренировку</div><div class=\"card-sub\">Шкала 60–180 уд/мин · 86% времени в Z2–Z3</div></div><span class=\"badge pink\">62 мин</span></div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 124\" role=\"img\" aria-label=\"Пульс за тренировку\">\n    <defs><linearGradient id=\"woHrM\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--b-hr)\" stop-opacity=\".22\"></stop><stop offset=\"1\" stop-color=\"var(--b-hr)\" stop-opacity=\"0\"></stop></linearGradient></defs>\n    <rect x=\"30\" y=\"31.9\" width=\"302\" height=\"29.8\" fill=\"var(--green)\" fill-opacity=\".07\" rx=\"2\"></rect>\n    <text x=\"329\" y=\"41.9\" text-anchor=\"end\" class=\"b-marker-label\" fill=\"var(--green)\">Z2–Z3</text>\n    <line x1=\"30\" y1=\"104.0\" x2=\"332\" y2=\"104.0\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"107.0\" text-anchor=\"end\" class=\"b-axis\">60</text>\n    <line x1=\"30\" y1=\"80.5\" x2=\"332\" y2=\"80.5\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"83.5\" text-anchor=\"end\" class=\"b-axis\">90</text>\n    <line x1=\"30\" y1=\"57.0\" x2=\"332\" y2=\"57.0\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"60.0\" text-anchor=\"end\" class=\"b-axis\">120</text>\n    ",
+        "rect": {
+          "x": 14,
+          "y": 711.4140625,
+          "width": 347,
+          "height": 276.140625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798449347773,
+      "sentAt": 1798449558747,
+      "resolvedAt": 1798450095466,
+      "resolution": "Раскрасил кривую пульса, заливку и пиковый маркер на wo-hr-card (workout-390 и workout-1440) градиентом по зонам ЧСС (Z1 lime, Z2 cyan, Z3 amber, Z4 red, Z5 purple) с пунктирными границами 114/133/152/171, оставив полосу и легенду зон под графиком."
+    },
+    {
+      "id": "c-eee4ee153e46",
+      "number": 6,
+      "body": "мне нравится текущий дизайн упрежнений и подходов для силовых, но я хочу что бы по нажатию она уражнение строка раздвигалась с графиками как были в предыдущей версии где показывался пульзс и время по каждому повторению",
+      "anchor": {
+        "artboardId": "workout-390",
+        "dcId": "wo-exercises",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Упражнения и подходы 4 из 5 упражнений 17 подходов 1 Жим штанги лёжа 4 × 8 · 80 кг · RIR 2 3 200 кг 2 Жим гантелей на наклонной 3 × 10 · 28 кг · RIR 2 1 680 кг 3 Разводка гантелей 3 × 12 · 12 кг · RIR",
+        "html": "<article class=\"card\" data-dc-id=\"wo-exercises\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Упражнения и подходы</div><div class=\"card-sub\">4 из 5 упражнений</div></div><span class=\"badge good\">17 подходов</span></div>\n  <div><div class=\"exercise-row\">\n  <span class=\"ex-idx\">1</span>\n  <div class=\"ex-body\"><b>Жим штанги лёжа</b><small>4 × 8 · 80 кг · RIR 2</small></div>\n  <div class=\"ex-tail\"><b>3 200 кг</b></div>\n</div><div class=\"exercise-row\">\n  <span class=\"ex-idx\">2</span>\n  <div class=\"ex-body\"><b>Жим гантелей на наклонной</b><small>3 × 10 · 28 кг · RIR 2</small></div>\n  <div class=\"ex-tail\"><b>1 680 кг</b></div>\n</div><div class=\"exercise-row\">\n  <span class=\"ex-idx\">3</span>\n  <div class=\"ex-body\"><b>Разводка гантелей</b><small>3 × 12 · 12 кг · RIR 3</small></div>\n  <div class=\"ex-tail\"><b>864 кг</b></div>\n</div><div class=\"exercise-row\">\n  <span class=\"ex-idx\">4</span>\n  <div class=\"ex-body\"><b>Французский жим</b><small>4 × 10 · 25 кг · RIR 1</small></div>\n  <div class=\"ex-tail\"><b>1 000 кг</b></div>\n</div></div>\n</article>",
+        "rect": {
+          "x": 14,
+          "y": 404.7109375,
+          "width": 347,
+          "height": 294.703125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798449463501,
+      "sentAt": 1798449558747,
+      "resolvedAt": 1798450095466,
+      "resolution": "Сделал строки упражнений в wo-exercises (workout-390 и workout-1440) раскрывающимися аккордеонами <details class=\"ex-acc\"> (первое упражнение открыто) с тегами времени, мини-графиком пульса по зонам с полосами подходов (#1–#4) и строками подходов с временем и пульсом."
+    },
+    {
+      "id": "c-0d30f21f8e04",
+      "number": 7,
+      "body": "перетащи все беджи на верх",
+      "anchor": {
+        "artboardId": "dash-360",
+        "dcId": "kpi",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4)",
+        "tag": "div",
+        "text": "RHR 54уд/мин z −0.3 · норма 54.5 норма",
+        "html": "<div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>RHR</span></div>\n  <div class=\"kpi-val\">54<small>уд/мин</small></div>\n  <div class=\"kpi-foot\"><span class=\"muted\">z −0.3 · норма 54.5</span><span class=\"badge good\">норма</span></div>\n</div>",
+        "rect": {
+          "x": 178.5,
+          "y": 411.125,
+          "width": 154.5,
+          "height": 103.5625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798449493151,
+      "sentAt": 1798449558747,
+      "resolvedAt": 1798450095466,
+      "resolution": "Перенёс все бейджи KPI на dash-360 (и dash-390) в верхнюю строку .kpi-top и убрал дублирующиеся бейджи из .kpi-foot."
+    },
+    {
+      "id": "c-420162e0df4b",
+      "number": 8,
+      "body": "верни отображение спорта в виде изображений этого спорта",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "pulse-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Пульс за день Шкала 40–180 уд/мин · тренировки и зоны ср. 68 · пик 142 40 75 110 145 180 ср. 68 00 06 12 18 24 Плавание 08:10 Силовая 19:05 Средний 68уд/мин Пик 142уд/мин Покой 54уд/мин Разминка 24м Ж",
+        "html": "<article class=\"card\" data-dc-id=\"pulse-card\">\n  <div class=\"card-head\">\n    <div><div class=\"card-title\">Пульс за день</div><div class=\"card-sub\">Шкала 40–180 уд/мин · тренировки и зоны</div></div>\n    <span class=\"badge pink\">ср. 68 · пик 142</span>\n  </div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 128\" role=\"img\" aria-label=\"Пульс за день\">\n    <defs><linearGradient id=\"hrFillM\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--b-hr)\" stop-opacity=\".22\"></stop><stop offset=\"1\" stop-color=\"var(--b-hr)\" stop-opacity=\"0\"></stop></linearGradient></defs>\n    <line x1=\"30\" y1=\"108.0\" x2=\"332\" y2=\"108.0\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"111.0\" text-anchor=\"end\" class=\"b-axis\">40</text>\n    <line x1=\"30\" y1=\"83.5\" x2=\"332\" y2=\"83.5\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"86.5\" text-anchor=\"end\" class=\"b-axis\">75</text>\n    <line x1=\"30\" y1=\"59.0\" x2=\"332\" y2=\"59.0\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"62.0\" text-anchor=\"end\" class=\"b-axis\">110</text>\n    <line x1=\"30\" y1=\"34.5\" x2=\"332\" y2=\"34.5\" class=\"b-grid\"></line>\n    <text x=\"24\" y=\"37.5\" text-anchor=\"end\" class=\"b-axis\">145</text>\n    <line x1=\"30\" y1=\"10.0\" x2=\"332\" y2=\"10.0\" class=\"b-grid",
+        "rect": {
+          "x": 14,
+          "y": 544.875,
+          "width": 347,
+          "height": 352.5
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798449530583,
+      "sentAt": 1798449558747,
+      "resolvedAt": 1798450095466,
+      "resolution": "Вернул отображение видов спорта под графиком pulse-card на dash-390 и dash-360 в виде иконок SVG с подписями времени (.bento-hr-sports: плавание и силовая)."
+    },
+    {
+      "id": "c-d14213cc6e40",
+      "number": 9,
+      "body": "тут вид спорта должен быть так же в виде подписей под графиком",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "pulse-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Пульс за день Средний, пик и время в зонах — с отметками тренировок ср. 68 · пик 142 40 75 110 145 180 Плавание Силовая ср. 68 00 06 12 18 24 Средний 68уд/мин Пик 142уд/мин Минимум 52уд/мин Тренировки",
+        "html": "<article class=\"card\" data-dc-id=\"pulse-card\">\n  <div class=\"card-head\">\n    <div><div class=\"card-title\">Пульс за день</div><div class=\"card-sub\">Средний, пик и время в зонах — с отметками тренировок</div></div>\n    <span class=\"badge pink dot\">ср. 68 · пик 142</span>\n  </div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 620 186\" role=\"img\" aria-label=\"Пульс за день\">\n    <defs><linearGradient id=\"hrFillD\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--b-hr)\" stop-opacity=\".22\"></stop><stop offset=\"1\" stop-color=\"var(--b-hr)\" stop-opacity=\"0\"></stop></linearGradient></defs>\n    <line x1=\"34\" y1=\"164.0\" x2=\"608\" y2=\"164.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"167.0\" text-anchor=\"end\" class=\"b-axis\">40</text>\n    <line x1=\"34\" y1=\"126.0\" x2=\"608\" y2=\"126.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"129.0\" text-anchor=\"end\" class=\"b-axis\">75</text>\n    <line x1=\"34\" y1=\"88.0\" x2=\"608\" y2=\"88.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"91.0\" text-anchor=\"end\" class=\"b-axis\">110</text>\n    <line x1=\"34\" y1=\"50.0\" x2=\"608\" y2=\"50.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"53.0\" text-anchor=\"end\" class=\"b-axis\">145</text>\n    <line x1=\"34\" y1=\"12.0\" x2=\"608\" y2",
+        "rect": {
+          "x": 264,
+          "y": 351.6796875,
+          "width": 661.078125,
+          "height": 371.7734375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798449556108,
+      "sentAt": 1798449558747,
+      "resolvedAt": 1798450095466,
+      "resolution": "Убрал подписи видов спорта из узких вертикальных полос внутри графика pulse-card на dash-1440 и вынес их под график в формате иконок с подписями (.bento-hr-sports), согласовав цвет зоны Z2 с --cyan."
+    },
+    {
+      "id": "c-89630de91255",
+      "number": 10,
+      "body": "поправь почему оно прижато к низу на остальных же макетах норм",
+      "anchor": {
+        "artboardId": "system-tokens",
+        "path": "body > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Состояние",
+        "html": "<div class=\"specimen-headless\"><span class=\"page-title\">Состояние</span></div>",
+        "rect": {
+          "x": 496.6640625,
+          "y": 1014.140625,
+          "width": 431.6640625,
+          "height": 56
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798458477926,
+      "sentAt": 1798458845477,
+      "resolvedAt": 1798459095646,
+      "resolution": "Поправил выравнивание .specimen-headless в native-v2.css: заменил align-items: flex-end и нижний отступ на центрирование (align-items: center; padding: 0 14px) вровень с соседними примерами шапок."
+    },
+    {
+      "id": "c-020b511e7edd",
+      "number": 11,
+      "body": "тут добавь чуть больше инфы как в оригинале+ в подскажке подробнее простым языком распиши",
+      "anchor": {
+        "artboardId": "recovery-390",
+        "dcId": "readiness-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Готовность организма Модель Buchheit + Kitamura + PMC В форме 84 / 100 Вегетатика (35%) 88% Сон и долг (35%) 76% Баланс нагрузки (30%) 89%",
+        "html": "<article class=\"card\" data-dc-id=\"readiness-card\">\n  <div class=\"card-head\">\n    <div><div class=\"card-title\">Готовность организма</div><div class=\"card-sub\">Модель Buchheit + Kitamura + PMC</div></div>\n    <div class=\"rec-head-tools\">\n      <span class=\"badge good dot\">В форме</span>\n      <button type=\"button\" class=\"rec-info-btn has-rich-tip\" data-dc-id=\"info-readiness\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg><span class=\"rec-tip-pop\"><span class=\"rec-tip\"><span class=\"rec-tip-intro\">Готовность организма — интегральный индекс 0–100: 35% вегетатика (RHR, ночной dip, стресс, SpO₂), 35% сон (длительность к OSD, долг, регулярность), 30% баланс нагрузки (ACWR, TSB, монотонность).</span><span class=\"rec-tip-section\">Возможные варианты</span><span class=\"rec-tip-list\"><span class=\"rec-tip-item\"><span class=\"rec-tip-head\"><span class=\"rec-tip-badge good\">В форме</span><span class=\"rec-tip-range\">75–100</span></span><span class=\"rec-tip-desc\">Можно тренироваться, включая интенсивные сессии</span></spa",
+        "rect": {
+          "x": 14,
+          "y": 142.6640625,
+          "width": 347,
+          "height": 170.4375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798458520045,
+      "sentAt": 1798458845477,
+      "resolvedAt": 1798459095646,
+      "resolution": "Добавил под тремя полосами readiness-card на recovery-390 детали как в оригинале (RHR/провал/стресс, сон/долг/SJL, TSB/ACWR/монотонность) и переписал подсказку простым языком с разбором составляющих и блоком «Почему это важно»."
+    },
+    {
+      "id": "c-09c290d59802",
+      "number": 12,
+      "body": "в подсказках этих карточек так же подписывай почему это важные показатели",
+      "anchor": {
+        "artboardId": "recovery-390",
+        "dcId": "kpi",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "ACWR 1.12 оптимум коридор 0.8–1.3",
+        "html": "<div class=\"kpi\" data-dc-id=\"kpi\">\n    <div class=\"kpi-top\"><span>ACWR</span><button type=\"button\" class=\"rec-info-btn has-rich-tip\" data-dc-id=\"info-acwr\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg><span class=\"rec-tip-pop\"><span class=\"rec-tip\"><span class=\"rec-tip-intro\">ACWR (EWMA 7/28) — отношение острой нагрузки за 7 дней к хронической за 28 дней со сглаживанием.</span><span class=\"rec-tip-section\">Возможные варианты</span><span class=\"rec-tip-list\"><span class=\"rec-tip-item\"><span class=\"rec-tip-head\"><span class=\"rec-tip-badge warn\">Недостаточно</span><span class=\"rec-tip-range\">&lt;0.8</span></span><span class=\"rec-tip-desc\">Нагрузка ниже базы, форма может снижаться</span></span><span class=\"rec-tip-item\"><span class=\"rec-tip-head\"><span class=\"rec-tip-badge good\">Оптимум</span><span class=\"rec-tip-range\">0.8–1.3</span></span><span class=\"rec-tip-desc\">Безопасный коридор, можно держать план</span></span><span class=\"rec-tip-item\"><span class=\"rec-tip-head\"><span class=\"rec-tip-badge warn\">",
+        "rect": {
+          "x": 14,
+          "y": 325.1015625,
+          "width": 167.5,
+          "height": 107.59375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798458554600,
+      "sentAt": 1798458845477,
+      "resolvedAt": 1798459095646,
+      "resolution": "Добавил в подсказки всех 4 KPI-карточек Состояния (ACWR, Монотонность, Долг сна, Ночной провал ЧСС) отдельный выделенный блок «Почему это важно» с понятным объяснением."
+    },
+    {
+      "id": "c-b0d03e696259",
+      "number": 13,
+      "body": "давай придумае другой дизайн для карточек конкретного подхода, сейчас выглядят стремно",
+      "anchor": {
+        "artboardId": "workout-390",
+        "dcId": "wo-exercises",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Упражнения и подходы 4 из 5 упражнений · нажмите на упражнение 17 подходов 1 Жим штанги лёжа 4 × 8 · 80 кг · RIR 2 3 200 кг Полное время: 10м 45с Упражнение: 8м 20с Паузы между подх.: 6м 45с (ср. 2м 1",
+        "html": "<article class=\"card\" data-dc-id=\"wo-exercises\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Упражнения и подходы</div><div class=\"card-sub\">4 из 5 упражнений · нажмите на упражнение</div></div><span class=\"badge good\">17 подходов</span></div>\n  <div>\n    <details class=\"ex-acc\" open=\"\">\n      <summary>\n        <span class=\"ex-idx\">1</span>\n        <div class=\"ex-body\"><b>Жим штанги лёжа</b><small>4 × 8 · 80 кг · RIR 2</small></div>\n        <div class=\"ex-tail\"><b>3 200 кг</b></div>\n        <span class=\"ex-chev\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 18l6-6-6-6\"></path></svg></span>\n      </summary>\n      <div class=\"ex-detail\">\n        <div class=\"wo-ex-times\">\n          <span class=\"wo-set-tag\">Полное время: 10м 45с</span>\n          <span class=\"wo-set-tag dur\">Упражнение: 8м 20с</span>\n          <span class=\"wo-set-tag gap\">Паузы между подх.: 6м 45с (ср. 2м 15с)</span>\n        </div>\n        <div class=\"wo-ex-chart-box\">\n          <svg class=\"bento-chart-svg\" viewBox=\"0 0 310 96\" role=\"img\" aria-label=\"Пульс и подходы\">\n          <defs><linearGradient id=\"exHr1\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"78.0\" x2=\"0\" y2=\"10.0\"><stop offset=\"0%\" stop-col",
+        "rect": {
+          "x": 14,
+          "y": 393.6171875,
+          "width": 347,
+          "height": 759.484375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798458612513,
+      "sentAt": 1798458845477,
+      "resolvedAt": 1798459095646,
+      "resolution": "Полностью переработал дизайн карточек подходов в wo-exercises (workout-390 и workout-1440): вместо россыпи рамочных тегов — аккуратный inset-список с колонками № / вес×повт. и время / пульс с цветной шкалой зоны, а тайминги сверху собраны в 3 компактные плитки."
+    },
+    {
+      "id": "c-cd231f64d9f0",
+      "number": 14,
+      "body": "все беджи вверху справа",
+      "anchor": {
+        "artboardId": "stats-390",
+        "dcId": "kpi",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Шаги 8 940ср/день цель 10 000 89%",
+        "html": "<div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Шаги</span></div>\n  <div class=\"kpi-val\">8 940<small>ср/день</small></div>\n  <div class=\"kpi-foot\"><span class=\"muted\">цель 10 000</span><span class=\"badge lime\">89%</span></div>\n</div>",
+        "rect": {
+          "x": 14,
+          "y": 194.0078125,
+          "width": 167.5,
+          "height": 89.8203125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798458626117,
+      "sentAt": 1798458845477,
+      "resolvedAt": 1798459095646,
+      "resolution": "Перенёс все 4 бейджа KPI-карточек на stats-390 (89%, +12%, −18 мин, тренд) в правый верхний угол (.kpi-top)."
+    },
+    {
+      "id": "c-f009118cdd48",
+      "number": 15,
+      "body": "добавь сюда отображение упражнений на графике и перемести его вверх",
+      "anchor": {
+        "artboardId": "workout-390",
+        "dcId": "wo-hr-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Пульс за тренировку Шкала 60–180 уд/мин · цвет по зонам ЧСС 62 мин Z2–Z3 60 90 120 150 180 ср. 128 0′ 15′ 30′ 45′ 62′ Разминка 17м Жиросжиг. 24м Аэробная 15м Анаэробная 6м",
+        "html": "<article class=\"card\" data-dc-id=\"wo-hr-card\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Пульс за тренировку</div><div class=\"card-sub\">Шкала 60–180 уд/мин · цвет по зонам ЧСС</div></div><span class=\"badge pink\">62 мин</span></div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 124\" role=\"img\" aria-label=\"Пульс за тренировку\">\n    <defs>\n      <linearGradient id=\"woHrZ390\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"104.0\" x2=\"0\" y2=\"10.0\"><stop offset=\"0%\" stop-color=\"var(--lime)\"></stop><stop offset=\"45.00%\" stop-color=\"var(--lime)\"></stop><stop offset=\"45.00%\" stop-color=\"var(--cyan)\"></stop><stop offset=\"60.83%\" stop-color=\"var(--cyan)\"></stop><stop offset=\"60.83%\" stop-color=\"var(--amber)\"></stop><stop offset=\"76.67%\" stop-color=\"var(--amber)\"></stop><stop offset=\"76.67%\" stop-color=\"var(--red)\"></stop><stop offset=\"92.50%\" stop-color=\"var(--red)\"></stop><stop offset=\"92.50%\" stop-color=\"var(--purple)\"></stop><stop offset=\"100%\" stop-color=\"var(--purple)\"></stop></linearGradient>\n      <linearGradient id=\"woHrZ390Area\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"104.0\" x2=\"0\" y2=\"10.0\"><stop offset=\"0%\" stop-color=\"var(--lime)\" stop-opacity=\"0.05\"></stop><stop offset=",
+        "rect": {
+          "x": 14,
+          "y": 1165.1015625,
+          "width": 347,
+          "height": 259.46875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798458681876,
+      "sentAt": 1798458845477,
+      "resolvedAt": 1798459095646,
+      "resolution": "Переместил wo-hr-card выше списка упражнений на workout-390 и добавил на график полосы интервалов упражнений 1–4 с отметками подходов и компактной легендой времени под графиком (цветная кривая по зонам ЧСС и полоса зон сохранены)."
+    },
+    {
+      "id": "c-e8d0a4526909",
+      "number": 16,
+      "body": "используй для беджа в форме цвет green",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "readiness-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "84 / 100 Готовность В форме Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться. Подробнее в Состоянии ›",
+        "html": "<article class=\"card\" data-dc-id=\"readiness-card\">\n  <div class=\"readiness-simple\">\n    <div class=\"ring\" data-dc-id=\"readiness-ring\">\n      <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#1d1d1d\" stroke-width=\"7\"></circle><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#58e2cf\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"263.89\" stroke-dashoffset=\"42.22\" transform=\"rotate(-90 50 50)\"></circle></svg>\n      <div class=\"ring-val\"><b>84</b><small>/ 100</small></div>\n    </div>\n    <div class=\"readiness-simple-body\">\n      <div class=\"readiness-simple-top\"><b>Готовность</b><span class=\"badge good dot\">В форме</span></div>\n      <p class=\"readiness-simple-note\">Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться.</p>\n      <a class=\"readiness-simple-link\" href=\"recovery-390.html\">Подробнее в Состоянии ›</a>\n    </div>\n  </div>\n</article>",
+        "rect": {
+          "x": 14,
+          "y": 130.6171875,
+          "width": 347,
+          "height": 130.2578125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798458733634,
+      "sentAt": 1798458845477,
+      "resolvedAt": 1798459095646,
+      "resolution": "Добавил класс .badge.green на токене --green (#22c55e) в native-v2.css и применил его к бейджу «В форме» на dash-390 (и dash-360)."
+    },
+    {
+      "id": "c-d00f0d4c5c09",
+      "number": 17,
+      "body": "почему тут пропала цель, верни",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "kpi",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "Сон −52 мин 7 ч 05 м норма 7,5 ч",
+        "html": "<div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Сон</span><span class=\"badge warn\">−52 мин</span></div>\n  <div class=\"kpi-val\">7 ч 05 м</div>\n  <div class=\"kpi-foot\"><span class=\"muted\">норма 7,5 ч</span></div>\n</div>",
+        "rect": {
+          "x": 14,
+          "y": 384.96875,
+          "width": 167.5,
+          "height": 89.09375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798458768262,
+      "sentAt": 1798458845477,
+      "resolvedAt": 1798459095646,
+      "resolution": "Вернул отображение цели на карточке «Сон» в dash-390 (и dash-360): подпись «цель 7,5 ч» и фиолетовый индикатор прогресса (.track, 94%)."
+    },
+    {
+      "id": "c-fb361948fa16",
+      "number": 18,
+      "body": "тут тоже верни цель",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "kpi",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4)",
+        "tag": "div",
+        "text": "RHR норма 54уд/мин z −0.3 · норма 54.5",
+        "html": "<div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>RHR</span><span class=\"badge good\">норма</span></div>\n  <div class=\"kpi-val\">54<small>уд/мин</small></div>\n  <div class=\"kpi-foot\"><span class=\"muted\">z −0.3 · норма 54.5</span></div>\n</div>",
+        "rect": {
+          "x": 193.5,
+          "y": 384.96875,
+          "width": 167.5,
+          "height": 89.09375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798458799939,
+      "sentAt": 1798458845477,
+      "resolvedAt": 1798459095646,
+      "resolution": "Вернул отображение цели на карточке «RHR» в dash-390 (и dash-360): подпись «цель 54.5 · z −0.3» и коридор базовой нормы (.kpi-corridor)."
+    },
+    {
+      "id": "c-c94d26a82354",
+      "number": 20,
+      "body": "тут тоже замени в форме на цвет green",
+      "anchor": {
+        "artboardId": "recovery-390",
+        "dcId": "readiness-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Готовность организма Модель Buchheit + Kitamura + PMC В форме 84 / 100 Вегетатика (35%) 88% RHR 54 (z −0.3) · Ночной провал 15.2% · Стресс 28 Сон и долг (35%) 76% 7ч 05м сегодня · Долг −52 мин · SJL 3",
+        "html": "<article class=\"card\" data-dc-id=\"readiness-card\">\n  <div class=\"card-head\">\n    <div><div class=\"card-title\">Готовность организма</div><div class=\"card-sub\">Модель Buchheit + Kitamura + PMC</div></div>\n    <div class=\"rec-head-tools\">\n      <span class=\"badge good dot\">В форме</span>\n      <button type=\"button\" class=\"rec-info-btn has-rich-tip\" data-dc-id=\"info-readiness\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg><span class=\"rec-tip-pop\"><span class=\"rec-tip\"><span class=\"rec-tip-intro\">Простыми словами: это общая оценка от 0 до 100, показывающая, насколько организм восстановился и готов к тренировке сегодня. Чем выше цифра — тем лучше тело перенесёт нагрузку.\n\nИз чего складывается балл:\n• Вегетатика (35%) — насколько спокойно работает сердце и нервная система: утренний пульс покоя (RHR), насколько глубоко падает пульс во сне, стресс и кислород в крови (SpO₂).\n• Сон и долг (35%) — выспались ли вы относительно своей нормы, накопился ли недосып и стабилен ли режим отбоя.\n• Баланс нагрузки (30%) — ",
+        "rect": {
+          "x": 14,
+          "y": 142.6640625,
+          "width": 347,
+          "height": 230.4375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459142676,
+      "sentAt": 1798459264442,
+      "resolvedAt": 1798459282856,
+      "resolution": "Перевёл общие токены --good-fg / --good-bd / --good-bg в native-v2.css на green (#22c55e), поэтому бейдж «В форме» на recovery-390 (и все остальные .badge.good) теперь зелёные."
+    },
+    {
+      "id": "c-22d40765c181",
+      "number": 21,
+      "body": "убери точки, замени у good цвет на green",
+      "anchor": {
+        "artboardId": "system-tokens",
+        "path": "body > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(2) > div:nth-of-type(4)",
+        "tag": "div",
+        "text": "good warn bad pink lime orange neutral",
+        "html": "<div class=\"row wrap\"><span class=\"badge good dot\">good</span><span class=\"badge warn dot\">warn</span><span class=\"badge bad dot\">bad</span><span class=\"badge pink\">pink</span><span class=\"badge lime\">lime</span><span class=\"badge orange\">orange</span><span class=\"badge\">neutral</span></div>",
+        "rect": {
+          "x": 508,
+          "y": 766.8125,
+          "width": 409,
+          "height": 21.125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459202498,
+      "sentAt": 1798459264442,
+      "resolvedAt": 1798459282856,
+      "resolution": "Убрал точки (.dot) у бейджей good/warn/bad в ряду примеров на system-tokens.html и обновил свотч good-fg на #22c55e (green) вместе с токенами --good-*."
+    },
+    {
+      "id": "c-9be857d41f45",
+      "number": 22,
+      "body": "используй общий бедж для good",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "kpi",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Шаги 98% 9 842 цель 10 000",
+        "html": "<div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Шаги</span><span class=\"badge lime\">98%</span></div>\n  <div class=\"kpi-val\">9 842</div>\n  <div class=\"kpi-foot\"><span class=\"muted\">цель 10 000</span></div>\n  <div class=\"track\"><i style=\"width:98%;background:var(--lime)\"></i></div>\n</div>",
+        "rect": {
+          "x": 14,
+          "y": 272.875,
+          "width": 167.5,
+          "height": 100.09375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459233982,
+      "sentAt": 1798459264442,
+      "resolvedAt": 1798459282856,
+      "resolution": "Заменил бейдж «98%» на карточке «Шаги» в dash-390 (и dash-360) с .badge.lime на общий .badge.good (теперь green)."
+    },
+    {
+      "id": "c-dfdda3f8435e",
+      "number": 23,
+      "body": "убери точку в бедже",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "readiness-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "84 / 100 Готовность В форме Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться. Подробнее в Состоянии ›",
+        "html": "<article class=\"card\" data-dc-id=\"readiness-card\">\n  <div class=\"readiness-simple\">\n    <div class=\"ring\" data-dc-id=\"readiness-ring\">\n      <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#1d1d1d\" stroke-width=\"7\"></circle><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#58e2cf\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"263.89\" stroke-dashoffset=\"42.22\" transform=\"rotate(-90 50 50)\"></circle></svg>\n      <div class=\"ring-val\"><b>84</b><small>/ 100</small></div>\n    </div>\n    <div class=\"readiness-simple-body\">\n      <div class=\"readiness-simple-top\"><b>Готовность</b><span class=\"badge good dot\">В форме</span></div>\n      <p class=\"readiness-simple-note\">Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться.</p>\n      <a class=\"readiness-simple-link\" href=\"recovery-390.html\">Подробнее в Состоянии ›</a>\n    </div>\n  </div>\n</article>",
+        "rect": {
+          "x": 14,
+          "y": 130.6171875,
+          "width": 347,
+          "height": 130.2578125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459329362,
+      "sentAt": 1798459431879,
+      "resolvedAt": 1798459445282,
+      "resolution": "Убрал класс .dot у бейджа «В форме» в readiness-card на dash-390 (и dash-360)."
+    },
+    {
+      "id": "c-33bc6faa30e9",
+      "number": 24,
+      "body": "убери точку в бедже",
+      "anchor": {
+        "artboardId": "recovery-390",
+        "dcId": "readiness-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Готовность организма Модель Buchheit + Kitamura + PMC В форме 84 / 100 Вегетатика (35%) 88% RHR 54 (z −0.3) · Ночной провал 15.2% · Стресс 28 Сон и долг (35%) 76% 7ч 05м сегодня · Долг −52 мин · SJL 3",
+        "html": "<article class=\"card\" data-dc-id=\"readiness-card\">\n  <div class=\"card-head\">\n    <div><div class=\"card-title\">Готовность организма</div><div class=\"card-sub\">Модель Buchheit + Kitamura + PMC</div></div>\n    <div class=\"rec-head-tools\">\n      <span class=\"badge good dot\">В форме</span>\n      <button type=\"button\" class=\"rec-info-btn has-rich-tip\" data-dc-id=\"info-readiness\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg><span class=\"rec-tip-pop\"><span class=\"rec-tip\"><span class=\"rec-tip-intro\">Простыми словами: это общая оценка от 0 до 100, показывающая, насколько организм восстановился и готов к тренировке сегодня. Чем выше цифра — тем лучше тело перенесёт нагрузку.\n\nИз чего складывается балл:\n• Вегетатика (35%) — насколько спокойно работает сердце и нервная система: утренний пульс покоя (RHR), насколько глубоко падает пульс во сне, стресс и кислород в крови (SpO₂).\n• Сон и долг (35%) — выспались ли вы относительно своей нормы, накопился ли недосып и стабилен ли режим отбоя.\n• Баланс нагрузки (30%) — ",
+        "rect": {
+          "x": 14,
+          "y": 142.6640625,
+          "width": 347,
+          "height": 230.4375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459336860,
+      "sentAt": 1798459431879,
+      "resolvedAt": 1798459445282,
+      "resolution": "Убрал класс .dot у бейджа «В форме» в readiness-card на recovery-390."
+    },
+    {
+      "id": "c-c299d9b48255",
+      "number": 25,
+      "body": "почему бедж не стандарт замени на good",
+      "anchor": {
+        "artboardId": "stats-390",
+        "dcId": "kpi",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Шаги 89% 8 940ср/день цель 10 000",
+        "html": "<div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Шаги</span><span class=\"badge lime\">89%</span></div>\n  <div class=\"kpi-val\">8 940<small>ср/день</small></div>\n  <div class=\"kpi-foot\"><span class=\"muted\">цель 10 000</span></div>\n</div>",
+        "rect": {
+          "x": 14,
+          "y": 194.0078125,
+          "width": 167.5,
+          "height": 89.09375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459358653,
+      "sentAt": 1798459431879,
+      "resolvedAt": 1798459445282,
+      "resolution": "Заменил бейдж «89%» на карточке «Шаги» в stats-390 с .badge.lime на стандартный .badge.good."
+    },
+    {
+      "id": "c-d358ce76cc8f",
+      "number": 26,
+      "body": "замени тут бедж на цвет cyan",
+      "anchor": {
+        "artboardId": "settings-integrations-390",
+        "dcId": "settings-opengym-group",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(4)",
+        "tag": "div",
+        "text": "Токен API opengym.qbav.online 48 трен. Токен ogt_•••••••• Синхронизировать Отключить",
+        "html": "<div class=\"list-group\" data-dc-id=\"settings-opengym-group\">\n  <div class=\"list-row\">\n    <span class=\"row-icon pink\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11\"></path></svg></span>\n    <span class=\"row-body\"><b>Токен API</b><small>opengym.qbav.online</small></span>\n    <span class=\"row-tail\"><span class=\"badge lime\">48 трен.</span></span>\n  </div>\n  <div class=\"list-row\">\n    <span class=\"row-body\"><b>Токен</b></span>\n    <span class=\"row-tail\"><span class=\"mono-val\">ogt_••••••••</span></span>\n  </div>\n  <div class=\"list-row has-actions\">\n    <div class=\"row-actions\">\n      <button class=\"btn\" type=\"button\">Синхронизировать</button>\n      <button class=\"btn danger\" type=\"button\">Отключить</button>\n    </div>\n  </div>\n</div>",
+        "rect": {
+          "x": 14,
+          "y": 406.8671875,
+          "width": 347,
+          "height": 173.2421875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459415356,
+      "sentAt": 1798459431879,
+      "resolvedAt": 1798459445282,
+      "resolution": "Добавил класс .badge.cyan на токене --cyan (#00ceb3) в native-v2.css и применил его к бейджу «48 трен.» в settings-opengym-group на settings-integrations-390."
+    },
+    {
+      "id": "c-6c710b9e7a68",
+      "number": 27,
+      "body": "переключатель должен быть акцентного цвета",
+      "anchor": {
+        "artboardId": "settings-profile-390",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "tag": "span",
+        "text": "",
+        "html": "<span class=\"switch\" aria-label=\"Включено\"></span>",
+        "rect": {
+          "x": 322,
+          "y": 208.40625,
+          "width": 40,
+          "height": 24
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459520841,
+      "sentAt": 1798459670076,
+      "resolvedAt": 1798459695239,
+      "resolution": "Поменял цвет включённого переключателя .switch в native-v2.css с var(--cyan) на акцентный var(--accent) (#f74f9e)."
+    },
+    {
+      "id": "c-3b2da34c5245",
+      "number": 28,
+      "body": "почему нет цели, исправь, и поменяй цвет беджа, так же добавь мини график как был в старой версии",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "kpi",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Шаги 98% 9 842 цель 10 000 98%",
+        "html": "<div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Шаги</span><span><span class=\"badge lime\">98%</span></span></div>\n  <div class=\"kpi-val\">9 842</div>\n  <div class=\"kpi-foot\"><div class=\"kpi-foot\"><span class=\"muted\">цель 10 000</span><span class=\"tabular\" style=\"color:var(--fg);font-weight:650\">98%</span></div><div class=\"track\"><i style=\"width:98%;background:var(--lime)\"></i></div></div>\n</div>",
+        "rect": {
+          "x": 937.078125,
+          "y": 110.21875,
+          "width": 221.9609375,
+          "height": 106.3671875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459611368,
+      "sentAt": 1798459670076,
+      "resolvedAt": 1798459695239,
+      "resolution": "Починил вложенный .kpi-foot и вынес полосу цели .track (98%) наружу, убрал дублирующий 98%, сменил бейдж «98%» с lime на общий good и добавил мини-спарклайн .bento-spark с пунктирной линией цели (заодно починил вложенный .kpi-foot в соседней карточке Калории)."
+    },
+    {
+      "id": "c-311d774a84ab",
+      "number": 29,
+      "body": "убери из обзора внизу графика разминка жиросжагание и т.д.",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "pulse-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Пульс за день Средний, пик и время в зонах — с отметками тренировок ср. 68 · пик 142 40 75 110 145 180 ср. 68 00 06 12 18 24 Плавание · 08:10 Силовая · 19:05 Средний 68уд/мин Пик 142уд/мин Минимум 52у",
+        "html": "<article class=\"card\" data-dc-id=\"pulse-card\">\n  <div class=\"card-head\">\n    <div><div class=\"card-title\">Пульс за день</div><div class=\"card-sub\">Средний, пик и время в зонах — с отметками тренировок</div></div>\n    <span class=\"badge pink dot\">ср. 68 · пик 142</span>\n  </div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 620 186\" role=\"img\" aria-label=\"Пульс за день\">\n    <defs><linearGradient id=\"hrFillD\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"var(--b-hr)\" stop-opacity=\".22\"></stop><stop offset=\"1\" stop-color=\"var(--b-hr)\" stop-opacity=\"0\"></stop></linearGradient></defs>\n    <line x1=\"34\" y1=\"164.0\" x2=\"608\" y2=\"164.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"167.0\" text-anchor=\"end\" class=\"b-axis\">40</text>\n    <line x1=\"34\" y1=\"126.0\" x2=\"608\" y2=\"126.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"129.0\" text-anchor=\"end\" class=\"b-axis\">75</text>\n    <line x1=\"34\" y1=\"88.0\" x2=\"608\" y2=\"88.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"91.0\" text-anchor=\"end\" class=\"b-axis\">110</text>\n    <line x1=\"34\" y1=\"50.0\" x2=\"608\" y2=\"50.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"53.0\" text-anchor=\"end\" class=\"b-axis\">145</text>\n    <line x1=\"34\" y1=\"12.0\" x2=\"608\" y2",
+        "rect": {
+          "x": 264,
+          "y": 351.6796875,
+          "width": 661.078125,
+          "height": 405.7734375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459655246,
+      "sentAt": 1798459670076,
+      "resolvedAt": 1798459695239,
+      "resolution": "Убрал полосу и легенду пульсовых зон (Разминка/Жиросжиг./Аэробная/Анаэробная) из карточки pulse-card на dash-1440 и обновил подзаголовок."
+    },
+    {
+      "id": "c-8c710a551cb3",
+      "number": 30,
+      "body": "сделай круг акцентным цветом",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "readiness-ring",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "84 / 100",
+        "html": "<div class=\"ring\" data-dc-id=\"readiness-ring\">\n      <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#1d1d1d\" stroke-width=\"7\"></circle><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#58e2cf\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"263.89\" stroke-dashoffset=\"42.22\" transform=\"rotate(-90 50 50)\"></circle></svg>\n      <div class=\"ring-val\"><b>84</b><small>/ 100</small></div>\n    </div>",
+        "rect": {
+          "x": 29,
+          "y": 159.7421875,
+          "width": 72,
+          "height": 72
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459738132,
+      "sentAt": 1798459756304,
+      "resolvedAt": 1798459764047,
+      "resolution": "Поменял цвет обводки кольца готовности (readiness-ring) на dash-390 (и dash-360) с #58e2cf на акцентный #f74f9e."
+    },
+    {
+      "id": "c-098519677b40",
+      "number": 31,
+      "body": "тут тоже акцентным цветом",
+      "anchor": {
+        "artboardId": "recovery-390",
+        "dcId": "readiness-ring",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "84 / 100",
+        "html": "<div class=\"ring\" data-dc-id=\"readiness-ring\">\n      <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#1d1d1d\" stroke-width=\"7\"></circle><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#58e2cf\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"263.89\" stroke-dashoffset=\"42.22\" transform=\"rotate(-90 50 50)\"></circle></svg>\n      <div class=\"ring-val\"><b>84</b><small>/ 100</small></div>\n    </div>",
+        "rect": {
+          "x": 29,
+          "y": 242.59375,
+          "width": 78,
+          "height": 78
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798459750045,
+      "sentAt": 1798459756304,
+      "resolvedAt": 1798459764047,
+      "resolution": "Поменял цвет обводки кольца готовности (readiness-ring) на recovery-390 с #58e2cf на акцентный #f74f9e."
+    },
+    {
+      "id": "c-bc499d7db6fe",
+      "number": 32,
+      "body": "сделай фильтры по умолчанию свернитыми, добавь график активности как было в старой версии",
+      "anchor": {
+        "artboardId": "workouts-390",
+        "dcId": "filter-panel",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2)",
+        "tag": "div",
+        "text": "ПЕРИОД Год ВИД СПОРТА Все виды спорта Сбросить",
+        "html": "<div class=\"filter-panel\" data-dc-id=\"filter-panel\">\n  <div class=\"filter-group\">\n    <span class=\"filter-label\">Период</span>\n    <div class=\"select-field\"><span>Год</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"></path></svg></div>\n  </div>\n  <div class=\"filter-group\">\n    <span class=\"filter-label\">Вид спорта</span>\n    <div class=\"select-field\"><span>Все виды спорта</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"></path></svg></div>\n  </div>\n  <button class=\"btn\" type=\"button\">Сбросить</button>\n</div>",
+        "rect": {
+          "x": 14,
+          "y": 100.6640625,
+          "width": 362,
+          "height": 195
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798460185123,
+      "sentAt": 1798460188516,
+      "resolvedAt": 1798460213064,
+      "resolution": "Свернул фильтры на workouts-390.html по умолчанию в <details class=\"filter-panel filter-acc\"> с краткой сводкой «Год · Все виды спорта» и добавил под ними карточку теплокарты «Активность по дням» (12 недель, 12×7) с подписью из старой версии."
+    },
+    {
+      "id": "c-0f24d33eda4e",
+      "number": 33,
+      "body": "делай по дням используй акцентный цвет и сделай меньше по высоте проверь старые макеты",
+      "anchor": {
+        "artboardId": "workouts-390",
+        "dcId": "activity-heatmap",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Активность по дням Нажмите на день, чтобы отфильтровать тренировки 12 недель меньше больше",
+        "html": "<article class=\"card\" data-dc-id=\"activity-heatmap\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Активность по дням</div><div class=\"card-sub\">Нажмите на день, чтобы отфильтровать тренировки</div></div><span class=\"badge\">12 недель</span></div>\n  <div class=\"heat-grid\" style=\"grid-template-columns:repeat(12,minmax(0,1fr))\"><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l4\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l1\"></i><i clas",
+        "rect": {
+          "x": 14,
+          "y": 182.6640625,
+          "width": 347,
+          "height": 303.015625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798460277898,
+      "sentAt": 1798460280788,
+      "resolvedAt": 1798460303625,
+      "resolution": "Переделал теплокарту «Активность по дням» на workouts-390.html по старому макету (ogd-pages / C-06): перевёл на акцентный розовый (--accent, 4 порога прозрачности .30/.48/.72/1.0) с рамкой выбранного дня, добавил подписи месяцев и дней недели, сжал до 20 компактных недель × 7 дней (высота сетки ~120px вместо ~220px), а также синхронизировал акцентный цвет на workouts-1440.html."
+    },
+    {
+      "id": "c-3a6d80d13d6d",
+      "number": 34,
+      "body": "тут замени недели на дни, сделай скролл показывай сколько влезет",
+      "anchor": {
+        "artboardId": "workouts-1440",
+        "dcId": "activity-heatmap",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Активность по дням Последние 18 недель · шаги и тренировки 18 недель меньше больше",
+        "html": "<article class=\"card\" data-dc-id=\"activity-heatmap\">\n      <div class=\"card-head\"><div><div class=\"card-title\">Активность по дням</div><div class=\"card-sub\">Последние 18 недель · шаги и тренировки</div></div><span class=\"badge pink\">18 недель</span></div>\n      <div class=\"heat-grid accent\" style=\"grid-template-columns:repeat(18,minmax(0,1fr))\"><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l4\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l1\"",
+        "rect": {
+          "x": 945.953125,
+          "y": 330.6328125,
+          "width": 462.0390625,
+          "height": 276.1953125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798460404579,
+      "sentAt": 1798460421812,
+      "resolvedAt": 1798460446024,
+      "resolution": "Заменил бейдж и подзаголовок на «365 дней» / «Нажмите на день, чтобы отфильтровать тренировки», сделал полноразмерный календарь на 52 недели (фиксированные клетки 14×14px) с видимым горизонтальным скроллом, закреплёнными днями недели, месяцами Янв–Дек и автоскроллом к текущему месяцу."
+    },
+    {
+      "id": "c-9a4370d07c32",
+      "number": 35,
+      "body": "показывай скролл и сколько влезет",
+      "anchor": {
+        "artboardId": "workouts-390",
+        "dcId": "activity-heatmap",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Активность по дням Нажмите на день, чтобы отфильтровать тренировки 20 недель Авг Сен Окт Ноя Дек Пн Ср Пт Вс меньше больше",
+        "html": "<article class=\"card\" data-dc-id=\"activity-heatmap\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Активность по дням</div><div class=\"card-sub\">Нажмите на день, чтобы отфильтровать тренировки</div></div><span class=\"badge pink\">20 недель</span></div>\n  <div class=\"wo-heat-wrap\">\n    <div class=\"wo-heat-months\" aria-hidden=\"true\">\n      <span style=\"grid-column:1\">Авг</span>\n      <span style=\"grid-column:5\">Сен</span>\n      <span style=\"grid-column:9\">Окт</span>\n      <span style=\"grid-column:13\">Ноя</span>\n      <span style=\"grid-column:17\">Дек</span>\n    </div>\n    <div class=\"wo-heat-days\" aria-hidden=\"true\"><span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span><span></span><span>Вс</span></div>\n    <div class=\"heat-grid accent wo-heat-grid\" role=\"img\" aria-label=\"Календарь тренировок за 20 недель\"><i></i><i class=\"l2\"></i><i></i><i class=\"l3\"></i><i></i><i class=\"l1\"></i><i></i><i class=\"l3\"></i><i></i><i class=\"l2\"></i><i></i><i class=\"l3\"></i><i></i><i></i><i></i><i class=\"l3\"></i><i></i><i class=\"l2\"></i><i></i><i class=\"l4\"></i><i></i><i class=\"l2\"></i><i></i><i class=\"l3\"></i><i></i><i></i><i class=\"l2\"></i><i></i><i></i><i class=\"l3\"></i><i></i><",
+        "rect": {
+          "x": 14,
+          "y": 182.6640625,
+          "width": 362,
+          "height": 239.3046875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798460420076,
+      "sentAt": 1798460421812,
+      "resolvedAt": 1798460446024,
+      "resolution": "Перевёл теплокарту на workouts-390.html на полноразмерный календарь за 365 дней (52 недели, фиксированные клетки 14×14px) с видимым горизонтальным скроллом, закреплёнными днями недели слева и автоскроллом к декабрю — показывается ровно столько недель, сколько влезает в экран."
+    }
+  ]
+}
