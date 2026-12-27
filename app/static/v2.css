@@ -724,7 +724,7 @@ body.mobile .chart-host { height: 168px; }
 .chart-foot b { color: var(--fg); font-variant-numeric: tabular-nums; }
 .kpi-corridor { height: 5px; background: var(--border); border-radius: 99px; position: relative; margin-top: 2px; }
 .kpi-corridor-ok { position: absolute; top: 0; bottom: 0; background: var(--good-bd); border-radius: 99px; }
-.kpi-corridor-pin { position: absolute; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); border: 2px solid var(--card); transform: translateX(-50%); }
+.kpi-corridor-pin { position: absolute; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--card); transform: translateX(-50%); }
 
 /* Token palette groups */
 .token-grid-8 { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
@@ -1081,7 +1081,7 @@ html { color-scheme: dark; }
 #app .track > i, #app .kpi .track > i { display: block; height: 100%; border-radius: inherit; }
 #app .kpi-corridor { height: 5px; background: var(--border); border-radius: 99px; position: relative; margin-top: 2px; }
 #app .kpi-corridor-ok { position: absolute; top: 0; bottom: 0; background: var(--good-bd); border-radius: 99px; }
-#app .kpi-corridor-pin { position: absolute; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); border: 2px solid var(--card); transform: translateX(-50%); }
+#app .kpi-corridor-pin { position: absolute; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--card); transform: translateX(-50%); }
 #app .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
 /* readiness (dashboard) */
