@@ -108,7 +108,6 @@ function updateMobileTopbar(){
   let mode='hidden',title='',back=null;
   if(state.view==='dashboard')mode='home';
   else if(state.view==='workout'){mode='nested';title='Тренировка';back=()=>changeView('workouts')}
-  else if(state.view==='statistics'&&state.statsMode==='day'){mode='nested';title='По дням';back=()=>setStatsMode('overview')}
   else if(state.view==='settings'&&state.settingsCategory){mode='nested';title=SETTINGS_CATS[state.settingsCategory][0];back=()=>setSettingsCategory(null)}
   if(!mobile||mode==='hidden'){bar.hidden=true;bar.classList.remove('is-home');return}
   bar.hidden=false;bar.classList.toggle('is-home',mode==='home');
