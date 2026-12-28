@@ -6,6 +6,17 @@
 <title>SWYRE v2 — Native App · Статистика по дням — 844px</title>
 <link rel="stylesheet" href="native-v2.css">
 <link rel="stylesheet" href="tweaks.css">
+<style>
+/* 844 landscape: compact header with mode/period filters, day nav, week strip */
+body.mobile.landscape-844 .app-shell .page-head.compact-bar,
+body.mobile.landscape-844 .page-head.compact-bar { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px 12px; }
+body.mobile.landscape-844 .page-head.compact-bar .segmented.mode-switch { width: 220px; max-width: 100%; display: grid; grid-template-columns: 1fr 1fr; justify-self: start; }
+body.mobile.landscape-844 .page-head.compact-bar .page-actions { width: auto; flex: none; justify-self: end; }
+body.mobile.landscape-844 .page-head.compact-bar .page-actions .day-nav { width: auto; display: inline-flex; }
+body.mobile.landscape-844 .page-head.compact-bar .page-actions .day-date { flex: none; }
+body.mobile.landscape-844 .page-head.compact-bar .week-strip { grid-column: 1 / -1; }
+body.mobile.landscape-844 .page-head.compact-bar .day-head-meta { grid-column: 1 / -1; }
+</style>
 </head>
 <body class="mobile landscape-844">
 <div class="shell">

@@ -1179,10 +1179,10 @@ function renderHeatmap(){
     let alpha=0.08,color=pal.muted;
     if(state.hm==='steps'){
       const s=byDay.get(c.iso)?.steps||0;
-      if(s>0){color=pal.c2;alpha=s>=10000?1:s>=7500?0.72:s>=5000?0.45:0.22}
+      if(s>0){color=pal.c1;alpha=s>=10000?1:s>=7500?0.72:s>=5000?0.48:0.3}
     }else{
       const ws=woByDay.get(c.iso)||[];
-      if(ws.length){const mins=ws.reduce((a,b)=>a+(b.duration_s||0)/60,0);color=pal.c1;alpha=mins>=60?1:mins>=35?0.7:0.42}
+      if(ws.length){const mins=ws.reduce((a,b)=>a+(b.duration_s||0)/60,0);color=pal.c1;alpha=mins>=60?1:mins>=35?0.72:mins>=20?0.48:0.3}
     }
     ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();
     if(ctx.roundRect)ctx.roundRect(x,y,size,size,2);else ctx.rect(x,y,size,size);
