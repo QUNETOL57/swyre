@@ -1198,8 +1198,11 @@ html { color-scheme: dark; }
 #app .chart-box { height: 260px; position: relative; width: 100%; }
 #app .chart-box.short { height: 190px; }
 #app .chart-box canvas { width: 100%; height: 100%; display: block; }
-#app .heatmap-wrap { width: 100%; overflow-x: auto; }
-#app .heatmap-wrap canvas { width: 100%; height: 126px; display: block; }
+#app .heatmap-wrap { width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; -webkit-overflow-scrolling: touch; max-width: 100%; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--subtle) var(--background); }
+#app .heatmap-wrap::-webkit-scrollbar { height: 6px; }
+#app .heatmap-wrap::-webkit-scrollbar-track { background: var(--background); border-radius: 99px; }
+#app .heatmap-wrap::-webkit-scrollbar-thumb { background: var(--subtle); border-radius: 99px; }
+#app .heatmap-wrap canvas { width: auto; height: auto; display: block; }
 #app .stats-row1 { align-items: stretch; }
 #app .stats-bento3 { margin-top: 0; }
 #app .stats-desktop-extra { display: grid; gap: 12px; }
@@ -1527,7 +1530,6 @@ body.mobile #app .wo-desk-extra{display:none!important}
 #app .stats-row1 .card{display:grid;gap:12px;align-content:start}
 body.mobile #app .stats-row1 .card-head{flex-wrap:wrap}
 body.mobile #app .stats-row1 .chart-box{height:220px}
-body.mobile #app .heatmap-wrap canvas{height:110px}
 
 #app .rec-info-btn::after{display:none!important}
 
