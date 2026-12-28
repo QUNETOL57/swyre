@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Регистрация (Invite) — Phone 390px</title>
-  <link rel="stylesheet" href="ogd-design.css">
+  <title>Вход — Desktop 1440px</title>
+  <link rel="stylesheet" href="swyre-design.css">
   <link rel="stylesheet" href="tweaks.css">
 </head>
 <body data-ogd-view="auth">
@@ -15,16 +15,16 @@
       </h1>
       <form id="authForm" data-dc-id="auth-form">
         <label>Имя пользователя<input name="username" value="qunetol" autocomplete="username" required minlength="2" maxlength="40"></label>
-        <label>Пароль<input name="password" type="password" value="••••••••••••" autocomplete="new-password" required minlength="12"></label>
-        <label id="confirmField">Повторите пароль<input name="confirm" type="password" value="••••••••••••" autocomplete="new-password" minlength="12"></label>
-        <button class="btn primary full" type="submit" id="authSubmit" data-dc-id="auth-submit">Создать аккаунт</button>
+        <label>Пароль<input name="password" type="password" value="••••••••••••" autocomplete="current-password" required minlength="12"></label>
+        <label id="confirmField" hidden>Повторите пароль<input name="confirm" type="password" value="••••••••••••" autocomplete="new-password" minlength="12" disabled></label>
+        <button class="btn primary full" type="submit" id="authSubmit" data-dc-id="auth-submit">Войти</button>
       </form>
-      <p id="authSwitch" class="tiny muted">Уже есть аккаунт? <a href="#">Войти</a></p>
+      <p id="authSwitch" class="tiny muted" hidden>Уже есть аккаунт? <a href="#">Войти</a></p>
       <p id="authError" class="error" role="alert"></p>
     </section>
   </main>
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
-  <script src="ogd-charts.js" defer></script>
+  <script src="swyre-charts.js" defer></script>
 </body>
 </html>

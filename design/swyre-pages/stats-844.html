@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Статистика — Desktop 1440px</title>
-  <link rel="stylesheet" href="ogd-design.css">
+  <title>Статистика — Phone Landscape 844px</title>
+  <link rel="stylesheet" href="swyre-design.css">
   <link rel="stylesheet" href="tweaks.css">
 </head>
 <body data-ogd-view="statistics">
@@ -40,7 +40,7 @@
             </span>
           </a>
           <div class="topbar-title"><span class="breadcrumb">ЗДОРОВЬЕ</span><h1>Статистика</h1></div>
-        </div>
+        <div class="tb-actions"><button type="button" class="tb-icon-btn" aria-label="Фильтр периода"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button></div></div>
       </header>
             <section class="view" id="view-statistics" data-dc-id="view-statistics">
         <div class="toolbar" data-dc-id="stats-toolbar"><div><h2>Ваше здоровье</h2><p class="muted" id="rangeCaption">—</p></div><div class="pills" id="periods" data-dc-id="stats-periods"><button data-period="day">День</button><button data-period="week">Неделя</button><button data-period="month">Месяц</button><button data-period="year">Год</button><button data-period="all" class="active">Всё время</button></div></div>
@@ -122,6 +122,6 @@
   </div>
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
-  <script src="ogd-charts.js" defer></script>
+  <script src="swyre-charts.js" defer></script>
 </body>
 </html>

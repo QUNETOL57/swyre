@@ -1,6 +1,8 @@
 {
   "version": 1,
   "title": "SWYRE — UI-элементы",
+  "kind": "prototype",
+  "description": "Токены, бейджи, иконки видов спорта и настроек, кнопки, поля ввода и навигационные контролы SWYRE v2.",
   "artboards": [
     {
       "id": "ui-elements",

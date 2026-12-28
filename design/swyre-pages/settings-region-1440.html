@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Настройки — Профиль и расчёты — Desktop 1440px</title>
-  <link rel="stylesheet" href="ogd-design.css">
+  <title>Настройки — Регион и время — Desktop 1440px</title>
+  <link rel="stylesheet" href="swyre-design.css">
   <link rel="stylesheet" href="tweaks.css">
 </head>
 <body data-ogd-view="settings">
@@ -57,15 +57,15 @@
 
               <div class="wo-hero-main">
 
-                <div class="wo-hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="settingsHeroIconPath" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0"/></svg></div>
+                <div class="wo-hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="settingsHeroIconPath" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div>
 
                 <div>
 
                   <div class="eyebrow">НАСТРОЙКИ</div>
 
-                  <h2 class="wo-hero-title" id="settingsTitle">Профиль и расчёты</h2>
+                  <h2 class="wo-hero-title" id="settingsTitle">Регион и время</h2>
 
-                  <div class="wo-hero-meta"><span id="settingsSub">Физиология, пол, норма сна и модель нагрузки</span></div>
+                  <div class="wo-hero-meta"><span id="settingsSub">Часовой пояс для отображения и разбивки по дням</span></div>
 
                 </div>
 
@@ -198,7 +198,7 @@
           </form>
         </div>
     </div>
-    <div class="settings-detail-panel" data-settings-panel="profile" data-dc-id="settings-panel-profile">
+    <div class="settings-detail-panel" data-settings-panel="profile" data-dc-id="settings-panel-profile" hidden>
         <div class="panel" data-dc-id="settings-physiology">
           <h3>Физиология и модель нагрузки</h3>
           <p class="muted">Параметры для Banister TRIMP, HRmax (Tanaka), долга сна (Kitamura) и усталости мышц.</p>
@@ -226,7 +226,7 @@
           </div>
         </div>
     </div>
-    <div class="settings-detail-panel" data-settings-panel="region" data-dc-id="settings-panel-region" hidden>
+    <div class="settings-detail-panel" data-settings-panel="region" data-dc-id="settings-panel-region">
         <div class="panel" data-dc-id="settings-timezone">
           <h3>Время и регион</h3>
           <form id="timezoneForm">
@@ -253,6 +253,6 @@
   </div>
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
-  <script src="ogd-charts.js" defer></script>
+  <script src="swyre-charts.js" defer></script>
 </body>
 </html>

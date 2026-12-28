@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Настройки — Доступ — Desktop 1440px</title>
-  <link rel="stylesheet" href="ogd-design.css">
+  <title>Настройки — Тренировки — Desktop 1440px</title>
+  <link rel="stylesheet" href="swyre-design.css">
   <link rel="stylesheet" href="tweaks.css">
 </head>
 <body data-ogd-view="settings">
@@ -57,15 +57,15 @@
 
               <div class="wo-hero-main">
 
-                <div class="wo-hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="settingsHeroIconPath" d="M16 19v-1.5a4.5 4.5 0 0 0-9 0V19M11.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM19 8v6M16 11h6"/></svg></div>
+                <div class="wo-hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="settingsHeroIconPath" d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></div>
 
                 <div>
 
                   <div class="eyebrow">НАСТРОЙКИ</div>
 
-                  <h2 class="wo-hero-title" id="settingsTitle">Доступ</h2>
+                  <h2 class="wo-hero-title" id="settingsTitle">Тренировки</h2>
 
-                  <div class="wo-hero-meta"><span id="settingsSub">Приглашения для новых пользователей</span></div>
+                  <div class="wo-hero-meta"><span id="settingsSub">Объединение записей Open Gym и Mi Fitness</span></div>
 
                 </div>
 
@@ -164,7 +164,7 @@
           <p class="tiny muted">Создайте токен в Open Gym → Настройки → API-токены, только чтение тренировок.</p>
         </div>
     </div>
-    <div class="settings-detail-panel" data-settings-panel="workouts" data-dc-id="settings-panel-workouts" hidden>
+    <div class="settings-detail-panel" data-settings-panel="workouts" data-dc-id="settings-panel-workouts">
         <div class="panel" data-dc-id="settings-merge">
           <h3>Объединение тренировок</h3>
           <p class="muted">Open Gym — основная запись тренировки. Данные Mi Fitness (пульс, калории, дистанция) дополняют её. Тренировки со стартом в пределах окна считаются одной.</p>
@@ -236,7 +236,7 @@
           <p class="tiny muted">Влияет на отображение времени и разбивку по дням для новых импортов и синхронизации. Ранее загруженные данные остаются в исходном поясе.</p>
         </div>
     </div>
-    <div class="settings-detail-panel" data-settings-panel="access" data-dc-id="settings-panel-access">
+    <div class="settings-detail-panel" data-settings-panel="access" data-dc-id="settings-panel-access" hidden>
         <div class="panel" id="adminPanel" data-dc-id="settings-invites">
           <h3>Приглашения</h3>
           <p class="muted">Ссылка действует 7 дней и работает один раз. Отправьте её новому участнику.</p>
@@ -253,6 +253,6 @@
   </div>
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
-  <script src="ogd-charts.js" defer></script>
+  <script src="swyre-charts.js" defer></script>
 </body>
 </html>
