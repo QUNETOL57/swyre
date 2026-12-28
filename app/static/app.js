@@ -134,7 +134,7 @@ function updateStatsFilterUI(){
   const periodGroup=$('#statsPeriodGroup'),dayGroup=$('#statsDayNavGroup');
   if(periodGroup)periodGroup.hidden=isDay;
   if(dayGroup)dayGroup.hidden=!isDay;
-  const hasFilter=isDay||state.period!=='year';
+  const hasFilter=isDay||state.period!=='all';
   const dot=$('#statsFilterDot');if(dot)dot.hidden=!hasFilter;
   const btn=$('#statsFilterToggle');
   if(btn){
