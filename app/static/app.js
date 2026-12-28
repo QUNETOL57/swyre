@@ -4,7 +4,7 @@ function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getCom
 {const m=document.querySelector('meta[name="theme-color"]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'theme-color'}));m.content=cssColor('--background')}
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const state={user:null,period:'all',dashboardPromise:null,statsPromise:null,statsPromisePeriod:null,statsLoadedPeriod:null,workoutsPromise:null,workoutsLoaded:false,settingsLoaded:false,daily:[],heatDaily:[],workouts:[],allWorkouts:null,heatWorkouts:[],selectedDate:null,view:'dashboard',settingsCategory:null,activeWorkout:null,workoutMetricKey:'steps',authMode:'login',invite:null,hm:'steps',woPeriod:'year',woSports:[],woSystems:[],woDay:null,woListLimit:50,woFiltersOpen:false,woSportMenuOpen:false,woSportQuery:'',woPeriodMenuOpen:false,woHeatScrollRight:true,xiaomi:null,xiaomiPoll:null,importOpen:null,dayHr:[],dayHrDate:null,imports:[],importsHidden:(()=>{try{return localStorage.getItem('ogd_imports_dismissed')==='1'}catch{return false}})(),importsPoll:null,importWatched:new Set(),recovery:null,recDayCache:{},recDayPending:new Set(),recDate:null,recMuscleFilter:'all',recSelectedMuscle:null,recAcwrMode:'acwr',statsMode:'overview',statsDayDate:null};
+const state={user:null,period:'year',dashboardPromise:null,statsPromise:null,statsPromisePeriod:null,statsLoadedPeriod:null,workoutsPromise:null,workoutsLoaded:false,settingsLoaded:false,daily:[],heatDaily:[],workouts:[],allWorkouts:null,heatWorkouts:[],selectedDate:null,view:'dashboard',settingsCategory:null,activeWorkout:null,workoutMetricKey:'steps',authMode:'login',invite:null,hm:'steps',woPeriod:'year',woSports:[],woSystems:[],woDay:null,woListLimit:50,woFiltersOpen:false,woSportMenuOpen:false,woSportQuery:'',woPeriodMenuOpen:false,woHeatScrollRight:true,xiaomi:null,xiaomiPoll:null,importOpen:null,dayHr:[],dayHrDate:null,imports:[],importsHidden:(()=>{try{return localStorage.getItem('ogd_imports_dismissed')==='1'}catch{return false}})(),importsPoll:null,importWatched:new Set(),recovery:null,recDayCache:{},recDayPending:new Set(),recDate:null,recMuscleFilter:'all',recSelectedMuscle:null,recAcwrMode:'acwr',statsMode:'overview',statsDayDate:null};
 const userTz=()=>state.user?.timezone||'Europe/Moscow';
 const colors={blue:cssColor('--pink'),green:cssColor('--cyan'),amber:cssColor('--amber'),purple:cssColor('--purple'),red:cssColor('--red'),cyan:cssColor('--cyan'),muted:cssColor('--muted'),border:cssColor('--border')};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -134,7 +134,7 @@ function updateStatsFilterUI(){
   const periodGroup=$('#statsPeriodGroup'),dayGroup=$('#statsDayNavGroup');
   if(periodGroup)periodGroup.hidden=isDay;
   if(dayGroup)dayGroup.hidden=!isDay;
-  const hasFilter=isDay||state.period!=='all';
+  const hasFilter=isDay||state.period!=='year';
   const dot=$('#statsFilterDot');if(dot)dot.hidden=!hasFilter;
   const btn=$('#statsFilterToggle');
   if(btn){
@@ -202,7 +202,9 @@ async function loadStatistics(force=false){
       else if(heat)state.heatDaily=heat.daily||state.heatDaily;
       state.statsLoadedPeriod=period;
       const first=state.daily[0]?.date,last=state.daily.at(-1)?.date;
-      $('#rangeCaption').textContent=first&&last?`${first} — ${last} · данные по Москве`:'Загрузите архив данных, чтобы увидеть аналитику';
+      const periodLabels={day:'за день',week:'за неделю',month:'за месяц',year:'за год',all:'за всё время'};
+      const periodTxt=periodLabels[period]||periodLabels.year;
+      $('#rangeCaption').textContent=first&&last?`${first} — ${last} · ${periodTxt}`:'Загрузите архив данных, чтобы увидеть аналитику';
       if(state.view==='statistics')renderAnalytics();
     }catch(err){notice(err.message||'Не удалось загрузить статистику',true)}
     finally{state.statsPromise=null;state.statsPromisePeriod=null;setViewLoading('statistics',false)}
