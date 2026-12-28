@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextNumber": 42,
+  "nextNumber": 43,
   "comments": [
     {
       "id": "c-241b5d899655",
@@ -960,6 +960,30 @@
       "sentAt": 1798467940541,
       "resolvedAt": 1798468320424,
       "resolution": "Вернул в статистику (1440/844/390/360) все старые графики из прежней версии: профиль недели, сравнение тренировок, пульсовые зоны, сон, пульс, стресс, калории, вес и рекорды; календарь активности перекрашен в акцентный розовый."
+    },
+    {
+      "id": "c-50239fc73f42",
+      "number": 42,
+      "body": "не делай мизерным делай как в тренировках с прокруткой",
+      "anchor": {
+        "artboardId": "stats-390",
+        "dcId": "activity-heatmap",
+        "path": "#view-statistics > div:nth-of-type(4) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Календарь за 12 месяцев Активность по дням Шаги Тренировки",
+        "html": "<div class=\"panel\" data-dc-id=\"activity-heatmap\">\n            <div class=\"panel-head\"><div><h3>Календарь за 12 месяцев</h3><p class=\"muted\">Активность по дням</p></div><div class=\"pills\" id=\"hmPills\"><button data-hm=\"steps\" class=\"active\">Шаги</button><button data-hm=\"workouts\">Тренировки</button></div></div>\n            <div class=\"heatmap-wrap\"><canvas id=\"heatmapChart\" style=\"height:126px\" width=\"676\" height=\"252\"></canvas></div>\n          </div>",
+        "rect": {
+          "x": 13,
+          "y": 748.703125,
+          "width": 364,
+          "height": 210
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798468370626,
+      "sentAt": 1798468422388,
+      "resolvedAt": 1798468498798,
+      "resolution": "Календарь активности на stats-390 теперь с крупными ячейками 14px и горизонтальной прокруткой как в разделе «Тренировки», с автопрокруткой к последним месяцам."
     }
   ]
 }

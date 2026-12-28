@@ -884,9 +884,12 @@ function renderHeatmap(){
   }
   const cols=(cells.length?cells[cells.length-1].col:52)+1;
   const gap=2,left=22,top=16;
-  const avail=Math.max(240,($('#heatmapChart').parentElement.clientWidth||320)-4);
-  const size=Math.max(3,Math.min(9.5,(avail-left)/Math.max(1,cols)-gap));
-  const d=setupCanvas('heatmapChart');if(!d)return;
+  const size=14;
+  const gridW=left+cols*(size+gap)-gap;
+  const canvasW=gridW+4;
+  const canvasEl=$('#heatmapChart');if(!canvasEl)return;
+  canvasEl.style.height=Math.round(top+7*(size+gap)+4)+'px';
+  const d=setupCanvas('heatmapChart',canvasW);if(!d)return;
   const{ctx}=d,pal=palette();
   const labelSize=Math.max(7.5,Math.min(9.5,size));
   const byDay=new Map(daily.map(r=>[r.date,r])),woByDay=new Map();
@@ -928,6 +931,11 @@ function renderHeatmap(){
     showTip(clientX,clientY,lines.join('\n'));
     return true;
   });
+  const wrap=canvas.parentElement;
+  if(wrap){
+    wrap.style.overflowX='auto';
+    requestAnimationFrame(()=>{wrap.scrollLeft=wrap.scrollWidth});
+  }
 }
 
 function renderWeekday(rows,wos){

@@ -229,7 +229,10 @@ input[type=file]:focus-visible{outline:none;border-color:var(--pink);box-shadow:
   .import-table .import-progress{min-width:76px}
 }
 
-.heatmap-wrap{overflow:hidden;padding-bottom:2px}
+.heatmap-wrap{overflow-x:auto;overflow-y:hidden;padding-bottom:6px;-webkit-overflow-scrolling:touch;max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--subtle) var(--background)}
+.heatmap-wrap::-webkit-scrollbar{height:6px}
+.heatmap-wrap::-webkit-scrollbar-track{background:var(--background);border-radius:99px}
+.heatmap-wrap::-webkit-scrollbar-thumb{background:var(--subtle);border-radius:99px}
 .panel-head .pills{flex-wrap:wrap}
 .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .rec{padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
