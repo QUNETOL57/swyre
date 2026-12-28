@@ -2405,7 +2405,7 @@ function renderWorkoutPage(w){
   const page=$('#workoutPage');if(!page)return;
   const raw=w.raw||{},gym=w.gym?.detail;
   const isGym=w.source==='opengym'||w.kind==='opengym'||!!w.gym;
-  const eyebrow=`${dateFmt(w.start_ts)} · ${w.merged?'Open Gym · Mi Fitness':isGym?'Open Gym':'Mi Fitness'}`;
+  const eyebrow=dateFmt(w.start_ts);
   const endTs=w.end_ts||((w.start_ts||0)+(w.duration_s||0));
   const hrPts=workoutHrPoints(w);
   const zones=workoutZonesMinutes(w,hrPts);
