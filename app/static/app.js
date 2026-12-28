@@ -2474,6 +2474,7 @@ function renderWorkoutPage(w){
       const rows=(e.setRows||[]);
       const maxBpm=Math.max(0,...rows.map(r=>r.hr?.bpm||0));
       const hasChart=hrPts.length&&rows.some(r=>r.atSec);
+      const ec=exColor(exIdx);
       const setRowsHtml=rows.length?`<div class="wo-set-list"><div class="wo-set-head"><span>№</span><span>Вес × повт. · время</span><span>Пульс</span></div>${rows.map((row,idx)=>{
         const s=row.raw||{},at=row.atSec,hr=row.hr;
         const timeBits=[];if(at)timeBits.push(timeFmt(at));
@@ -2483,10 +2484,9 @@ function renderWorkoutPage(w){
         const zc=hr?zoneCls(hr.bpm):'';
         const bw=hr?Math.max(12,Math.min(100,Math.round((hr.bpm-60)/(hrMax-60)*100))):0;
         const bpmTxt=hr?`${hr.exact?'':'~'}${Math.round(hr.bpm)}<small>уд/м</small>`:'—';
-        return `<div class="wo-set-row${hr&&hr.bpm===maxBpm&&maxBpm>0?' peak':''}"><span class="wo-set-num">${idx+1}</span><div class="wo-set-load"><b>${s.w!=null?`${bentoNum(Number(s.w),Number(s.w)%1?1:0)} кг`:''}${s.w!=null&&s.r!=null?' × ':''}${s.r!=null?s.r:''}</b><small>${esc(timeBits.join(' · '))}</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm ${zc}">${bpmTxt}</span><i class="wo-hr-meter ${zc}"><b style="width:${bw}%"></b></i>${restVal?`<span class="wo-set-rest">отдых ${restVal}</span>`:''}</div></div>`;
+        return `<div class="wo-set-row${hr&&hr.bpm===maxBpm&&maxBpm>0?' peak':''}"><span class="wo-set-num" style="color:${ec};border-color:${ec}66;background:var(--card-inner)">${idx+1}</span><div class="wo-set-load"><b>${s.w!=null?`${bentoNum(Number(s.w),Number(s.w)%1?1:0)} кг`:''}${s.w!=null&&s.r!=null?' × ':''}${s.r!=null?s.r:''}</b><small>${esc(timeBits.join(' · '))}</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm ${zc}">${bpmTxt}</span><i class="wo-hr-meter ${zc}"><b style="width:${bw}%"></b></i>${restVal?`<span class="wo-set-rest">отдых ${restVal}</span>`:''}</div></div>`;
       }).join('')}</div>`:'';
       const fullSec=e.fullSec||0,workSec=e.execSec||e.setsDurSec||0,restSec=e.intraGapSum||0,restAvg=e.intraGapAvg||0;
-      const ec=exColor(exIdx);
       return `<details class="ex-acc">
         <summary>
           <span class="ex-idx" style="color:${ec};border-color:${ec}66;background:var(--card-inner)">${exIdx+1}</span>
@@ -2799,7 +2799,7 @@ function renderWorkoutExCharts(w){
     if(!samples.length)return;
     const markers=rows.map((r,idx)=>({
       x0:r.startSec,x1:Math.max(r.startSec+12,r.endSec),
-      color:r.durSec!=null?cssColor('--cyan'):cssColor('--pink'),
+      color:exColor(exIdx),
       label:`#${idx+1}`,
     }));
     const data=samples.map(s=>{
