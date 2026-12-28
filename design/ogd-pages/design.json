@@ -49,10 +49,10 @@
       "title": "Обзор — Desktop 1440px",
       "file": "dash-1440.html",
       "width": 1440,
-      "height": 990,
+      "height": 991,
       "group": "02 · Обзор (Сводка дня)",
       "x": 0,
-      "y": 960
+      "y": 860
     },
     {
       "id": "dash-844",
@@ -62,17 +62,17 @@
       "height": 1209,
       "group": "02 · Обзор (Сводка дня)",
       "x": 1520,
-      "y": 960
+      "y": 860
     },
     {
       "id": "dash-390",
       "title": "Обзор — Phone 390px",
       "file": "dash-390.html",
       "width": 390,
-      "height": 1113,
+      "height": 1114,
       "group": "02 · Обзор (Сводка дня)",
       "x": 2444,
-      "y": 960
+      "y": 860
     },
     {
       "id": "dash-360",
@@ -82,37 +82,37 @@
       "height": 1130,
       "group": "02 · Обзор (Сводка дня)",
       "x": 2914,
-      "y": 960
+      "y": 860
     },
     {
       "id": "stats-1440",
       "title": "Статистика — Desktop 1440px",
       "file": "stats-1440.html",
       "width": 1440,
-      "height": 953,
+      "height": 954,
       "group": "03 · Статистика",
       "x": 0,
-      "y": 4860
+      "y": 2149
     },
     {
       "id": "stats-844",
       "title": "Статистика — Phone Landscape 844px",
       "file": "stats-844.html",
       "width": 844,
-      "height": 1364,
+      "height": 1365,
       "group": "03 · Статистика",
       "x": 1520,
-      "y": 4860
+      "y": 2149
     },
     {
       "id": "stats-390",
       "title": "Статистика — Phone 390px",
       "file": "stats-390.html",
       "width": 390,
-      "height": 1083,
+      "height": 1084,
       "group": "03 · Статистика",
       "x": 2444,
-      "y": 4860
+      "y": 2149
     },
     {
       "id": "stats-360",
@@ -122,87 +122,87 @@
       "height": 1055,
       "group": "03 · Статистика",
       "x": 2914,
-      "y": 4860
+      "y": 2149
     },
     {
       "id": "workouts-1440",
       "title": "Тренировки — Desktop 1440px",
       "file": "workouts-1440.html",
       "width": 1440,
-      "height": 900,
+      "height": 848,
       "group": "04 · Тренировки",
       "x": 0,
-      "y": 10420
+      "y": 3594
     },
     {
       "id": "workouts-844",
       "title": "Тренировки — Phone Landscape 844px",
       "file": "workouts-844.html",
       "width": 844,
-      "height": 900,
+      "height": 800,
       "group": "04 · Тренировки",
       "x": 1520,
-      "y": 10420
+      "y": 3594
     },
     {
       "id": "workouts-390",
       "title": "Тренировки — Phone 390px",
       "file": "workouts-390.html",
       "width": 390,
-      "height": 900,
+      "height": 846,
       "group": "04 · Тренировки",
       "x": 2444,
-      "y": 10420
+      "y": 3594
     },
     {
       "id": "workouts-360",
       "title": "Тренировки — Phone Compact 360px",
       "file": "workouts-360.html",
       "width": 360,
-      "height": 900,
+      "height": 835,
       "group": "04 · Тренировки",
       "x": 2914,
-      "y": 10420
+      "y": 3594
     },
     {
       "id": "wo-gym-1440",
       "title": "Силовая — Desktop 1440px",
       "file": "wo-gym-1440.html",
       "width": 1440,
-      "height": 1401,
+      "height": 1593,
       "group": "05 · Детали тренировки (Силовая)",
       "x": 0,
-      "y": 12140
+      "y": 4522
     },
     {
       "id": "wo-gym-844",
       "title": "Силовая — Phone Landscape 844px",
       "file": "wo-gym-844.html",
       "width": 844,
-      "height": 1619,
+      "height": 2089,
       "group": "05 · Детали тренировки (Силовая)",
       "x": 1520,
-      "y": 12140
+      "y": 4522
     },
     {
       "id": "wo-gym-390",
       "title": "Силовая — Phone 390px",
       "file": "wo-gym-390.html",
       "width": 390,
-      "height": 1559,
+      "height": 1880,
       "group": "05 · Детали тренировки (Силовая)",
       "x": 2444,
-      "y": 12140
+      "y": 4522
     },
     {
       "id": "wo-gym-360",
       "title": "Силовая — Phone Compact 360px",
       "file": "wo-gym-360.html",
       "width": 360,
-      "height": 1522,
+      "height": 1838,
       "group": "05 · Детали тренировки (Силовая)",
       "x": 2914,
-      "y": 12140
+      "y": 4522
     },
     {
       "id": "wo-sport-1440",
@@ -212,7 +212,7 @@
       "height": 2150,
       "group": "06 · Детали тренировки (Плавание и Сноуборд)",
       "x": 0,
-      "y": 17140
+      "y": 6691
     },
     {
       "id": "wo-sport-844",
@@ -222,7 +222,7 @@
       "height": 2650,
       "group": "06 · Детали тренировки (Плавание и Сноуборд)",
       "x": 1520,
-      "y": 17140
+      "y": 6691
     },
     {
       "id": "wo-sport-390",
@@ -232,7 +232,7 @@
       "height": 3250,
       "group": "06 · Детали тренировки (Плавание и Сноуборд)",
       "x": 2444,
-      "y": 17140
+      "y": 6691
     },
     {
       "id": "wo-sport-360",
@@ -242,7 +242,7 @@
       "height": 3400,
       "group": "06 · Детали тренировки (Плавание и Сноуборд)",
       "x": 2914,
-      "y": 17140
+      "y": 6691
     },
     {
       "id": "compare-1440",
@@ -252,7 +252,7 @@
       "height": 820,
       "group": "07 · Сравнение",
       "x": 0,
-      "y": 20740
+      "y": 10171
     },
     {
       "id": "compare-844",
@@ -262,7 +262,7 @@
       "height": 1080,
       "group": "07 · Сравнение",
       "x": 1520,
-      "y": 20740
+      "y": 10171
     },
     {
       "id": "compare-390",
@@ -272,7 +272,7 @@
       "height": 1340,
       "group": "07 · Сравнение",
       "x": 2444,
-      "y": 20740
+      "y": 10171
     },
     {
       "id": "compare-360",
@@ -282,47 +282,47 @@
       "height": 1380,
       "group": "07 · Сравнение",
       "x": 2914,
-      "y": 20740
+      "y": 10171
     },
     {
       "id": "settings-1440",
       "title": "Настройки — Desktop 1440px",
       "file": "settings-1440.html",
       "width": 1440,
-      "height": 900,
+      "height": 683,
       "group": "08 · Настройки",
       "x": 0,
-      "y": 22320
+      "y": 11631
     },
     {
       "id": "settings-844",
       "title": "Настройки — Phone Landscape 844px",
       "file": "settings-844.html",
       "width": 844,
-      "height": 900,
+      "height": 718,
       "group": "08 · Настройки",
       "x": 1520,
-      "y": 22320
+      "y": 11631
     },
     {
       "id": "settings-390",
       "title": "Настройки — Phone 390px",
       "file": "settings-390.html",
       "width": 390,
-      "height": 900,
+      "height": 741,
       "group": "08 · Настройки",
       "x": 2444,
-      "y": 22320
+      "y": 11631
     },
     {
       "id": "settings-360",
       "title": "Настройки — Phone Compact 360px",
       "file": "settings-360.html",
       "width": 360,
-      "height": 900,
+      "height": 736,
       "group": "08 · Настройки",
       "x": 2914,
-      "y": 22320
+      "y": 11631
     },
     {
       "id": "settings-integrations-1440",
@@ -332,7 +332,7 @@
       "height": 1400,
       "group": "08.1 · Настройки — разделы",
       "x": 3354,
-      "y": 22320
+      "y": 12452
     },
     {
       "id": "settings-workouts-1440",
@@ -342,7 +342,7 @@
       "height": 950,
       "group": "08.1 · Настройки — разделы",
       "x": 4874,
-      "y": 22320
+      "y": 12452
     },
     {
       "id": "settings-goals-1440",
@@ -352,7 +352,7 @@
       "height": 1050,
       "group": "08.1 · Настройки — разделы",
       "x": 6394,
-      "y": 22320
+      "y": 12452
     },
     {
       "id": "settings-profile-1440",
@@ -362,7 +362,7 @@
       "height": 1250,
       "group": "08.1 · Настройки — разделы",
       "x": 7914,
-      "y": 22320
+      "y": 12452
     },
     {
       "id": "settings-region-1440",
@@ -372,7 +372,7 @@
       "height": 850,
       "group": "08.1 · Настройки — разделы",
       "x": 9434,
-      "y": 22320
+      "y": 12452
     },
     {
       "id": "settings-access-1440",
@@ -382,47 +382,47 @@
       "height": 800,
       "group": "08.1 · Настройки — разделы",
       "x": 10954,
-      "y": 22320
+      "y": 12452
     },
     {
       "id": "recovery-1440",
       "title": "Состояние и нагрузка — Desktop 1440px",
       "file": "recovery-1440.html",
       "width": 1440,
-      "height": 1872,
+      "height": 2102,
       "group": "09 · Состояние и нагрузка",
       "x": 0,
-      "y": 25650
+      "y": 13932
     },
     {
       "id": "recovery-844",
       "title": "Состояние и нагрузка — Phone Landscape 844px",
       "file": "recovery-844.html",
       "width": 844,
-      "height": 2845,
+      "height": 2959,
       "group": "09 · Состояние и нагрузка",
       "x": 1520,
-      "y": 25650
+      "y": 13932
     },
     {
       "id": "recovery-390",
       "title": "Состояние и нагрузка — Phone 390px",
       "file": "recovery-390.html",
       "width": 390,
-      "height": 3464,
+      "height": 3578,
       "group": "09 · Состояние и нагрузка",
       "x": 2444,
-      "y": 25650
+      "y": 13932
     },
     {
       "id": "recovery-360",
       "title": "Состояние и нагрузка — Phone Compact 360px",
       "file": "recovery-360.html",
       "width": 360,
-      "height": 3484,
+      "height": 3615,
       "group": "09 · Состояние и нагрузка",
       "x": 2914,
-      "y": 25650
+      "y": 13932
     },
     {
       "id": "stats-day-844",
@@ -432,17 +432,17 @@
       "height": 1001,
       "group": "03.1 · Статистика — По дням",
       "x": 1520,
-      "y": 29534
+      "y": 17627
     },
     {
       "id": "stats-day-390",
       "title": "Статистика — По дням — Phone 390px",
       "file": "stats-day-390.html",
       "width": 390,
-      "height": 1126,
+      "height": 1127,
       "group": "03.1 · Статистика — По дням",
       "x": 2444,
-      "y": 29534
+      "y": 17627
     },
     {
       "id": "stats-day-360",
@@ -452,7 +452,7 @@
       "height": 1101,
       "group": "03.1 · Статистика — По дням",
       "x": 2914,
-      "y": 29534
+      "y": 17627
     }
   ],
   "tweaks": [
