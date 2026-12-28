@@ -71,6 +71,7 @@ class User(BaseModelDB):
     goal_weekly_steps = mapped_column(Integer, default=70000, server_default="70000", nullable=False)
     goal_weekly_intensity_minutes = mapped_column(Integer, default=210, server_default="210", nullable=False)
     goal_weekly_workouts = mapped_column(Integer, default=4, server_default="4", nullable=False)
+    goal_weight_kg = mapped_column(Float, nullable=True)
     age = mapped_column(Integer, nullable=True)
     sex = mapped_column(String(12), default="male", server_default="male", nullable=False)
     height_cm = mapped_column(Float, nullable=True)
@@ -282,6 +283,7 @@ class GoalsChoice(BaseModel):
     weekly_steps: int | None = Field(default=None, ge=0, le=700000)
     weekly_intensity_minutes: int | None = Field(default=None, ge=0, le=10080)
     weekly_workouts: int | None = Field(default=None, ge=0, le=50)
+    weight_kg: float | None = Field(default=None, ge=30, le=300)
 
 
 class GymInput(BaseModel):
@@ -329,6 +331,7 @@ def startup():
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS goal_weekly_steps INTEGER NOT NULL DEFAULT 70000"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS goal_weekly_intensity_minutes INTEGER NOT NULL DEFAULT 210"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS goal_weekly_workouts INTEGER NOT NULL DEFAULT 4"))
+        conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS goal_weight_kg DOUBLE PRECISION"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS age INTEGER"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS sex VARCHAR(12) NOT NULL DEFAULT 'male'"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS height_cm DOUBLE PRECISION"))
@@ -495,6 +498,7 @@ def _goals(user):
         "weekly_steps": user.goal_weekly_steps,
         "weekly_intensity_minutes": user.goal_weekly_intensity_minutes,
         "weekly_workouts": user.goal_weekly_workouts,
+        "weight_kg": user.goal_weight_kg,
     }
 
 
@@ -574,6 +578,7 @@ def set_goals(body: GoalsChoice, user: User = Depends(current_user), db: Session
         user.goal_weekly_intensity_minutes = body.weekly_intensity_minutes
     if body.weekly_workouts is not None:
         user.goal_weekly_workouts = body.weekly_workouts
+    user.goal_weight_kg = body.weight_kg
     db.commit()
     return {"goals": _goals(user)}
 

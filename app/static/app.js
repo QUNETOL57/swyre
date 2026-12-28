@@ -229,11 +229,22 @@ function renderKpis(rows,wos){
   if(!weightRows.length)weightRows=state.heatDaily.filter(r=>r.weight!=null);
   const latest=weightRows.at(-1),first=weightRows[0];
   const delta=latest&&first&&weightRows.length>1?latest.weight-first.weight:null;
+  const weightGoal=Number(goals.weight_kg)||0;
+  let weightBadgeCls='pink';
+  if(weightGoal>0&&latest){
+    if(Math.abs(latest.weight-weightGoal)<=0.5)weightBadgeCls='good';
+    else if(delta!=null){
+      const dAfter=Math.abs(latest.weight-weightGoal),dBefore=Math.abs(first.weight-weightGoal);
+      weightBadgeCls=dAfter<dBefore-0.05?'good':dAfter>dBefore+0.05?'bad':'warn';
+    }else weightBadgeCls='warn';
+  }
+  const weightBadgeTxt=delta!=null?`${delta>0?'+':delta<0?'−':''}${Math.abs(delta).toFixed(1)} кг`:'';
+  const weightFoot=weightGoal>0?`цель ${weightGoal.toFixed(1).replace(/\.0$/,'')} кг`:(latest?'цель не задана':'нет измерений');
   const cards=[
     {label:'Шаги',badge:stepsPct!=null?`<span class="badge ${stepsPct>=95?'good':'warn'}">${stepsPct}%</span>`:'',val:avgSteps!=null?`${fmt(avgSteps)}<small>ср/день</small>`:'—',foot:stepsGoal?`цель ${fmt(stepsGoal)}`:'цель не задана'},
     {label:'Тренировки',badge:`<span class="badge good">${fmt(wos.length)}</span>`,val:fmt(wos.length),foot:`${Math.floor(woHours)} ч ${String(Math.round((woHours%1)*60)).padStart(2,'0')} м`},
     {label:'Сон',badge:sleepDelta!=null?`<span class="badge ${Math.abs(sleepDelta)<=20?'good':'warn'}">${sleepDelta>0?'+':sleepDelta<0?'−':''}${Math.abs(Math.round(sleepDelta))} мин</span>`:'',val:avgSleep!=null?fmtMin(avgSleep):'—',foot:`цель ${(sleepNorm/60).toFixed(1).replace('.',',').replace(/,0$/,'')} ч`},
-    {label:'Вес',badge:delta!=null?`<span class="badge pink">тренд</span>`:'',val:latest?`${latest.weight.toFixed(1)}<small>кг</small>`:'—',foot:delta!=null?`${delta>0?'+':''}${delta.toFixed(1)} кг за период`:'нет измерений'},
+    {label:'Вес',badge:weightBadgeTxt?`<span class="badge ${weightBadgeCls}">${weightBadgeTxt}</span>`:'',val:latest?`${latest.weight.toFixed(1)}<small>кг</small>`:'—',foot:weightFoot},
   ];
   $('#kpis').innerHTML=cards.map(k=>`<div class="kpi"><div class="kpi-top"><span>${k.label}</span>${k.badge}</div><div class="kpi-val">${k.val}</div><div class="kpi-foot"><span class="muted">${k.foot}</span></div></div>`).join('');
 }
@@ -3128,14 +3139,15 @@ function fillGoals(goals){
   const values={steps:goals.steps??10000,calories:goals.calories??500,intensity_minutes:goals.intensity_minutes??30,weekly_steps:goals.weekly_steps??((goals.steps??10000)*7),weekly_intensity_minutes:goals.weekly_intensity_minutes??((goals.intensity_minutes??30)*7),weekly_workouts:goals.weekly_workouts??4};
   for(const key of Object.keys(values)){if(form[key])form[key].value=values[key]}
   if(form.sleep_hours)form.sleep_hours.value=Math.round((goals.sleep_minutes||0)/6)/10;
+  if(form.weight_kg)form.weight_kg.value=goals.weight_kg??'';
 }
 async function saveGoals(e){
   e.preventDefault();
   const data=Object.fromEntries(new FormData(e.currentTarget));
-  const payload={steps:Number(data.steps),calories:Number(data.calories),sleep_minutes:Math.round(Number(data.sleep_hours)*60),intensity_minutes:Number(data.intensity_minutes),weekly_steps:Number(data.weekly_steps),weekly_intensity_minutes:Number(data.weekly_intensity_minutes),weekly_workouts:Number(data.weekly_workouts)};
+  const payload={steps:Number(data.steps),calories:Number(data.calories),sleep_minutes:Math.round(Number(data.sleep_hours)*60),intensity_minutes:Number(data.intensity_minutes),weekly_steps:Number(data.weekly_steps),weekly_intensity_minutes:Number(data.weekly_intensity_minutes),weekly_workouts:Number(data.weekly_workouts),weight_kg:data.weight_kg!==''?Number(data.weight_kg):null};
   try{
     const result=await api('/api/preferences/goals',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    state.user.goals=result.goals;state.recDayCache={};state.recDayPending.clear();toast('Цели сохранены');if(state.view==='dashboard')renderDailyDashboard();if(state.view==='recovery')await loadRecovery();
+    state.user.goals=result.goals;state.recDayCache={};state.recDayPending.clear();toast('Цели сохранены');if(state.view==='dashboard')renderDailyDashboard();if(state.view==='recovery')await loadRecovery();if(state.view==='statistics')renderKpis(state.daily,state.workouts);
   }catch(err){notice(err.message,true)}
 }
 function fillPhysiology(phys){
