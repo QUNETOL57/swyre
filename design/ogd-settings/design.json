@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "title": "SWYRE — Настройки: вложенные экраны (мобильные)",
+  "kind": "prototype",
+  "description": "Вложенные экраны настроек SWYRE v2 (Native App): Интеграции, Цели, Профиль и расчёты, Регион и время, Объединение тренировок, Доступ — в разрешениях 844 / 390 / 360.",
+  "artboards": [
+    {
+      "id": "settings-integrations-844",
+      "title": "Интеграции — Phone Landscape 844px",
+      "file": "settings-integrations-844.html",
+      "width": 844,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 0,
+      "y": 600
+    },
+    {
+      "id": "settings-integrations-390",
+      "title": "Интеграции — Phone 390px",
+      "file": "settings-integrations-390.html",
+      "width": 390,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 924,
+      "y": 600
+    },
+    {
+      "id": "settings-integrations-360",
+      "title": "Интеграции — Phone 360px",
+      "file": "settings-integrations-360.html",
+      "width": 360,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 1394,
+      "y": 600
+    },
+    {
+      "id": "settings-goals-844",
+      "title": "Цели — Phone Landscape 844px",
+      "file": "settings-goals-844.html",
+      "width": 844,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 0,
+      "y": 1660
+    },
+    {
+      "id": "settings-goals-390",
+      "title": "Цели — Phone 390px",
+      "file": "settings-goals-390.html",
+      "width": 390,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 924,
+      "y": 1660
+    },
+    {
+      "id": "settings-goals-360",
+      "title": "Цели — Phone 360px",
+      "file": "settings-goals-360.html",
+      "width": 360,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 1394,
+      "y": 1660
+    },
+    {
+      "id": "settings-profile-844",
+      "title": "Профиль — Phone Landscape 844px",
+      "file": "settings-profile-844.html",
+      "width": 844,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 0,
+      "y": 2720
+    },
+    {
+      "id": "settings-profile-390",
+      "title": "Профиль — Phone 390px",
+      "file": "settings-profile-390.html",
+      "width": 390,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 924,
+      "y": 2720
+    },
+    {
+      "id": "settings-profile-360",
+      "title": "Профиль — Phone 360px",
+      "file": "settings-profile-360.html",
+      "width": 360,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 1394,
+      "y": 2720
+    },
+    {
+      "id": "settings-region-844",
+      "title": "Регион и время — Phone Landscape 844px",
+      "file": "settings-region-844.html",
+      "width": 844,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 0,
+      "y": 3780
+    },
+    {
+      "id": "settings-region-390",
+      "title": "Регион и время — Phone 390px",
+      "file": "settings-region-390.html",
+      "width": 390,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 924,
+      "y": 3780
+    },
+    {
+      "id": "settings-region-360",
+      "title": "Регион и время — Phone 360px",
+      "file": "settings-region-360.html",
+      "width": 360,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 1394,
+      "y": 3780
+    },
+    {
+      "id": "settings-workouts-844",
+      "title": "Объединение тренировок — Phone Landscape 844px",
+      "file": "settings-workouts-844.html",
+      "width": 844,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 0,
+      "y": 4840
+    },
+    {
+      "id": "settings-workouts-390",
+      "title": "Объединение тренировок — Phone 390px",
+      "file": "settings-workouts-390.html",
+      "width": 390,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 924,
+      "y": 4840
+    },
+    {
+      "id": "settings-workouts-360",
+      "title": "Объединение тренировок — Phone 360px",
+      "file": "settings-workouts-360.html",
+      "width": 360,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 1394,
+      "y": 4840
+    },
+    {
+      "id": "settings-access-844",
+      "title": "Доступ — Phone Landscape 844px",
+      "file": "settings-access-844.html",
+      "width": 844,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 0,
+      "y": 5900
+    },
+    {
+      "id": "settings-access-390",
+      "title": "Доступ — Phone 390px",
+      "file": "settings-access-390.html",
+      "width": 390,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 924,
+      "y": 5900
+    },
+    {
+      "id": "settings-access-360",
+      "title": "Доступ — Phone 360px",
+      "file": "settings-access-360.html",
+      "width": 360,
+      "height": 900,
+      "group": "Настройки — вложенные экраны",
+      "x": 1394,
+      "y": 5900
+    }
+  ]
+}
