@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextNumber": 34,
+  "nextNumber": 38,
   "comments": [
     {
       "id": "c-241b5d899655",
@@ -769,6 +769,102 @@
       "sentAt": 1798187485505,
       "resolvedAt": 1798187565456,
       "resolution": "Заменил непонятный пилл «Всё ▾» на такую же иконку фильтра, как в «Тренировках» (.tb-icon-btn), которая раскрывает/скрывает панель периодов #periods на мобилке."
+    },
+    {
+      "id": "c-b1f6f0c1fa9a",
+      "number": 34,
+      "body": "замени на акцентный цвет",
+      "anchor": {
+        "artboardId": "stats-1440",
+        "dcId": "activity-heatmap",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Календарь за 12 месяцев Активность по дням Шаги Тренировки меньше больше",
+        "html": "<article class=\"card\" data-dc-id=\"activity-heatmap\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Календарь за 12 месяцев</div><div class=\"card-sub\">Активность по дням</div></div><div class=\"segmented\"><button class=\"active\">Шаги</button><button>Тренировки</button></div></div>\n    <div class=\"heat-grid\" style=\"grid-template-columns:repeat(24,minmax(0,1fr))\"><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l4\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i clas",
+        "rect": {
+          "x": 945.953125,
+          "y": 232.5859375,
+          "width": 462.0390625,
+          "height": 281.8828125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467020194,
+      "sentAt": 1798467074863,
+      "resolvedAt": 1798467233560,
+      "resolution": "Перевёл календарь активности на акцентный розовый цвет (heat-grid accent)."
+    },
+    {
+      "id": "c-3ee3ff4b6c03",
+      "number": 35,
+      "body": "сделай меньше на таком экране",
+      "anchor": {
+        "artboardId": "stats-844",
+        "dcId": "steps-chart",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Шаги по дням Цель 10 000 · скользящее среднее 14 дн. ср. 8 940 0 3.5k 7k 10.5k 14k 05 09 13 18 цель 10k ≥ 10k Ср. 14 дн. Цель Сегодня",
+        "html": "<article class=\"card\" data-dc-id=\"steps-chart\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Шаги по дням</div><div class=\"card-sub\">Цель 10 000 · скользящее среднее 14 дн.</div></div><span class=\"badge lime\">ср. 8 940</span></div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 148\" role=\"img\" aria-label=\"Шаги по дням\">\n    <line x1=\"34\" y1=\"128.0\" x2=\"332\" y2=\"128.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"131.0\" text-anchor=\"end\" class=\"b-axis\">0</text>\n    <line x1=\"34\" y1=\"99.0\" x2=\"332\" y2=\"99.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"102.0\" text-anchor=\"end\" class=\"b-axis\">3.5k</text>\n    <line x1=\"34\" y1=\"70.0\" x2=\"332\" y2=\"70.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"73.0\" text-anchor=\"end\" class=\"b-axis\">7k</text>\n    <line x1=\"34\" y1=\"41.0\" x2=\"332\" y2=\"41.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"44.0\" text-anchor=\"end\" class=\"b-axis\">10.5k</text>\n    <line x1=\"34\" y1=\"12.0\" x2=\"332\" y2=\"12.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"15.0\" text-anchor=\"end\" class=\"b-axis\">14k</text>\n    <rect x=\"37.4\" y=\"66.7\" width=\"14.5\" height=\"61.3\" rx=\"2.5\" fill=\"var(--border-strong)\" fill-opacity=\"0.95\"></rect>\n    <text x=\"44.6\" y=\"143\" text-anchor=\"midd",
+        "rect": {
+          "x": 20,
+          "y": 204.234375,
+          "width": 804,
+          "height": 439.5546875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467057527,
+      "sentAt": 1798467074863,
+      "resolvedAt": 1798467233560,
+      "resolution": "Ограничил высоту графика шагов на 844px: SVG 340×148 уменьшен до height 140px и центрирован."
+    },
+    {
+      "id": "c-62b64b1a3e26",
+      "number": 36,
+      "body": "сделай меньше на таком экране",
+      "anchor": {
+        "artboardId": "stats-844",
+        "dcId": "activity-heatmap",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Календарь активности Последние 12 недель 12 недель меньше больше Нажмите на день для сводки По дням ›",
+        "html": "<article class=\"card\" data-dc-id=\"activity-heatmap\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Календарь активности</div><div class=\"card-sub\">Последние 12 недель</div></div><span class=\"badge\">12 недель</span></div>\n  <div class=\"heat-grid\" style=\"grid-template-columns:repeat(12,minmax(0,1fr))\"><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l4\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l1\"></i><i class=\"l1\"></i><i class=\"\"></i",
+        "rect": {
+          "x": 20,
+          "y": 653.7890625,
+          "width": 804,
+          "height": 646.5859375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467063975,
+      "sentAt": 1798467074863,
+      "resolvedAt": 1798467233560,
+      "resolution": "Уменьшил календарь активности на 844px: ячейки 18px с компактной сеткой 12 колонок."
+    },
+    {
+      "id": "c-a50e3a0bb27d",
+      "number": 37,
+      "body": "сделай меньше",
+      "anchor": {
+        "artboardId": "stats-390",
+        "dcId": "activity-heatmap",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Календарь активности Последние 12 недель 12 недель меньше больше Нажмите на день для сводки По дням ›",
+        "html": "<article class=\"card\" data-dc-id=\"activity-heatmap\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Календарь активности</div><div class=\"card-sub\">Последние 12 недель</div></div><span class=\"badge\">12 недель</span></div>\n  <div class=\"heat-grid\" style=\"grid-template-columns:repeat(12,minmax(0,1fr))\"><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l4\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l1\"></i><i class=\"l1\"></i><i class=\"\"></i",
+        "rect": {
+          "x": 14,
+          "y": 655.3515625,
+          "width": 362,
+          "height": 351.9609375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467071619,
+      "sentAt": 1798467074863,
+      "resolvedAt": 1798467233560,
+      "resolution": "Уменьшил календарь активности на 390px: ячейки 14px с шагом 3px."
     }
   ]
 }

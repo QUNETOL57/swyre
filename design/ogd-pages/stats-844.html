@@ -6,6 +6,11 @@
 <title>SWYRE v2 — Native App · Статистика — 844px</title>
 <link rel="stylesheet" href="native-v2.css">
 <link rel="stylesheet" href="tweaks.css">
+<style>
+/* 844 landscape: keep steps chart and activity heatmap compact */
+[data-dc-id="steps-chart"] .bento-chart-svg { height: 140px; width: auto; max-width: 100%; margin: 0 auto; display: block; }
+[data-dc-id="activity-heatmap"] .heat-grid { grid-template-columns: repeat(12, 18px) !important; gap: 4px; justify-content: start; }
+</style>
 </head>
 <body class="mobile landscape-844 root-no-topbar">
 <div class="shell">
