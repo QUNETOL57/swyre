@@ -1243,7 +1243,7 @@ body.mobile #app #statsOverview { gap: 12px; }
 #app #statsFilterPanel .filter-group { min-width: 0; }
 #app #statsFilterPanel .filter-grow { flex: 1 1 280px; }
 #app #statsFilterPanel .segmented { display: grid; padding: 3px; width: 100%; }
-#app #statsFilterPanel #periods { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#app #statsFilterPanel #periods { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #app #statsFilterPanel .segmented button { text-align: center; height: 32px; padding: 0 8px; border-radius: var(--r-xs); font-size: 12px; font-weight: 600; white-space: nowrap; }
 #app #statsFilterPanel .day-nav { width: 100%; display: flex; }
 #app #statsFilterPanel .day-date { flex: 1; justify-content: center; }

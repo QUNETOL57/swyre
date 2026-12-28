@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/swyre-icon.svg?v=153">
   <link rel="stylesheet" href="/styles.css?v=153">
   <link rel="stylesheet" href="/extras.css?v=157">
-  <link rel="stylesheet" href="/v2.css?v=28">
+  <link rel="stylesheet" href="/v2.css?v=29">
 </head>
 <body>
 <main id="auth" class="auth-wrap" hidden>
@@ -236,7 +236,7 @@
             <div class="filter-group filter-grow" id="statsPeriodGroup">
               <span class="filter-label">Период</span>
               <div class="segmented" id="periods" data-dc-id="period-segmented">
-                <button data-period="day">День</button><button data-period="week">Неделя</button><button data-period="month">Месяц</button><button data-period="year" class="active">Год</button><button data-period="all">Всё</button>
+                <button data-period="week">Неделя</button><button data-period="month">Месяц</button><button data-period="year" class="active">Год</button><button data-period="all">Всё</button>
               </div>
             </div>
             <div class="filter-group filter-grow" id="statsDayNavGroup" hidden>
@@ -301,6 +301,20 @@
             <div class="chart-stats" id="sdPulseStats"></div>
             <div class="phase-bar" style="height:10px" id="sdZonesBar"></div>
             <div class="phase-legend" id="sdZonesLegend"></div>
+          </article>
+          <article class="card" id="sdSleepCard">
+            <div class="card-head">
+              <div><div class="card-title">Сон</div><div class="card-sub">Фазы, режим и стабильность за неделю</div></div>
+              <span class="badge good dot" id="sdSleepBadge">—</span>
+            </div>
+            <div class="bento-sleep-stages"><div class="phase-bar" style="height:10px" id="sdSleepStages"></div><div class="phase-legend" id="sdSleepLegend"></div></div>
+            <div class="mini-grid">
+              <div class="mini-stat"><span>Отбой</span><b id="sdBedtime">—</b></div>
+              <div class="mini-stat"><span>Подъём</span><b id="sdWakeTime">—</b></div>
+              <div class="mini-stat"><span>Долг сна</span><b class="dot-warn" id="sdSleepDebt">—</b></div>
+              <div class="mini-stat"><span>Стабильность</span><b id="sdSleepConsistency">—</b></div>
+            </div>
+            <div class="bento-sleep-week-wrap"><div class="bento-sleep-week" id="sdSleepWeek"></div><div class="bento-sleep-week-labels" id="sdSleepWeekLabels"></div></div>
           </article>
         </div>
       </section>
@@ -482,6 +496,6 @@
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
   <script src="/body-geometry.js?v=149" defer></script>
-  <script src="/app.js?v=175" defer></script>
+  <script src="/app.js?v=176" defer></script>
 </body>
 </html>

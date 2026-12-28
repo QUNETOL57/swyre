@@ -1633,6 +1633,31 @@ async function renderStatsDay(load=true){
       <div class="kpi"><div class="kpi-top"><span>RHR</span>${rhr!=null?'<span class="badge good">норма</span>':''}</div><div class="kpi-val">${rhr!=null?fmt(Math.round(rhr)):'—'}<small>уд/мин</small></div><div class="kpi-foot"><span class="muted">${recNow?.summary?.rhr_mu!=null?`цель ${Number(recNow.summary.rhr_mu).toFixed(1)} · z ${z>=0?'+':'−'}${Math.abs(Number(z||0)).toFixed(1)}`:''}</span></div><div class="kpi-corridor"><div class="kpi-corridor-ok" style="left:28%;width:44%"></div><span class="kpi-corridor-pin" style="left:${pin}%"></span></div></div>`;
   }
   await renderStatsDayPulse(date,day,workouts,recNow);
+  {
+    const badge=$('#sdSleepBadge'),stages=$('#sdSleepStages'),legend=$('#sdSleepLegend');
+    const setText=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
+    const goals=state.user?.goals||{},sleepNorm=effectiveSleepNorm(goals,recNow);
+    if(!day||day.sleep_min==null){
+      if(badge){badge.textContent='нет данных';badge.className='badge'}if(stages)stages.innerHTML='';if(legend)legend.innerHTML='';
+      ['sdBedtime','sdWakeTime','sdSleepDebt','sdSleepConsistency'].forEach(id=>setText(id,'—'));
+      if($('#sdSleepWeek'))$('#sdSleepWeek').innerHTML='';if($('#sdSleepWeekLabels'))$('#sdSleepWeekLabels').innerHTML='';
+    }else{
+      const sleep=Number(day.sleep_min),deep=Number(day.sleep_deep)||0,rem=Number(day.sleep_rem)||0,light=Math.max(0,sleep-deep-rem),total=deep+rem+light||1;
+      if(badge){badge.textContent=bentoHours(sleep);badge.className='badge good dot'}
+      if(stages)stages.innerHTML=deep+rem>0?[deep,rem,light].map((m,i)=>`<span style="width:${(m/total*100).toFixed(2)}%;background:${['var(--b-deep)','var(--purple)','var(--b-light-bar)'][i]}"></span>`).join(''):`<span style="width:100%;background:var(--b-sleep)"></span>`;
+      if(legend)legend.innerHTML=deep+rem>0?[['Глубокий',deep,'var(--b-deep)'],['REM',rem,'var(--purple)'],['Лёгкий',light,'var(--b-light-bar)']].map(([n,m,c])=>`<span><i style="background:${c}"></i>${n} ${fmtMin(m)}</span>`).join(''):`<span><i style="background:var(--b-sleep)"></i>Сон ${fmtMin(sleep)}</span>`;
+      setText('sdBedtime',fmtClock(day.sleep_bedtime));
+      setText('sdWakeTime',fmtClock(day.sleep_waketime));
+      const debt=recNow?.summary?.sleep_debt_min;
+      const debtEl=document.getElementById('sdSleepDebt');
+      if(debtEl){debtEl.textContent=debt==null?'—':debt>0?`−${recFmtMin(debt)}`:'0';debtEl.className=debt!=null&&debt>30?'dot-warn':''}
+      const midSd=recNow?.summary?.midpoint_sd_min;
+      setText('sdSleepConsistency',midSd!=null?`${Math.round(midSd)}%`:'—');
+      const minS=360,maxS=560;
+      if($('#sdSleepWeek'))$('#sdSleepWeek').innerHTML=weekDates.map(d=>{const row=byDay.get(d),m=row?.sleep_min,i=m>0?bentoClamp((m-minS)/(maxS-minS)*100,12,100):4;return `<span class="${d===date?'today':''} ${m>=sleepNorm&&sleepNorm?'goal':''}" data-sd-date="${d}" role="button" tabindex="0" aria-label="Открыть день ${esc(fmtDate(d))}" title="${esc(fmtDate(d))}${m>0?` · ${fmtMin(m)}`:''} · нажмите, чтобы открыть день"><i style="height:${i}%"></i></span>`}).join('');
+      if($('#sdSleepWeekLabels'))$('#sdSleepWeekLabels').innerHTML=weekDates.map(d=>`<small class="${d===date?'today':''}" data-sd-date="${d}" role="button" tabindex="0" aria-label="Открыть день ${esc(fmtDate(d))}">${bentoWeekday(d)}</small>`).join('');
+    }
+  }
   $$('#statsDay [data-sd-date]').forEach(btn=>btn.addEventListener('click',()=>{state.statsDayDate=btn.dataset.sdDate;state.selectedDate=btn.dataset.sdDate;renderStatsDay(true)}));
 }
 async function renderStatsDayPulse(date,day,workouts,recNow){
