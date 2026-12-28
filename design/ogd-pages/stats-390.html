@@ -1,127 +1,99 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Статистика — Phone 390px</title>
-  <link rel="stylesheet" href="ogd-design.css">
-  <link rel="stylesheet" href="tweaks.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWYRE v2 — Native App · Статистика — 390px</title>
+<link rel="stylesheet" href="native-v2.css">
+<link rel="stylesheet" href="tweaks.css">
 </head>
-<body data-ogd-view="statistics">
-  <div id="app" class="app-shell">
-    <aside class="sidebar" data-dc-id="sidebar">
-      <a class="brand" href="#" aria-label="SWYRE dashboard" data-dc-id="brand-logo">
-        <span class="brand-logo">
-          <span class="logo-line"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -6 462 112" aria-hidden="true"><g fill="none" stroke="#f74f9e" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52L29 29C47 11 57 43 76 16"/><path d="M10 72L32 50C51 31 60 67 81 37L88 27"/><path d="M25 83L38 70C55 53 66 88 85 60L95 45"/></g><g fill="#d4d4d4" transform="translate(118.3331 72.967) scale(1.13)"><path transform="translate(0 0)" d="M 27.2 1.2 C 22.03 1.2 17.77 0.45 14.43 -1.06 C 11.09 -2.57 8.6 -4.63 6.94 -7.25 C 5.29 -9.88 4.35 -12.85 4.13 -16.18 L 17.3 -16.18 C 17.5 -14.86 17.95 -13.64 18.66 -12.55 C 19.37 -11.45 20.41 -10.58 21.8 -9.92 C 23.19 -9.26 24.93 -8.93 27.03 -8.93 C 28.82 -8.93 30.34 -9.19 31.61 -9.71 C 32.88 -10.22 33.84 -10.95 34.49 -11.89 C 35.14 -12.82 35.46 -13.9 35.46 -15.13 C 35.46 -16.74 35.05 -18 34.23 -18.93 C 33.42 -19.85 32.23 -20.57 30.67 -21.09 C 29.11 -21.61 27.17 -22 24.84 -22.27 C 21.76 -22.74 19 -23.35 16.57 -24.1 C 14.14 -24.86 12.08 -25.83 10.38 -27.03 C 8.69 -28.23 7.4 -29.74 6.53 -31.56 C 5.65 -33.38 5.22 -35.57 5.22 -38.15 C 5.22 -41.16 6.05 -43.86 7.71 -46.22 C 9.37 -48.59 11.77 -50.44 14.89 -51.79 C 18.02 -53.13 21.78 -53.8 26.16 -53.8 C 32.52 -53.8 37.46 -52.45 40.96 -49.73 C 44.46 -47.02 46.55 -43.32 47.22 -38.63 L 34.79 -38.63 C 34.38 -40.22 33.43 -41.45 31.94 -42.31 C 30.45 -43.18 28.47 -43.61 26 -43.61 C 23.41 -43.61 21.43 -43.15 20.07 -42.23 C 18.7 -41.32 18.02 -40.07 18.02 -38.48 C 18.02 -37.42 18.32 -36.46 18.92 -35.59 C 19.52 -34.73 20.59 -33.98 22.13 -33.35 C 23.66 -32.72 25.8 -32.2 28.52 -31.8 C 33.23 -31.12 37.07 -30.24 40.04 -29.17 C 43.01 -28.1 45.21 -26.52 46.65 -24.45 C 48.08 -22.37 48.77 -19.51 48.7 -15.88 C 48.7 -12.3 47.81 -9.24 46.03 -6.7 C 44.25 -4.15 41.75 -2.2 38.54 -0.84 C 35.33 0.52 31.55 1.2 27.2 1.2 Z M 27.2 1.2 "/><path transform="translate(51.190625 0)" d="M 17.5 0 L 1.95 -52.6 L 14.98 -52.6 L 24.55 -14.39 L 34.93 -52.6 L 49.56 -52.6 L 59.98 -14.44 L 69.51 -52.6 L 82.59 -52.6 L 67.04 0 L 53.36 0 L 42.27 -39.5 L 31.18 0 Z M 17.5 0 "/><path transform="translate(134.490625 0)" d="M 13.66 22 L 25.29 -5.6 L 22.28 -5.6 L 2.36 -52.6 L 16.7 -52.6 L 30.95 -17.89 L 44.04 -52.6 L 58.09 -52.6 L 27.55 22 Z M 13.66 22 "/><path transform="translate(193.696875 0)" d="M 6.93 0 L 6.93 -52.6 L 18.67 -52.6 L 19.82 -43.44 C 21.17 -45.73 22.83 -47.64 24.8 -49.16 C 26.77 -50.69 29.07 -51.85 31.71 -52.63 C 34.35 -53.41 37.27 -53.8 40.48 -53.8 L 40.48 -39.87 L 33.3 -39.87 C 31.52 -39.87 29.83 -39.66 28.24 -39.23 C 26.65 -38.81 25.24 -38.1 24.02 -37.11 C 22.79 -36.11 21.84 -34.75 21.16 -33.03 C 20.48 -31.31 20.13 -29.16 20.13 -26.58 L 20.13 0 Z M 6.93 0 "/><path transform="translate(234.6375 0)" d="M 30.5 1.2 C 25.5 1.2 21.1 0.07 17.3 -2.2 C 13.5 -4.46 10.54 -7.64 8.41 -11.72 C 6.29 -15.8 5.22 -20.51 5.22 -25.86 C 5.22 -31.32 6.27 -36.15 8.38 -40.36 C 10.49 -44.57 13.44 -47.86 17.24 -50.23 C 21.04 -52.61 25.47 -53.8 30.54 -53.8 C 35.71 -53.8 40.12 -52.67 43.76 -50.4 C 47.4 -48.13 50.18 -45.04 52.12 -41.11 C 54.05 -37.18 55.02 -32.73 55.02 -27.75 C 55.02 -27.09 55.02 -26.36 55 -25.59 C 54.98 -24.81 54.92 -23.97 54.81 -23.07 L 14.66 -23.07 L 14.66 -31.23 L 41.8 -31.23 C 41.71 -35 40.6 -37.93 38.48 -40 C 36.37 -42.08 33.73 -43.11 30.55 -43.11 C 28.27 -43.11 26.19 -42.53 24.32 -41.37 C 22.45 -40.2 20.97 -38.47 19.87 -36.17 C 18.77 -33.88 18.22 -30.96 18.22 -27.44 L 18.22 -24.53 C 18.22 -21.46 18.71 -18.8 19.7 -16.57 C 20.69 -14.34 22.09 -12.62 23.91 -11.41 C 25.72 -10.2 27.88 -9.6 30.39 -9.6 C 33.17 -9.6 35.29 -10.07 36.76 -11 C 38.23 -11.94 39.38 -13.23 40.19 -14.86 L 53.63 -14.86 C 52.71 -11.86 51.18 -9.13 49.03 -6.69 C 46.88 -4.24 44.24 -2.32 41.11 -0.91 C 37.98 0.5 34.44 1.2 30.5 1.2 Z M 30.5 1.2 "/></g></svg></span>
-        </span>
-      </a>
-      <div class="side-label">РАЗДЕЛЫ</div>
-      <nav class="nav" data-dc-id="main-nav">
-        <button class="nav-item" data-view="dashboard" data-dc-id="nav-dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span class="nav-label"><span class="nav-full">Обзор</span><span class="nav-short" aria-hidden="true">Обзор</span></span></button>
-        <button class="nav-item" data-view="recovery" data-dc-id="nav-recovery"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z"/><path d="M8 12h2l1.5-2.5L13 14l1.5-2H16"/></svg></span><span class="nav-label"><span class="nav-full">Состояние</span><span class="nav-short" aria-hidden="true">Статус</span></span></button>
-        <button class="nav-item" data-view="workouts" data-dc-id="nav-workouts"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span><span class="nav-label"><span class="nav-full">Тренировки</span><span class="nav-short" aria-hidden="true">Спорт</span></span></button>
-        <button class="nav-item active" data-view="statistics" data-dc-id="nav-statistics"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg></span><span class="nav-label"><span class="nav-full">Статистика</span><span class="nav-short" aria-hidden="true">Графики</span></span></button>
-        <button class="nav-item nav-more" type="button" data-more="true" data-dc-id="nav-more"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><span class="nav-label"><span class="nav-full">Ещё</span><span class="nav-short" aria-hidden="true">Ещё</span></span></button>
-        <button class="nav-item nav-secondary" data-view="compare" data-dc-id="nav-compare"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16"/><path d="m16 21 4-4-4-4M20 17H4"/></svg></span><span class="nav-label"><span class="nav-full">Сравнение</span><span class="nav-short" aria-hidden="true">Сравн.</span></span></button>
-        <button class="nav-item nav-secondary" data-view="settings" data-dc-id="nav-settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M13 6h7M4 12h11M19 12h1M4 18h3M11 18h9"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></span><span class="nav-label"><span class="nav-full">Настройки</span><span class="nav-short" aria-hidden="true">Настр.</span></span></button>
-      </nav>
-      <div class="side-bottom" data-dc-id="user-profile-mini">
-        <div class="user-mini"><span class="avatar">Q</span><span><b>qunetol</b><small>Личный профиль</small></span></div>
-        <button class="text-btn" type="button">Выйти</button>
-      </div>
-    </aside>
+<body class="mobile root-no-topbar">
+<div class="shell">
+<div class="m-status" data-dc-id="mobile-status"><span>9:41</span><span>5G · 86%</span></div>
+<main class="main">
 
-    <section class="main-area">
-      <header class="topbar" data-dc-id="mobile-topbar">
-        <div class="topbar-head">
-          <a class="topbar-brand" href="#" aria-label="SWYRE dashboard — обзор">
-            <span class="brand-logo">
-              <span class="logo-line"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -6 462 112" aria-hidden="true"><g fill="none" stroke="#f74f9e" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52L29 29C47 11 57 43 76 16"/><path d="M10 72L32 50C51 31 60 67 81 37L88 27"/><path d="M25 83L38 70C55 53 66 88 85 60L95 45"/></g><g fill="#d4d4d4" transform="translate(118.3331 72.967) scale(1.13)"><path transform="translate(0 0)" d="M 27.2 1.2 C 22.03 1.2 17.77 0.45 14.43 -1.06 C 11.09 -2.57 8.6 -4.63 6.94 -7.25 C 5.29 -9.88 4.35 -12.85 4.13 -16.18 L 17.3 -16.18 C 17.5 -14.86 17.95 -13.64 18.66 -12.55 C 19.37 -11.45 20.41 -10.58 21.8 -9.92 C 23.19 -9.26 24.93 -8.93 27.03 -8.93 C 28.82 -8.93 30.34 -9.19 31.61 -9.71 C 32.88 -10.22 33.84 -10.95 34.49 -11.89 C 35.14 -12.82 35.46 -13.9 35.46 -15.13 C 35.46 -16.74 35.05 -18 34.23 -18.93 C 33.42 -19.85 32.23 -20.57 30.67 -21.09 C 29.11 -21.61 27.17 -22 24.84 -22.27 C 21.76 -22.74 19 -23.35 16.57 -24.1 C 14.14 -24.86 12.08 -25.83 10.38 -27.03 C 8.69 -28.23 7.4 -29.74 6.53 -31.56 C 5.65 -33.38 5.22 -35.57 5.22 -38.15 C 5.22 -41.16 6.05 -43.86 7.71 -46.22 C 9.37 -48.59 11.77 -50.44 14.89 -51.79 C 18.02 -53.13 21.78 -53.8 26.16 -53.8 C 32.52 -53.8 37.46 -52.45 40.96 -49.73 C 44.46 -47.02 46.55 -43.32 47.22 -38.63 L 34.79 -38.63 C 34.38 -40.22 33.43 -41.45 31.94 -42.31 C 30.45 -43.18 28.47 -43.61 26 -43.61 C 23.41 -43.61 21.43 -43.15 20.07 -42.23 C 18.7 -41.32 18.02 -40.07 18.02 -38.48 C 18.02 -37.42 18.32 -36.46 18.92 -35.59 C 19.52 -34.73 20.59 -33.98 22.13 -33.35 C 23.66 -32.72 25.8 -32.2 28.52 -31.8 C 33.23 -31.12 37.07 -30.24 40.04 -29.17 C 43.01 -28.1 45.21 -26.52 46.65 -24.45 C 48.08 -22.37 48.77 -19.51 48.7 -15.88 C 48.7 -12.3 47.81 -9.24 46.03 -6.7 C 44.25 -4.15 41.75 -2.2 38.54 -0.84 C 35.33 0.52 31.55 1.2 27.2 1.2 Z M 27.2 1.2 "/><path transform="translate(51.190625 0)" d="M 17.5 0 L 1.95 -52.6 L 14.98 -52.6 L 24.55 -14.39 L 34.93 -52.6 L 49.56 -52.6 L 59.98 -14.44 L 69.51 -52.6 L 82.59 -52.6 L 67.04 0 L 53.36 0 L 42.27 -39.5 L 31.18 0 Z M 17.5 0 "/><path transform="translate(134.490625 0)" d="M 13.66 22 L 25.29 -5.6 L 22.28 -5.6 L 2.36 -52.6 L 16.7 -52.6 L 30.95 -17.89 L 44.04 -52.6 L 58.09 -52.6 L 27.55 22 Z M 13.66 22 "/><path transform="translate(193.696875 0)" d="M 6.93 0 L 6.93 -52.6 L 18.67 -52.6 L 19.82 -43.44 C 21.17 -45.73 22.83 -47.64 24.8 -49.16 C 26.77 -50.69 29.07 -51.85 31.71 -52.63 C 34.35 -53.41 37.27 -53.8 40.48 -53.8 L 40.48 -39.87 L 33.3 -39.87 C 31.52 -39.87 29.83 -39.66 28.24 -39.23 C 26.65 -38.81 25.24 -38.1 24.02 -37.11 C 22.79 -36.11 21.84 -34.75 21.16 -33.03 C 20.48 -31.31 20.13 -29.16 20.13 -26.58 L 20.13 0 Z M 6.93 0 "/><path transform="translate(234.6375 0)" d="M 30.5 1.2 C 25.5 1.2 21.1 0.07 17.3 -2.2 C 13.5 -4.46 10.54 -7.64 8.41 -11.72 C 6.29 -15.8 5.22 -20.51 5.22 -25.86 C 5.22 -31.32 6.27 -36.15 8.38 -40.36 C 10.49 -44.57 13.44 -47.86 17.24 -50.23 C 21.04 -52.61 25.47 -53.8 30.54 -53.8 C 35.71 -53.8 40.12 -52.67 43.76 -50.4 C 47.4 -48.13 50.18 -45.04 52.12 -41.11 C 54.05 -37.18 55.02 -32.73 55.02 -27.75 C 55.02 -27.09 55.02 -26.36 55 -25.59 C 54.98 -24.81 54.92 -23.97 54.81 -23.07 L 14.66 -23.07 L 14.66 -31.23 L 41.8 -31.23 C 41.71 -35 40.6 -37.93 38.48 -40 C 36.37 -42.08 33.73 -43.11 30.55 -43.11 C 28.27 -43.11 26.19 -42.53 24.32 -41.37 C 22.45 -40.2 20.97 -38.47 19.87 -36.17 C 18.77 -33.88 18.22 -30.96 18.22 -27.44 L 18.22 -24.53 C 18.22 -21.46 18.71 -18.8 19.7 -16.57 C 20.69 -14.34 22.09 -12.62 23.91 -11.41 C 25.72 -10.2 27.88 -9.6 30.39 -9.6 C 33.17 -9.6 35.29 -10.07 36.76 -11 C 38.23 -11.94 39.38 -13.23 40.19 -14.86 L 53.63 -14.86 C 52.71 -11.86 51.18 -9.13 49.03 -6.69 C 46.88 -4.24 44.24 -2.32 41.11 -0.91 C 37.98 0.5 34.44 1.2 30.5 1.2 Z M 30.5 1.2 "/></g></svg></span>
-            </span>
-          </a>
-          <div class="topbar-title"><span class="breadcrumb">ЗДОРОВЬЕ</span><h1>Статистика</h1></div>
-        <div class="tb-actions"><button type="button" class="tb-icon-btn" aria-label="Фильтр периода"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button></div></div>
-      </header>
-            <section class="view" id="view-statistics" data-dc-id="view-statistics">
-        <div class="toolbar" data-dc-id="stats-toolbar"><div><h2>Ваше здоровье</h2><p class="muted" id="rangeCaption">—</p></div><div class="pills" id="periods" data-dc-id="stats-periods"><button data-period="day">День</button><button data-period="week">Неделя</button><button data-period="month">Месяц</button><button data-period="year">Год</button><button data-period="all" class="active">Всё время</button></div></div>
-        <div class="kpis" id="kpis" data-dc-id="stats-kpis"></div>
-
-        <div class="panel" data-dc-id="stats-activity">
-          <div class="panel-head"><div><h3>Шаги по дням и скользящее среднее (14 дн.)</h3><p class="muted">Дневные значения, среднее за 14 дней и цель 10 000 шагов</p></div><div class="legend"><span><i class="dot blue"></i>Шаги</span><span><i class="dot amber"></i>Среднее 14 дн.</span><span><i class="dot green"></i>Цель</span></div></div>
-          <div class="chart-box"><canvas id="activityChart"></canvas></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="panel" data-dc-id="stats-heatmap">
-            <div class="panel-head"><div><h3>Календарь за 12 месяцев</h3><p class="muted">Активность по дням</p></div><div class="pills" id="hmPills"><button data-hm="steps" class="active">Шаги</button><button data-hm="workouts">Тренировки</button></div></div>
-            <div class="heatmap-wrap"><canvas id="heatmapChart" style="height:126px"></canvas></div>
-          </div>
-          <div class="panel" data-dc-id="stats-weekday">
-            <div class="panel-head"><div><h3>Профиль недели (Пн–Вс)</h3><p class="muted">Средние шаги и тренировки по дням недели</p></div><div class="legend"><span><i class="dot blue"></i>Ср. шаги</span><span><i class="dot green"></i>Тренировки</span></div></div>
-            <div class="chart-box" style="height:126px"><canvas id="weekdayChart"></canvas></div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="panel" data-dc-id="stats-sports">
-            <div class="panel-head"><div><h3>Сравнение тренировок</h3><p class="muted">Топ-6 самых частых видов за период</p></div><span class="unit" id="sportSub"></span></div>
-            <div id="sportBreakdown" class="sport-breakdown"></div>
-          </div>
-          <div class="panel" data-dc-id="stats-monthly">
-            <div class="panel-head"><div><h3>Тренировки по месяцам</h3><p class="muted">Количество тренировок за месяц</p></div></div>
-            <div class="chart-box short"><canvas id="monthlyWorkoutsChart"></canvas></div>
-          </div>
-        </div>
-
-        <div class="panel" data-dc-id="stats-zones">
-          <div class="panel-head"><div><h3>Пульсовые зоны в тренировках</h3><p class="muted">Время по зонам, часы</p></div><div class="legend"><span><i class="dot lime"></i>Разминка</span><span><i class="dot green"></i>Жиросжиг.</span><span><i class="dot amber"></i>Аэробная</span><span><i class="dot red"></i>Анаэроб.+</span></div></div>
-          <div class="chart-box short"><canvas id="zonesChart"></canvas></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="panel" data-dc-id="stats-sleep-stages">
-            <div class="panel-head"><div><h3>Сон: фазы и длительность</h3><p class="muted">Глубокий, REM и лёгкий сон по дням</p></div><div class="legend"><span><i class="dot purple"></i>Глубокий</span><span><i class="dot lime"></i>REM</span><span><i class="dot blue"></i>Лёгкий</span><span><i class="dot amber"></i>Ср. 14 дн.</span></div></div>
-            <div class="chart-box short"><canvas id="sleepStagesChart"></canvas></div>
-          </div>
-          <div class="panel" data-dc-id="stats-sleep-schedule">
-            <div class="panel-head"><div><h3>Режим сна: отбой и подъём</h3><p class="muted">Время засыпания и пробуждения</p></div><div class="legend"><span><i class="dot purple"></i>Засыпание</span><span><i class="dot amber"></i>Пробуждение</span></div></div>
-            <div class="chart-box short"><canvas id="sleepScheduleChart"></canvas></div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="panel" data-dc-id="stats-hr">
-            <div class="panel-head"><div><h3>Пульс: покой, средний и разброс</h3><p class="muted">Частота сердечных сокращений по дням</p></div><div class="legend"><span><i class="dot red"></i>Средний</span><span><i class="dot green"></i>В покое (RHR)</span></div></div>
-            <div class="chart-box short"><canvas id="hrChart"></canvas></div>
-          </div>
-          <div class="panel" data-dc-id="stats-stress">
-            <div class="panel-head"><div><h3>Стресс и SpO₂</h3><p class="muted">Средние значения за день</p></div><div class="legend"><span><i class="dot amber"></i>Стресс</span><span><i class="dot lime"></i>SpO₂, %</span></div></div>
-            <div class="chart-box short"><canvas id="stressChart"></canvas></div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="panel" data-dc-id="stats-cal">
-            <div class="panel-head"><div><h3>Активные калории и нагрузка устройства</h3><p class="muted">Калории за день и нагрузка устройства Mi Fitness, TL</p></div><div class="legend"><span><i class="dot amber"></i>Калории, ккал</span><span><i class="dot blue"></i>Нагрузка устройства, TL</span></div></div>
-            <div class="chart-box short"><canvas id="calChart"></canvas></div>
-          </div>
-          <div class="panel" data-dc-id="stats-weight">
-            <div class="panel-head"><div><h3>Вес</h3><p class="muted">Измерения веса</p></div><div class="legend"><span><i class="dot green"></i>Вес, кг</span></div></div>
-            <div class="chart-box short"><canvas id="weightChart"></canvas></div>
-          </div>
-        </div>
-
-        <div class="panel" data-dc-id="stats-records">
-          <div class="panel-head"><div><h3>Рекорды периода</h3><p class="muted">Лучшие результаты за выбранный период</p></div></div>
-          <div id="records" class="rec-grid"></div>
-        </div>
-
-      </section>
-      <footer data-dc-id="app-footer">SWYRE dashboard <span>Ваши данные изолированы и доступны только вашему аккаунту.</span></footer>
-    </section>
+<div class="page-head compact-bar" data-dc-id="page-head">
+  <div class="page-head-left">
+    <h1 class="page-title">Статистика</h1>
+    <div class="page-sub">Общая сводка и разбор по дням</div>
   </div>
-  <div id="tip" class="tip"></div>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="ogd-charts.js" defer></script>
+  <div class="segmented mode-switch" data-dc-id="stats-mode">
+    <a class="active" href="stats-390.html">Общая</a>
+    <a href="stats-day-390.html">По дням</a>
+  </div>
+  <div class="stats-sub-controls">
+    <div class="segmented" data-dc-id="period-segmented"><button>Неделя</button><button>Месяц</button><button>Год</button><button class="active">Всё</button></div>
+  </div>
+</div>
+<div class="grid cols-4">
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Шаги</span><span class="badge good">89%</span></div>
+  <div class="kpi-val">8 940<small>ср/день</small></div>
+  <div class="kpi-foot"><span class="muted">цель 10 000</span></div>
+</div>
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Тренировки</span><span class="badge good">+12%</span></div>
+  <div class="kpi-val">82</div>
+  <div class="kpi-foot"><span class="muted">64 ч 20 м</span></div>
+</div>
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Сон</span><span class="badge warn">−18 мин</span></div>
+  <div class="kpi-val">7 ч 12 м</div>
+  <div class="kpi-foot"><span class="muted">цель 7,5 ч</span></div>
+</div>
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Вес</span><span class="badge pink">тренд</span></div>
+  <div class="kpi-val">74.2<small>кг</small></div>
+  <div class="kpi-foot"><span class="muted">−1.4 за 90 дн</span></div>
+</div>
+</div>
+<article class="card" data-dc-id="steps-chart">
+  <div class="card-head"><div><div class="card-title">Шаги по дням</div><div class="card-sub">Цель 10 000 · скользящее среднее 14 дн.</div></div><span class="badge lime">ср. 8 940</span></div>
+  <svg class="bento-chart-svg" viewBox="0 0 340 148" role="img" aria-label="Шаги по дням">
+    <line x1="34" y1="128.0" x2="332" y2="128.0" class="b-grid"/>
+    <text x="28" y="131.0" text-anchor="end" class="b-axis">0</text>
+    <line x1="34" y1="99.0" x2="332" y2="99.0" class="b-grid"/>
+    <text x="28" y="102.0" text-anchor="end" class="b-axis">3.5k</text>
+    <line x1="34" y1="70.0" x2="332" y2="70.0" class="b-grid"/>
+    <text x="28" y="73.0" text-anchor="end" class="b-axis">7k</text>
+    <line x1="34" y1="41.0" x2="332" y2="41.0" class="b-grid"/>
+    <text x="28" y="44.0" text-anchor="end" class="b-axis">10.5k</text>
+    <line x1="34" y1="12.0" x2="332" y2="12.0" class="b-grid"/>
+    <text x="28" y="15.0" text-anchor="end" class="b-axis">14k</text>
+    <rect x="37.4" y="66.7" width="14.5" height="61.3" rx="2.5" fill="var(--border-strong)" fill-opacity="0.95"/>
+    <text x="44.6" y="143" text-anchor="middle" class="b-axis">05</text>
+    <rect x="58.7" y="54.3" width="14.5" height="73.7" rx="2.5" fill="var(--border-strong)" fill-opacity="0.95"/>
+    <rect x="80.0" y="77.5" width="14.5" height="50.5" rx="2.5" fill="var(--border-strong)" fill-opacity="0.95"/>
+    <rect x="101.3" y="40.2" width="14.5" height="87.8" rx="2.5" fill="var(--cyan)" fill-opacity="0.78"/>
+    <rect x="122.5" y="25.3" width="14.5" height="102.7" rx="2.5" fill="var(--cyan)" fill-opacity="0.78"/>
+    <text x="129.8" y="143" text-anchor="middle" class="b-axis">09</text>
+    <rect x="143.8" y="62.5" width="14.5" height="65.5" rx="2.5" fill="var(--border-strong)" fill-opacity="0.95"/>
+    <rect x="165.1" y="49.3" width="14.5" height="78.7" rx="2.5" fill="var(--border-strong)" fill-opacity="0.95"/>
+    <rect x="186.4" y="36.0" width="14.5" height="92.0" rx="2.5" fill="var(--cyan)" fill-opacity="0.78"/>
+    <rect x="207.7" y="54.3" width="14.5" height="73.7" rx="2.5" fill="var(--border-strong)" fill-opacity="0.95"/>
+    <text x="214.9" y="143" text-anchor="middle" class="b-axis">13</text>
+    <rect x="229.0" y="46.8" width="14.5" height="81.2" rx="2.5" fill="var(--border-strong)" fill-opacity="0.95"/>
+    <rect x="250.3" y="60.9" width="14.5" height="67.1" rx="2.5" fill="var(--border-strong)" fill-opacity="0.95"/>
+    <rect x="271.5" y="41.8" width="14.5" height="86.2" rx="2.5" fill="var(--cyan)" fill-opacity="0.78"/>
+    <rect x="292.8" y="29.4" width="14.5" height="98.6" rx="2.5" fill="var(--cyan)" fill-opacity="0.78"/>
+    <rect x="314.1" y="46.5" width="14.5" height="81.5" rx="2.5" fill="var(--accent)" fill-opacity="0.95"/>
+    <text x="321.4" y="143" text-anchor="middle" class="b-axis b-axis-today">18</text>
+    <line x1="34" y1="45.1" x2="332" y2="45.1" class="b-goal"/>
+    <text x="330" y="41.1" text-anchor="end" class="b-goal-label">цель 10k</text>
+    <path d="M44.6 66.7 L65.9 60.5 L87.2 66.1 L108.5 59.6 L129.8 52.8 L151.1 54.4 L172.4 51.5 L193.6 48.5 L214.9 44.6 L236.2 45.7 L257.5 51.6 L278.8 48.2 L300.1 44.9 L321.4 46.6" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="321.4" cy="46.6" r="3" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+  </svg>
+  <div class="phase-legend"><span><i style="background:var(--cyan)"></i>≥ 10k</span><span><i style="background:var(--amber)"></i>Ср. 14 дн.</span><span><i style="background:var(--lime)"></i>Цель</span><span><i style="background:var(--accent)"></i>Сегодня</span></div>
+</article>
+<article class="card" data-dc-id="activity-heatmap">
+  <div class="card-head"><div><div class="card-title">Календарь активности</div><div class="card-sub">Последние 12 недель</div></div><span class="badge">12 недель</span></div>
+  <div class="heat-grid" style="grid-template-columns:repeat(12,minmax(0,1fr))"><i class=""></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class=""></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class=""></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l1"></i><i class=""></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i><i class=""></i><i class="l1"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i></div>
+  <div class="heat-caption"><span>меньше</span><span>больше</span></div>
+  <a class="heat-link" href="stats-day-390.html"><small>Нажмите на день для сводки</small><span>По дням ›</span></a>
+</article>
+
+</main>
+</div>
+<nav class="m-tabbar" data-dc-id="mobile-tabbar"><a class="tab" href="dash-390.html" data-dc-id="tab-dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Обзор</span></a><a class="tab" href="recovery-390.html" data-dc-id="tab-recovery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z"/><path d="M8 12h2l1.5-2.5L13 14l1.5-2H16"/></svg><span>Состояние</span></a><a class="tab" href="workouts-390.html" data-dc-id="tab-workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Тренировки</span></a><a class="tab active" href="stats-390.html" data-dc-id="tab-statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg><span>Статистика</span></a><a class="tab" href="settings-390.html" data-dc-id="tab-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Ещё</span></a></nav>
 </body>
 </html>

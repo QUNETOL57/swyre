@@ -4,7 +4,7 @@ function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getCom
 {const m=document.querySelector('meta[name="theme-color"]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'theme-color'}));m.content=cssColor('--background')}
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const state={user:null,period:'all',dashboardPromise:null,statsPromise:null,statsPromisePeriod:null,statsLoadedPeriod:null,workoutsPromise:null,workoutsLoaded:false,settingsLoaded:false,daily:[],heatDaily:[],workouts:[],allWorkouts:null,heatWorkouts:[],selectedDate:null,view:'dashboard',settingsCategory:null,activeWorkout:null,workoutMetricKey:'steps',authMode:'login',invite:null,hm:'steps',woPeriod:'year',woSports:[],woSystems:[],woDay:null,woListLimit:50,woFiltersOpen:false,woSportMenuOpen:false,woSportQuery:'',woPeriodMenuOpen:false,woHeatScrollRight:true,xiaomi:null,xiaomiPoll:null,importOpen:null,dayHr:[],dayHrDate:null,imports:[],importsHidden:(()=>{try{return localStorage.getItem('ogd_imports_dismissed')==='1'}catch{return false}})(),importsPoll:null,importWatched:new Set(),recovery:null,recDayCache:{},recDayPending:new Set(),recDate:null,recMuscleFilter:'all',recSelectedMuscle:null,recAcwrMode:'acwr'};
+const state={user:null,period:'all',dashboardPromise:null,statsPromise:null,statsPromisePeriod:null,statsLoadedPeriod:null,workoutsPromise:null,workoutsLoaded:false,settingsLoaded:false,daily:[],heatDaily:[],workouts:[],allWorkouts:null,heatWorkouts:[],selectedDate:null,view:'dashboard',settingsCategory:null,activeWorkout:null,workoutMetricKey:'steps',authMode:'login',invite:null,hm:'steps',woPeriod:'year',woSports:[],woSystems:[],woDay:null,woListLimit:50,woFiltersOpen:false,woSportMenuOpen:false,woSportQuery:'',woPeriodMenuOpen:false,woHeatScrollRight:true,xiaomi:null,xiaomiPoll:null,importOpen:null,dayHr:[],dayHrDate:null,imports:[],importsHidden:(()=>{try{return localStorage.getItem('ogd_imports_dismissed')==='1'}catch{return false}})(),importsPoll:null,importWatched:new Set(),recovery:null,recDayCache:{},recDayPending:new Set(),recDate:null,recMuscleFilter:'all',recSelectedMuscle:null,recAcwrMode:'acwr',statsMode:'overview',statsDayDate:null};
 const userTz=()=>state.user?.timezone||'Europe/Moscow';
 const colors={blue:cssColor('--pink'),green:cssColor('--cyan'),amber:cssColor('--amber'),purple:cssColor('--purple'),red:cssColor('--red'),cyan:cssColor('--cyan'),muted:cssColor('--muted'),border:cssColor('--border')};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -95,68 +95,52 @@ function currentTopbarReadiness(){
   const d=state.recDayCache[state.selectedDate]?.readiness||state.recovery?.readiness;
   return d&&d.score!=null?d:null;
 }
+function syncBodyMode(){
+  const w=window.innerWidth||document.documentElement.clientWidth||1440;
+  const mobile=w<=960;
+  document.body.classList.toggle('mobile',mobile);
+  document.body.classList.toggle('compact-360',w<=380);
+  document.body.classList.toggle('landscape-844',mobile&&w>600);
+}
 function updateMobileTopbar(){
-  const host=$('#topbarAction');
-  if(!host)return;
-  if(state.view==='dashboard'){
-    const r=currentTopbarReadiness();
-    if(!r){host.innerHTML='';return}
-    const score=Math.round(Number(r.score));
-    const tone=r.tone||(score>=75?'good':score>=55?'warn':'bad');
-    host.innerHTML=`<button type="button" class="tb-ready-pill ${esc(tone)}" data-tb="recovery" aria-label="Готовность ${score} — открыть Состояние"><span class="tb-ready-dot" aria-hidden="true"></span><b>${score}</b><span>${esc(r.label||'—')}</span></button>`;
-    return;
+  const bar=$('#mobileTopbar');if(!bar)return;
+  const mobile=(window.innerWidth||1440)<=960;
+  let mode='hidden',title='',back=null;
+  if(state.view==='dashboard')mode='home';
+  else if(state.view==='workout'){mode='nested';title='Тренировка';back=()=>changeView('workouts')}
+  else if(state.view==='statistics'&&state.statsMode==='day'){mode='nested';title='По дням';back=()=>setStatsMode('overview')}
+  else if(state.view==='settings'&&state.settingsCategory){mode='nested';title=SETTINGS_CATS[state.settingsCategory][0];back=()=>setSettingsCategory(null)}
+  if(!mobile||mode==='hidden'){bar.hidden=true;bar.classList.remove('is-home');return}
+  bar.hidden=false;bar.classList.toggle('is-home',mode==='home');
+  const left=$('#mtbLeft'),center=$('#mtbCenter'),right=$('#mtbRight');if(!left||!center||!right)return;
+  if(mode==='home'){
+    const logoSvg=document.querySelector('.sidebar-logo svg')?.outerHTML||'';
+    left.innerHTML=`<a class="m-tb-logo brand" href="/" aria-label="SWYRE">${logoSvg}</a>`;
+    center.innerHTML='';
+    right.innerHTML=`<button type="button" class="avatar" data-tb="profile" aria-label="Профиль и выход">${esc((state.user?.username||'U').slice(0,1).toUpperCase())}</button>`;
+  }else{
+    left.innerHTML=`<button type="button" class="m-back" id="tbBack" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Назад</button>`;
+    center.textContent=title;right.innerHTML='';
+    $('#tbBack')?.addEventListener('click',back,{once:true});
   }
-  if(state.view==='recovery'){
-    const x=state.xiaomi||{};
-    const cls=x.syncing?'syncing':x.connected?'':'idle';
-    const label=x.syncing?'Синк…':syncAgoShort(x.last_sync_at);
-    host.innerHTML=`<button type="button" class="tb-sync-pill ${cls}" data-tb="sync" aria-label="${x.connected?'Синхронизировать Mi Fitness':'Подключить Mi Fitness'}"><span class="tb-sync-dot"></span><span>${esc(label)}</span></button>`;
-    return;
-  }
-  if(state.view==='workouts'){
-    const count=(state.woPeriod!=='year'?1:0)+state.woSports.length+state.woSystems.length+(state.woDay?1:0);
-    host.innerHTML=`<button type="button" class="tb-icon-btn${state.woFiltersOpen?' active':''}" data-tb="filters" aria-label="Фильтры тренировок" aria-expanded="${state.woFiltersOpen?'true':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${count?'<span class="tb-icon-dot" aria-hidden="true"></span>':''}</button>`;
-    return;
-  }
-  if(state.view==='statistics'){
-    const active=state.period&&state.period!=='all';
-    const open=$('#periods')?.classList.contains('is-open-mobile')||false;
-    host.innerHTML=`<button type="button" class="tb-icon-btn${open?' active':''}" data-tb="statsFilters" aria-label="Фильтр периода статистики" aria-expanded="${open?'true':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${active?'<span class="tb-icon-dot" aria-hidden="true"></span>':''}</button>`;
-    return;
-  }
-  if(state.view==='compare'||(state.view==='settings'&&state.settingsCategory!=='profile')){
-    const initial=(state.user?.username||'U').slice(0,1).toUpperCase();
-    host.innerHTML=`<button type="button" class="tb-avatar-btn" data-tb="profile" aria-label="Профиль и выход">${esc(initial)}</button>`;
-    return;
-  }
-  host.innerHTML='';
 }
 document.addEventListener('click',e=>{
   const tb=e.target.closest('[data-tb]');if(!tb)return;
   const act=tb.dataset.tb;
-  if(act==='recovery')return changeView('recovery');
-  if(act==='sync'){
-    if(state.xiaomi?.connected){if(!state.xiaomi.syncing)syncXiaomi();return}
-    return changeView('settings').then(()=>setSettingsCategory('integrations'));
-  }
-  if(act==='filters'){
-    state.woFiltersOpen=!state.woFiltersOpen;
-    if(!state.woFiltersOpen){state.woSportMenuOpen=false;state.woPeriodMenuOpen=false}
-    renderWorkoutFilters();
-    if(state.woFiltersOpen)window.scrollTo({top:0,behavior:'smooth'});
-    return;
-  }
-  if(act==='statsFilters'){
-    const p=$('#periods');
-    if(p){p.classList.toggle('is-open-mobile');p.scrollIntoView({behavior:'smooth',block:'nearest'})}
-    updateMobileTopbar();
-    return;
-  }
-  if(act==='profile'){
-    return changeView('settings').then(()=>setSettingsCategory('profile'));
-  }
+  if(act==='profile'){return changeView('settings')}
 });
-async function boot(){const invite=inviteFromUrl();if(invite){state.invite=invite;openAuth('register');await validateInvite(invite);return}state.invite=null;try{state.user=await api('/api/me')}catch{openAuth('login');return}$('#auth').hidden=true;$('#userName').textContent=state.user.username;$('#avatar').textContent=state.user.username.slice(0,1).toUpperCase();if($('#profileUserName'))$('#profileUserName').textContent=state.user.username;if($('#profileAvatar'))$('#profileAvatar').textContent=state.user.username.slice(0,1).toUpperCase();$('#moreSheetUser').textContent=state.user.username;$('#adminPanel').hidden=!state.user.is_admin;$('#settingsAccessCategory').hidden=!state.user.is_admin;$('#shareToggle').checked=state.user.share_comparison;$('#mergeWindow').value=state.user.merge_window_minutes??60;$('#timezoneSelect').value=state.user.timezone||'Europe/Moscow';fillGoals(state.user.goals);fillPhysiology(state.user.physiology);const syncPromise=syncRoute(false);$('#app').hidden=false;updateMobileTopbar();await Promise.allSettled([syncPromise,loadDashboard(),loadXiaomiStatus(true)])}
+function setStatsMode(mode){
+  state.statsMode=mode==='day'?'day':'overview';
+  const overview=$('#statsOverview'),day=$('#statsDay');
+  if(overview)overview.hidden=state.statsMode!=='overview';
+  if(day)day.hidden=state.statsMode!=='day';
+  $$('[data-stats-mode]').forEach(b=>b.classList.toggle('active',b.dataset.statsMode===state.statsMode));
+  const head=$('#view-statistics .stats-head');if(head)head.classList.toggle('mob-hidden',state.statsMode==='day');
+  const mobControls=$('#view-statistics .stats-mobile-controls');if(mobControls)mobControls.hidden=state.statsMode==='day';
+  updateMobileTopbar();
+  if(state.statsMode==='day')renderStatsDay(true);
+}
+async function boot(){const invite=inviteFromUrl();if(invite){state.invite=invite;openAuth('register');await validateInvite(invite);return}state.invite=null;syncBodyMode();try{state.user=await api('/api/me')}catch{openAuth('login');return}$('#auth').hidden=true;$('#userName').textContent=state.user.username;$('#avatar').textContent=state.user.username.slice(0,1).toUpperCase();if($('#profileUserName'))$('#profileUserName').textContent=state.user.username;if($('#profileAvatar'))$('#profileAvatar').textContent=state.user.username.slice(0,1).toUpperCase();if($('#settingsAvatar'))$('#settingsAvatar').textContent=state.user.username.slice(0,1).toUpperCase();if($('#settingsUserName'))$('#settingsUserName').textContent=state.user.username;$('#adminPanel').hidden=!state.user.is_admin;$('#settingsAccessCategory').hidden=!state.user.is_admin;$('#shareToggle').checked=state.user.share_comparison;$('#mergeWindow').value=state.user.merge_window_minutes??60;$('#timezoneSelect').value=state.user.timezone||'Europe/Moscow';fillGoals(state.user.goals);fillPhysiology(state.user.physiology);updateSettingsHub();const syncPromise=syncRoute(false);$('#app').hidden=false;updateMobileTopbar();await Promise.allSettled([syncPromise,loadDashboard(),loadXiaomiStatus(true)])}
 async function loginForm(e){e.preventDefault();const form=new FormData(e.currentTarget),payload={username:form.get('username'),password:form.get('password')};if(state.authMode==='register'){const confirm=form.get('confirm');if(payload.password!==confirm){$('#authError').textContent='Пароли не совпадают';return}payload.confirm=confirm;payload.invite=state.invite}try{await api(state.authMode==='register'?'/api/register':'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(state.authMode==='register'){location.replace('/');return}await boot()}catch(err){$('#authError').textContent=err.message}}
 async function loadDashboard(){
   if(state.dashboardPromise)return state.dashboardPromise;
@@ -217,26 +201,27 @@ function palette(){
 }
 
 function renderKpis(rows,wos){
+  const goals=state.user?.goals||{};
   const stepRows=rows.filter(r=>r.steps>0);
-  const avgSteps=stepRows.length?Math.round(stepRows.reduce((s,r)=>s+r.steps,0)/stepRows.length):0;
-  const goalPct=stepRows.length?Math.round(100*stepRows.filter(r=>r.steps>=10000).length/stepRows.length):0;
+  const avgSteps=stepRows.length?Math.round(stepRows.reduce((s,r)=>s+r.steps,0)/stepRows.length):null;
+  const stepsGoal=Number(goals.steps)||0;
+  const stepsPct=avgSteps&&stepsGoal?Math.round(avgSteps/stepsGoal*100):null;
   const sleepRows=rows.filter(r=>r.sleep_min>0&&r.sleep_min<=960);
-  const avgSleep=sleepRows.length?sleepRows.reduce((s,r)=>s+r.sleep_min,0)/sleepRows.length:0;
-  const rhrRows=rows.filter(r=>r.rhr>0);
-  const avgRhr=rhrRows.length?Math.round(rhrRows.reduce((s,r)=>s+r.rhr,0)/rhrRows.length):null;
+  const avgSleep=sleepRows.length?sleepRows.reduce((s,r)=>s+r.sleep_min,0)/sleepRows.length:null;
+  const sleepNorm=Number(goals.sleep_minutes)||450;
+  const sleepDelta=avgSleep!=null?avgSleep-sleepNorm:null;
   const woHours=wos.reduce((s,w)=>s+(w.duration_s||0),0)/3600;
   let weightRows=rows.filter(r=>r.weight!=null);
   if(!weightRows.length)weightRows=state.heatDaily.filter(r=>r.weight!=null);
   const latest=weightRows.at(-1),first=weightRows[0];
   const delta=latest&&first&&weightRows.length>1?latest.weight-first.weight:null;
-  const items=[
-    {label:'Шагов в день (ср.)',val:avgSteps?fmt(avgSteps):'—',note:`Цель выполнена: ${goalPct}% дн.`},
-    {label:'Сон (ср.)',val:avgSleep?fmtMin(avgSleep):'—',note:`${sleepRows.length} ночей`},
-    {label:'Пульс покоя (RHR)',val:avgRhr?`${avgRhr} уд/мин`:'—',note:`${rhrRows.length} дней замеров`},
-    {label:'Тренировки',val:fmt(wos.length),note:`${woHours.toFixed(1)} ч`},
-    {label:'Последний вес',val:latest?`${latest.weight.toFixed(1)} кг`:'—',note:latest?`${latest.date}${delta!=null?` (${delta>0?'+':''}${delta.toFixed(1)} кг)`:''}`:'нет измерений'},
+  const cards=[
+    {label:'Шаги',badge:stepsPct!=null?`<span class="badge ${stepsPct>=95?'good':'warn'}">${stepsPct}%</span>`:'',val:avgSteps!=null?`${fmt(avgSteps)}<small>ср/день</small>`:'—',foot:stepsGoal?`цель ${fmt(stepsGoal)}`:'цель не задана'},
+    {label:'Тренировки',badge:`<span class="badge good">${fmt(wos.length)}</span>`,val:fmt(wos.length),foot:`${Math.floor(woHours)} ч ${String(Math.round((woHours%1)*60)).padStart(2,'0')} м`},
+    {label:'Сон',badge:sleepDelta!=null?`<span class="badge ${Math.abs(sleepDelta)<=20?'good':'warn'}">${sleepDelta>0?'+':sleepDelta<0?'−':''}${Math.abs(Math.round(sleepDelta))} мин</span>`:'',val:avgSleep!=null?fmtMin(avgSleep):'—',foot:`цель ${(sleepNorm/60).toFixed(1).replace('.',',').replace(/,0$/,'')} ч`},
+    {label:'Вес',badge:delta!=null?`<span class="badge pink">тренд</span>`:'',val:latest?`${latest.weight.toFixed(1)}<small>кг</small>`:'—',foot:delta!=null?`${delta>0?'+':''}${delta.toFixed(1)} кг за период`:'нет измерений'},
   ];
-  $('#kpis').innerHTML=items.map(k=>`<div class="kpi"><span class="kpi-label">${k.label}</span><b class="kpi-val">${k.val}</b><span class="kpi-note">${k.note}</span></div>`).join('');
+  $('#kpis').innerHTML=cards.map(k=>`<div class="kpi"><div class="kpi-top"><span>${k.label}</span>${k.badge}</div><div class="kpi-val">${k.val}</div><div class="kpi-foot"><span class="muted">${k.foot}</span></div></div>`).join('');
 }
 
 function setupCanvas(id,customW){
@@ -620,54 +605,58 @@ function renderDailyDashboard(){
   $('#dayPrev').disabled=!first||date<=first;$('#dayNext').disabled=!latest||date>=latest;
   const todayIso=isoDate(Math.floor(Date.now()/1000)),currentDate=latestKnownDate(),todayBtn=$('#dayToday');
   if(todayBtn){todayBtn.disabled=date===currentDate;todayBtn.title=date===currentDate?'Вы на текущем дне':(todayIso===currentDate?'Вернуться к текущему дню':'Вернуться к последнему дню с данными')}
-  $('#dailyCaption').textContent=day?bentoDateLong(date):'За эту дату данных нет';
+  $('#dailyCaption').textContent=day?`${bentoDateLong(date)} · Mi Fitness + Open Gym`:'За эту дату данных нет';
+  const hmDate=$('#homeMetaDate');if(hmDate)hmDate.textContent=bentoDateLong(date).replace(/^./,c=>c.toUpperCase());
+  const hmSync=$('#homeMetaSync');if(hmSync){const x=state.xiaomi||{};hmSync.textContent=x.syncing?'Синхронизация…':(x.connected?`Синхр. ${syncAgoShort(x.last_sync_at)} назад`:'Mi Fitness не подключён')}
+  if(state.statsMode==='day')renderStatsDay(false);
   const goals=state.user?.goals||{};
   const weekDates=dayRange(date,7),prevDates=dayRange(date,7,-7);
   const weekRows=weekDates.map(d=>byDay.get(d)).filter(Boolean);
   const priorRows=dayRange(date,7,-1).map(d=>byDay.get(d)).filter(Boolean);
   const rec=state.recDayCache[date];
   const readiness=rec?.readiness||null;
-  renderBentoReadiness(day,weekRows,goals,readiness);
+  renderBentoReadiness(day,weekRows,goals,readiness,rec);
   renderBentoStats(day,weekDates,priorRows,goals,readiness,rec);
   renderBentoSleep(day,weekDates,byDay,goals,rec);
   renderBentoCoach(day,workouts,weekRows,goals,readiness,rec);
   renderBentoWeek(weekDates,prevDates,byDay,date,goals);
-  renderBentoGoals(weekDates,byDay,all,goals,rec);
-  renderBentoProgression(day,weekDates,prevDates,byDay,all,goals,rec);
   renderBentoWorkouts(workouts,readiness);
   ensureDayRecovery(date,!!day);
   ensureBentoDayHr(date);
 }
-function renderBentoReadiness(day,weekRows,goals,r){
+function v2RingHtml(score){
+  const r=42,c=2*Math.PI*r,val=score==null?0:bentoClamp(Number(score)||0,0,100);
+  return `<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--track-bg)" stroke-width="7"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="${(263.89*(1-val/100)).toFixed(2)}" transform="rotate(-90 50 50)"/></svg><div class="ring-val"><b>${score==null?'—':Math.round(Number(score))}</b><small>/ 100</small></div></div>`;
+}
+function renderBentoReadiness(day,weekRows,goals,r,rec){
   const host=$('#bentoReadiness');if(!host)return;
-  if(!day){host.innerHTML='<div class="bento-empty">Нет данных о готовности за этот день</div>';return}
+  if(!day){host.innerHTML='<div class="empty">Нет данных о готовности за этот день</div>';return}
   if(!r){
-    host.innerHTML=`<div class="bento-ready-top"><span class="skel" style="width:110px;height:10px"></span><span class="skel" style="width:76px;height:22px"></span></div>
-      <div class="bento-ready-ring"><span class="skel" style="width:108px;height:108px;border-radius:50%"></span></div>
-      <div class="bento-ready-body">
-        <span class="skel" style="width:58%;height:20px"></span>
-        <span class="skel" style="width:92%;height:10px"></span>
-        <div class="bento-ready-bars">
-          <div class="bento-ready-bar"><span class="skel" style="width:45%;height:10px"></span><span class="skel" style="grid-column:1/-1;width:100%;height:5px"></span></div>
-          <div class="bento-ready-bar"><span class="skel" style="width:52%;height:10px"></span><span class="skel" style="grid-column:1/-1;width:100%;height:5px"></span></div>
-          <div class="bento-ready-bar"><span class="skel" style="width:48%;height:10px"></span><span class="skel" style="grid-column:1/-1;width:100%;height:5px"></span></div>
-        </div>
-      </div>`;
+    host.innerHTML=`<div class="card-head"><div><div class="card-title">Готовность организма</div><div class="card-sub">Сводка на ${fmtDate(state.selectedDate)} · Mi Fitness + Open Gym</div></div></div><div class="empty">Готовим оценку готовности…</div>`;
     return;
   }
   const score=r.score;
-  const tone=score==null?['Нет данных','']:[r.label||'—',r.tone||''];
-  const bars=[['Вегетатика',r.autonomic,'var(--cyan)'],['Сон и долг',r.sleep,'var(--purple)'],['Баланс нагрузки',r.load,'var(--pink)']].filter(([,v])=>v!=null);
-  const advice=score==null?'Недостаточно данных для оценки.':score>=75?'Можно тренироваться.':score>=55?'Лучше без интенсивных нагрузок.':'Организму нужно восстановление.';
-  host.innerHTML=`<div class="bento-ready-top"><span class="eyebrow">Индекс состояния</span><span class="bento-ready-tools">${tone[1]?`<span class="bento-badge ${tone[1]}">${esc(tone[0])}</span>`:''}${recInfoBtn('readiness')}</span></div>
-    <div class="bento-ready-ring">${bentoRing(score??0,{size:108,stroke:9,sub:'из 100',color:'var(--pink)',label:score??'—'})}</div>
-    <div class="bento-ready-body">
-      <h3>Готовность ${score??'—'}</h3>
-      <p class="bento-ready-note">Модель: вегетатика, сон и долг, баланс нагрузки. ${advice}</p>
-      ${bars.length?`<div class="bento-ready-bars">${bars.map(([label,val,color])=>`<div class="bento-ready-bar"><span>${label}</span><b>${val}%</b><span class="bento-mini-track"><i style="width:${val}%;background:${color}"></i></span></div>`).join('')}</div>`:''}
+  const tone=r.tone||(score!=null?(score>=75?'good':score>=55?'warn':'bad'):'');
+  const label=r.label||'—';
+  const bars=[['Вегетатика',r.autonomic,'var(--cyan)'],['Сон и долг',r.sleep,'var(--purple)'],['Баланс нагрузки',r.load,'var(--accent)']].map(([n,v,c])=>({n,v:v==null?null:Number(v),c})).filter(x=>x.v!=null);
+  const advice=score==null?'Недостаточно данных для оценки.':score>=75?'Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться.':score>=55?'Лучше без интенсивных нагрузок, дайте организму окно восстановления.':'Организму нужно восстановление — сегодня лучше без нагрузок.';
+  host.innerHTML=`
+    <div class="card-head desk-only"><div><div class="card-title">Готовность организма</div><div class="card-sub">Сводка на ${fmtDate(state.selectedDate)} · Mi Fitness + Open Gym</div></div>${tone?`<span class="badge ${esc(tone)}">${esc(label)}</span>`:''}</div>
+    <div class="readiness-hero readiness-detailed desk-only">
+      ${v2RingHtml(score)}
+      <div class="ready-bars">${bars.map(b=>`<div class="ready-bar-row"><div class="ready-bar-lbl"><span>${b.n} (${b.n==='Баланс нагрузки'?30:35}%)</span><b>${Math.round(b.v)}%</b></div><div class="track"><i style="width:${bentoClamp(b.v,0,100)}%;background:${b.c}"></i></div></div>`).join('')}</div>
+    </div>
+    <div class="readiness-simple mob-only">
+      ${v2RingHtml(score)}
+      <div class="readiness-simple-body">
+        <div class="readiness-simple-top"><b>Готовность</b>${tone?`<span class="badge ${esc(tone)}">${esc(label)}</span>`:''}</div>
+        <p class="readiness-simple-note">${esc(advice)}</p>
+        <button type="button" class="readiness-simple-link" data-goto="recovery">Подробнее в Состоянии ›</button>
+      </div>
     </div>`;
   updateMobileTopbar();
 }
+
 function renderBentoStats(day,weekDates,priorRows,goals,r,rec){
   const sleepNorm=effectiveSleepNorm(goals,rec);
   const priorAvg=key=>bentoAvg(priorRows,key);
@@ -677,81 +666,65 @@ function renderBentoStats(day,weekDates,priorRows,goals,r,rec){
     const value=day?.[cfg.key]??null;
     const prior=priorAvg(cfg.key);
     const pct=bentoPct(value,cfg.goal);
-    const delta=value!=null&&prior!=null?(cfg.absDelta?value-prior:(value-prior)/prior*100):null;
     const display=value==null?'—':cfg.display(value);
     const unit=value==null?'':cfg.unit||'';
-    const goalText=pct!=null?`<b>${pct}%</b><span class="bento-goal-suffix"> от цели</span>`:(cfg.key==='rhr'&&prior!=null?`<span class="bento-goal-suffix">7 дней </span><b>${Math.round(prior)}</b>`:'');
-    const barPct=cfg.key==='rhr'?(r?.autonomic??0):(pct??0);
-    host.innerHTML=`<div class="bento-stat-top"><span class="bento-stat-label">${bentoMetricIcon(cfg.icon)}${cfg.label}</span>${delta==null?'':bentoDeltaChip(delta,{digits:cfg.absDelta?0:0,unit:cfg.absDelta?' уд/мин':'%',lower:cfg.lower})}</div>
-      <div class="bento-stat-value">${display}${unit?`<small>${unit}</small>`:''}</div>
-      <div class="bento-stat-spark"><span class="bento-stat-goal">${goalText||(value!=null?'за день':'нет данных')}</span>${bentoSparkline(weekVals(cfg.key),{color:cfg.color,goal:cfg.goal||(cfg.key==='rhr'&&prior!=null?Math.round(prior):undefined),w:88,h:27})}</div>
-      <span class="bento-mini-track"><i style="width:${bentoClamp(barPct,0,100)}%;background:${cfg.color}"></i></span>`;
+    let badge='';
+    if(cfg.badge){badge=cfg.badge({value,pct,prior,rec,day});}
+    else if(pct!=null){const cls=pct>=95?'good':pct>=50?'warn':'bad';badge=`<span class="badge ${cls}">${pct}%</span>`;}
+    const goalText=cfg.goalText?cfg.goalText({value,pct,prior,goal:cfg.goal,rec}):'';
+    const trackPct=cfg.key==='rhr'?0:bentoClamp(pct??0,0,100);
+    const spark=cfg.spark?`<div class="kpi-spark-row desk-only"><span class="muted">${goalText}</span>${bentoSparkline(weekVals(cfg.key),{color:cfg.color,goal:cfg.sparkGoal||undefined,w:88,h:27})}</div><div class="kpi-foot kpi-foot-mobile mob-only"><span class="muted">${goalText}</span></div>`:`<div class="kpi-foot"><span class="muted">${goalText}</span></div>`;
+    const track=cfg.corridor?cfg.corridor({value,rec,prior}):`<div class="track"><i style="width:${trackPct}%;background:${cfg.color}"></i></div>`;
+    host.innerHTML=`<div class="kpi-top"><span>${cfg.label}</span>${badge}</div><div class="kpi-val">${display}${unit?`<small>${unit}</small>`:''}</div>${spark}${track}`;
   };
-  make('bentoStatSteps',{key:'steps',label:'Шаги',icon:'steps',color:'var(--lime)',goal:Number(goals.steps)||0,unit:'',display:v=>fmt(v)});
-  make('bentoStatCalories',{key:'calories',label:'Калории',icon:'flame',color:'var(--b-calories)',goal:Number(goals.calories)||0,unit:'ккал',display:v=>fmt(v)});
-  make('bentoStatSleep',{key:'sleep_min',label:'Сон',icon:'sleep',color:'var(--b-sleep)',goal:sleepNorm,unit:'',display:v=>bentoHours(v)});
-  make('bentoStatRhr',{key:'rhr',label:'Пульс покоя',icon:'heart',color:'var(--red)',goal:0,unit:'уд/мин',lower:true,absDelta:true,display:v=>fmt(Math.round(v))});
+  make('bentoStatSteps',{key:'steps',label:'Шаги',color:'var(--lime)',goal:Number(goals.steps)||0,display:v=>fmt(v),spark:true,sparkGoal:Number(goals.steps)||undefined,goalText:({goal})=>goal>0?`цель ${fmt(goal)}`:'цель не задана'});
+  make('bentoStatCalories',{key:'calories',label:'Калории',color:'var(--amber)',goal:Number(goals.calories)||0,unit:'ккал',display:v=>fmt(v),spark:true,goalText:({goal})=>goal>0?`цель ${fmt(goal)}`:'цель не задана'});
+  make('bentoStatSleep',{key:'sleep_min',label:'Сон',color:'var(--purple)',goal:sleepNorm,display:v=>bentoHours(v),badge:({pct,rec})=>{const debt=rec?.summary?.sleep_debt_min;if(debt!=null&&debt>0)return `<span class="badge warn">−${Math.round(debt)} мин</span>`;if(pct!=null)return `<span class="badge ${pct>=95?'good':'warn'}">${pct}%</span>`;return '';},goalText:({goal})=>goal>0?`цель ${(goal/60).toFixed(1).replace('.',',').replace(/,0$/,'')} ч`:'цель не задана'});
+  make('bentoStatRhr',{key:'rhr',label:'RHR',color:'var(--red)',goal:0,unit:'уд/мин',display:v=>fmt(Math.round(v)),badge:({value})=>value==null?'':'<span class="badge good">норма</span>',goalText:({prior,rec})=>{const mu=rec?.summary?.rhr_mu, z=rec?.summary?.z_rhr;if(mu!=null)return `цель ${Number(mu).toFixed(1)}${z!=null?` · z ${z>=0?'+':'−'}${Math.abs(Number(z)).toFixed(1)}`:''}`;return prior!=null?`7 дней ${Math.round(prior)}`:'нет данных';},corridor:({rec,prior})=>{const z=rec?.summary?.z_rhr??0;const pin=bentoClamp(50+Number(z)*22,6,94);const ref=rec?.summary?.rhr_mu??prior;return `<div class="kpi-corridor"><div class="kpi-corridor-ok" style="left:28%;width:44%"></div><span class="kpi-corridor-pin" style="left:${pin}%"></span></div>`;}});
 }
+
 function renderBentoSleep(day,weekDates,byDay,goals,rec){
-  const value=$('#bentoSleepValue'),badge=$('#bentoSleepBadge'),delta=$('#bentoSleepDelta'),stages=$('#bentoSleepStages'),legend=$('#bentoSleepLegend');
+  const badge=$('#bentoSleepBadge'),stages=$('#bentoSleepStages'),legend=$('#bentoSleepLegend');
+  const setText=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
   if(!day||day.sleep_min==null){
-    if(value)value.textContent='—';if(badge)badge.textContent='нет данных';if(delta)delta.innerHTML='';if(stages)stages.innerHTML='';if(legend)legend.innerHTML='';['bentoBedtime','bentoWakeTime','bentoSleepDebt','bentoSleepConsistency'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='—'});
+    if(badge)badge.textContent='нет данных';if(stages)stages.innerHTML='';if(legend)legend.innerHTML='';
+    ['bentoBedtime','bentoWakeTime','bentoSleepDebt','bentoSleepConsistency'].forEach(id=>setText(id,'—'));
     if($('#bentoSleepWeek'))$('#bentoSleepWeek').innerHTML='';if($('#bentoSleepWeekLabels'))$('#bentoSleepWeekLabels').innerHTML='';return;
   }
   const sleep=Number(day.sleep_min),deep=Number(day.sleep_deep)||0,rem=Number(day.sleep_rem)||0,light=Math.max(0,sleep-deep-rem),total=deep+rem+light||1;
   const sleepNorm=effectiveSleepNorm(goals,rec);
-  const pct=bentoPct(sleep,sleepNorm);
-  if(value)value.innerHTML=bentoHours(sleep);
-  if(badge)badge.textContent=pct!=null?`${pct}% нормы`:'за день';
-  if(delta)delta.innerHTML=`${bentoDeltaChip(pct!=null?sleep-sleepNorm:null,{unit:' мин'})}${pct!=null?`<div class="tiny muted" style="margin-top:3px">к норме OSD ${fmtMin(sleepNorm)}</div>`:''}`;
-  if(stages)stages.innerHTML=deep+rem>0?[deep,rem,light].map((m,i)=>`<i style="width:${(m/total*100).toFixed(2)}%;background:${['var(--purple)','var(--b-rem)','var(--b-light)'][i]}"></i>`).join(''):`<i style="width:100%;background:var(--b-sleep)"></i>`;
-  if(legend)legend.innerHTML=deep+rem>0?[['Глубокий',deep,'var(--purple)'],['REM',rem,'var(--b-rem)'],['Лёгкий',light,'var(--b-light)']].map(([n,m,c])=>`<div><i style="background:${c}"></i>${n}<b>${fmtMin(m)}</b><small>${Math.round(m/total*100)}%</small></div>`).join(''):`<div><i style="background:var(--b-sleep)"></i>Сон<b>${fmtMin(sleep)}</b></div>`;
-  document.getElementById('bentoBedtime').textContent=fmtClock(day.sleep_bedtime);
-  document.getElementById('bentoWakeTime').textContent=fmtClock(day.sleep_waketime);
+  if(badge){badge.textContent=bentoHours(sleep);badge.className='badge good dot'}
+  if(stages)stages.innerHTML=deep+rem>0?[deep,rem,light].map((m,i)=>`<span style="width:${(m/total*100).toFixed(2)}%;background:${['var(--b-deep)','var(--purple)','var(--b-light-bar)'][i]}"></span>`).join(''):`<span style="width:100%;background:var(--b-sleep)"></span>`;
+  if(legend)legend.innerHTML=deep+rem>0?[['Глубокий',deep,'var(--b-deep)'],['REM',rem,'var(--purple)'],['Лёгкий',light,'var(--b-light-bar)']].map(([n,m,c])=>`<span><i style="background:${c}"></i>${n} ${fmtMin(m)}</span>`).join(''):`<span><i style="background:var(--b-sleep)"></i>Сон ${fmtMin(sleep)}</span>`;
+  setText('bentoBedtime',fmtClock(day.sleep_bedtime));
+  setText('bentoWakeTime',fmtClock(day.sleep_waketime));
   const debt=rec?.summary?.sleep_debt_min;
   const debtEl=document.getElementById('bentoSleepDebt');
-  if(debtEl)debtEl.textContent=debt==null?'—':debt>0?`−${recFmtMin(debt)}`:'0';
+  if(debtEl){debtEl.textContent=debt==null?'—':debt>0?`−${recFmtMin(debt)}`:'0';debtEl.className=debt!=null&&debt>30?'dot-warn':''}
   const midSd=rec?.summary?.midpoint_sd_min;
-  document.getElementById('bentoSleepConsistency').textContent=midSd!=null?`±${Math.round(midSd)} мин`:'—';
+  setText('bentoSleepConsistency',midSd!=null?`${Math.round(midSd)}%`:'—');
   const minS=360,maxS=560;
   if($('#bentoSleepWeek'))$('#bentoSleepWeek').innerHTML=weekDates.map(d=>{const row=byDay.get(d),m=row?.sleep_min,i=m>0?bentoClamp((m-minS)/(maxS-minS)*100,12,100):4;return `<span class="${d===state.selectedDate?'today':''} ${m>=sleepNorm&&sleepNorm?'goal':''}" data-date="${d}" role="button" tabindex="0" aria-label="Открыть день ${esc(fmtDate(d))}" title="${esc(fmtDate(d))}${m>0?` · ${fmtMin(m)}`:''} · нажмите, чтобы открыть день"><i style="height:${i}%"></i></span>`}).join('');
   if($('#bentoSleepWeekLabels'))$('#bentoSleepWeekLabels').innerHTML=weekDates.map(d=>`<small class="${d===state.selectedDate?'today':''}" data-date="${d}" role="button" tabindex="0" aria-label="Открыть день ${esc(fmtDate(d))}">${bentoWeekday(d)}</small>`).join('');
 }
+
 function renderBentoCoach(day,workouts,weekRows,goals,r,rec){
   const host=$('#bentoCoach');if(!host)return;
-  if(!day){
-    host.innerHTML=`<div class="bento-coach-main"><span class="eyebrow">Разбор дня · тренер</span><h3>Нет данных за этот день</h3><p>Выберите дату с загруженными показателями, чтобы увидеть разбор.</p></div>`;
-    return;
-  }
-  const sleepNorm=effectiveSleepNorm(goals,rec);
-  const sleepPct=bentoPct(day.sleep_min,sleepNorm),stepsPct=bentoPct(day.steps,goals.steps);
-  const rhrAvg=bentoAvg(weekRows,'rhr'),rhrDelta=day.rhr!=null&&rhrAvg!=null?day.rhr-rhrAvg:null;
-  let title='Ровный день. Есть запас по активности.';
-  if(stepsPct!=null&&stepsPct<100&&sleepPct!=null&&sleepPct>=90)title='Сильный день. Не хватило только шагов.';
-  else if(sleepPct!=null&&sleepPct<80)title='Недосып. Лучше снизить нагрузку.';
-  else if(stepsPct!=null&&stepsPct>=100&&sleepPct!=null&&sleepPct>=100)title='Сильный день. Цели закрыты.';
-  const bits=[];
-  if(day.sleep_min!=null)bits.push(`сон <b>${fmtMin(day.sleep_min)}</b>${sleepPct!=null?` — ${sleepPct}% нормы`:''}`);
-  if(rhrDelta!=null)bits.push(`пульс покоя на <b>${bentoNum(Math.abs(rhrDelta),0)}</b> ${rhrDelta>=0?'выше':'ниже'} недельного среднего`);
-  else if(day.rhr!=null)bits.push(`пульс покоя <b>${Math.round(day.rhr)}</b> уд/мин`);
-  if(day.intensity!=null)bits.push(`активность <b>${Math.round(day.intensity)} мин</b>${goals.intensity_minutes?` при цели ${goals.intensity_minutes}`:''}`);
-  if(stepsPct!=null)bits.push(`шаги — <b>${stepsPct}%</b> цели`);
-  const advice=r?.score!=null&&r.score<55?'Сегодня лучше восстановиться и не добавлять интенсивность.':workouts.length>1?'Нагрузка за день заметная — следующая интенсивная тренировка не раньше следующего дня.':'Следующая интенсивная тренировка — после дня восстановления.';
-  const text=bits.length?`${bits.join(', ')}. ${advice}`:advice;
-  const tags=[];
-  if(sleepPct!=null)tags.push(`<span class="bento-coach-tag ${sleepPct>=90?'good':sleepPct>=70?'':'warn'}"><b>${sleepPct}%</b> сон к норме</span>`);
-  if(day.intensity!=null&&goals.intensity_minutes)tags.push(`<span class="bento-coach-tag ${day.intensity>=Number(goals.intensity_minutes)?'good':'warn'}"><b>${day.intensity-Number(goals.intensity_minutes)>0?'+':''}${Math.round(day.intensity-Number(goals.intensity_minutes))}</b> мин активности</span>`);
-  if(stepsPct!=null)tags.push(`<span class="bento-coach-tag ${stepsPct>=100?'good':'warn'}"><b>${stepsPct}%</b> шаги к цели</span>`);
-  const dayLoad=workouts.reduce((s,w)=>s+(Number(w.load??w.raw?.train_load??w.raw?.training_load)||0),0);
-  if(dayLoad>0)tags.push(`<span class="bento-coach-tag"><b>${Math.round(dayLoad)}</b> TL нагрузки устройства</span>`);
-  const light=r?.score!=null&&r.score<55;
-  host.innerHTML=`<div class="bento-coach-main"><span class="eyebrow">Разбор дня · тренер</span><h3>${title}</h3><p>${text}</p>${tags.length?`<div class="bento-coach-tags">${tags.join('')}</div>`:''}</div>
-    <div class="bento-coach-side"><span class="eyebrow">Следующий шаг</span>
-      <div class="bento-next"><span class="bento-next-icon cat-${light?'walking':'running'}">${sportIcon(light?'walking':'running')}</span><div><b>${light?'Восстановление, 20–30 мин':'Лёгкое кардио, 30–40 мин'}</b><small>${light?'Пульс до 120 · сегодня':'Пульс 120–135 · следующий день'}</small></div></div>
-      <div class="bento-next"><span class="bento-next-icon cat-strength">${sportIcon('strength')}</span><div><b>Силовая на верх тела</b><small>${light?'После нормального сна':'Через день после кардио'}</small></div></div>
-      <button type="button" class="bento-coach-link" data-goto="workouts">История тренировок →</button>
-    </div>`;
+  if(!day){host.innerHTML='<div class="card-head"><div><div class="card-title">Фокус дня</div><div class="card-sub">Подсказка по готовности</div></div></div><div class="empty">Нет данных за этот день</div>';return}
+  const s=rec?.summary||{};
+  const score=r?.score;
+  const tsb=s.tsb, acwr=s.acwr;
+  const hints=[];
+  const okLoad=score==null||score>=60;
+  const loadBits=[tsb!=null?`TSB ${tsb>=0?'+':''}${Math.round(tsb)}`:null,acwr!=null?`ACWR ${Number(acwr).toFixed(2)}`:null].filter(Boolean).join(' · ');
+  hints.push({ico:'cyan',icon:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z"/>',title:okLoad?'Окно для силовой тренировки':'Лучше восстановительный день',body:okLoad?`${loadBits||'Нагрузка сбалансирована'}. Можно планировать интенсивную сессию.`:`${loadBits||'Готовность снижена'}. Сегодня лучше без интенсивных нагрузок.`});
+  const debt=s.sleep_debt_min;
+  if(debt!=null&&debt>10)hints.push({ico:'amber',icon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>',title:`Долг сна −${Math.round(debt)} мин`,body:'Добавьте +25–30 мин ко сну сегодня вечером.'});
+  else hints.push({ico:'amber',icon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>',title:'Сон в норме',body:'Можно сохранять привычный режим отбоя и подъёма.'});
+  host.innerHTML=`<div class="card-head"><div><div class="card-title">Фокус дня</div><div class="card-sub">Подсказка по готовности</div></div>${score!=null?`<span class="badge good dot">${Math.round(score)}</span>`:''}</div>
+    <div class="hint-list">${hints.slice(0,2).map(h=>`<div class="hint-row"><div class="hint-ico ${h.ico}"><svg viewBox="0 0 24 24" aria-hidden="true">${h.icon}</svg></div><div class="hint-body"><b>${esc(h.title)}</b><p>${esc(h.body)}</p></div></div>`).join('')}</div>`;
 }
+
 function renderBentoWeek(weekDates,prevDates,byDay,date,goals){
   const goal=Number(goals.steps)||0;
   const data=weekDates.map((d,i)=>{
@@ -760,12 +733,14 @@ function renderBentoWeek(weekDates,prevDates,byDay,date,goals){
   });
   const hasData=weekDates.some(d=>byDay.get(d)?.steps!=null);
   if(!hasData){bentoEmpty('bentoWeekChart','Нет шагов за эту неделю')}
-  else bentoBarsChart('bentoWeekChart',data,{goal,goalLabel:goal>0?`${Math.round(goal/1000)}к`:'цель',height:208,yFmt:v=>`${Math.round(v/1000)}к`,onSelect:selectDashboardDate});
+  else bentoBarsChart('bentoWeekChart',data,{goal,goalLabel:goal>0?`${Math.round(goal/1000)}к`:'цель',height:168,yFmt:v=>`${Math.round(v/1000)}к`,onSelect:selectDashboardDate});
   const vals=weekDates.map(d=>byDay.get(d)?.steps).filter(v=>v!=null);
   const best=vals.length?weekDates.reduce((a,d)=>((byDay.get(d)?.steps??-1)>(byDay.get(a)?.steps??-1)?d:a),weekDates[0]):null;
   const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
   const prevAvg=bentoAvg(prevDates.map(d=>byDay.get(d)).filter(Boolean),'steps');
   const goalDays=vals.filter(v=>goal>0&&v>=goal).length;
+  const wg=$('#bentoWeekGoal');if(wg)wg.textContent=goal>0?fmt(goal):'—';
+  const wb=$('#bentoWeekBadge');if(wb)wb.textContent=goal>0?`${goalDays} / 7 дней`:'—';
   $('#bentoWeekInsights').innerHTML=[
     `<div class="bento-week-insight"><span>Лучший день</span><b>${best?`${bentoWeekday(best)}, ${fmt(byDay.get(best).steps)}`:'—'}</b><small>шагов</small></div>`,
     `<div class="bento-week-insight"><span>Среднее за неделю</span><b>${avg!=null?fmt(avg):'—'}</b><small>${avg!=null&&prevAvg?`${avg>=prevAvg?'+':''}${Math.round((avg-prevAvg)/prevAvg*100)}% к прошлой`:'—'}</small></div>`,
@@ -847,45 +822,30 @@ function bentoGymStats(w){
   return{entries,sets,reps,vol,ex};
 }
 function bentoWorkoutCard(w,primary){
-  const gym=bentoGymStats(w);
-  const end=w.end_ts||((w.start_ts||0)+(w.duration_s||0));
-  const hrPts=workoutHrPoints(w),zones=workoutZonesMinutes(w,hrPts);
-  const metrics=[];
-  if(gym.ex.length){metrics.push(['Объём',fmt(Math.round(gym.vol)),' кг']);metrics.push(['Упражнений',gym.ex.length,''])}
-  if(w.distance_m>0&&sportCat(w)!=='strength'){
-    const swim=sportCat(w)==='swimming';
-    metrics.push(['Дистанция',swim?Math.round(w.distance_m):w.distance_m>=1000?(w.distance_m/1000).toFixed(2).replace('.',','):Math.round(w.distance_m),swim?' м':w.distance_m>=1000?' км':' м']);
-    const dd=w.distance_duration_s||w.duration_s,pace=fmtPace(w.raw?.avg_pace,w)||(dd>0?fmtPace(dd/Math.max(.001,w.distance_m/(sportCat(w)==='swimming'?100:1000)),w):null);
-    if(pace)metrics.push(['Темп',pace,'']);
-  }
-  if(w.avg_hr)metrics.push(['Средний пульс',Math.round(w.avg_hr),' уд/мин']);
-  if(w.max_hr)metrics.push(['Максимум',Math.round(w.max_hr),' уд/мин']);
-  if(w.calories!=null)metrics.push(['Калории',Math.round(w.calories),' ккал']);
-  const load=w.load??w.raw?.train_load??w.raw?.training_load;
-  if(load!=null)metrics.push(['Нагрузка устройства',Math.round(load),' TL']);
-  if(w.duration_s)metrics.push(['Время',Math.round(w.duration_s/60),' мин']);
-  const shown=metrics.slice(0,6);
-  const zoneTotal=zones?zones.reduce((a,b)=>a+Number(b),0):0;
-  return `<div class="bento-wo-block ${primary?'primary':''}">
-    <div class="bento-wo-head"><span class="bento-wo-icon cat-${sportIconCat(w.kind,w)}">${sportIcon(null,w)}</span><div class="bento-wo-head-text"><h4>${esc(workoutTitle(w))}</h4><p>${timeFmt(w.start_ts)}–${timeFmt(end)} · ${Math.round((w.duration_s||0)/60)} мин · ${esc(sportLabel(w))}</p></div><button type="button" class="bento-wo-open" data-id="${esc(w.id)}">Открыть →</button></div>
-    <div class="bento-wo-metrics">${shown.map(([label,value,unit])=>`<div class="bento-wo-metric"><span>${label}</span><b>${value}${unit?`<small>${unit}</small>`:''}</b></div>`).join('')}</div>
-    ${zones&&zoneTotal>0?`<div class="bento-wo-zones"><div class="bento-wo-zones-label"><span>Пульсовые зоны</span><b>${Math.round(zoneTotal)} мин</b></div><div class="bento-zone-bar">${bentoZoneBar(zones)}</div><div class="bento-zone-legend">${bentoZoneLegend(zones)}</div></div>`:''}
-    <div class="source-tags">${sourceTags(w)}</div>
-  </div>`;
+  return '';
 }
+
 function renderBentoWorkouts(workouts,readiness){
   const host=$('#bentoWoGrid');if(!host)return;
   const caption=$('#bentoWoCaption'),badge=$('#bentoWoBadge'),summary=$('#bentoWoSummary');
-  if(!workouts.length){host.innerHTML='<div class="bento-empty">Нет тренировок за выбранный день</div>';host.classList.remove('single');if(caption)caption.textContent='0 тренировок';if(badge)badge.innerHTML='';if(summary)summary.innerHTML='';return}
-  const minutes=workouts.reduce((s,w)=>s+(w.duration_s||0),0)/60,calories=workouts.reduce((s,w)=>s+(Number(w.calories)||0),0),distance=workouts.reduce((s,w)=>s+(Number(w.distance_m)||0),0),load=workouts.reduce((s,w)=>s+(Number(w.load??w.raw?.train_load??w.raw?.training_load)||0),0);
-  const hasGym=workouts.some(w=>w.gym||w.kind==='opengym'||w.source==='opengym');
+  if(caption)caption.textContent=`${fmtDate(state.selectedDate)} · ${workouts.length} ${workouts.length===1?'сессия':workouts.length<5?'сессии':'сессий'}`;
+  if(badge)badge.innerHTML='';
+  if(summary)summary.innerHTML='';
+  if(!workouts.length){host.innerHTML='<div class="empty">Нет тренировок за выбранный день</div>';return}
+  const hasGym=workouts.some(w=>w.source==='opengym'||w.kind==='opengym'||w.gym);
   const hasMi=workouts.some(w=>w.source==='import'||w.merged||w.mi_count);
-  host.innerHTML=workouts.map((w,i)=>bentoWorkoutCard(w,i===0)).join('');
-  host.classList.toggle('single',workouts.length===1);
-  if(caption)caption.textContent=`${workouts.length} ${workouts.length===1?'тренировка':'тренировки'} · ${Math.round(minutes)} мин · ${fmt(Math.round(calories))} ккал${distance?` · ${(distance/1000).toFixed(2).replace('.',',')} км`:''} · нагрузка устройства ${Math.round(load)} TL`;
   if(badge)badge.innerHTML=`${hasGym?'<span class="gym-tag">Open Gym</span>':''}${hasMi||!hasGym?'<span class="gym-tag miband">Mi Fitness</span>':''}`;
-  if(summary)summary.innerHTML=`<p><b>Коротко:</b> ${workouts.length} ${workouts.length===1?'тренировка':'тренировки'}, ${Math.round(minutes)} мин, ${fmt(Math.round(calories))} ккал${load?` и ${Math.round(load)} TL нагрузки устройства`:''}. ${readiness?.score!=null&&readiness.score<55?'Лучше восстановиться.':'Восстановление идёт по плану.'}</p><span class="bento-next-workout"><i></i>Следующая — ${readiness?.score!=null&&readiness.score<55?'лёгкая':'лёгкое кардио'}</span>`;
+  host.innerHTML=`<div class="hint-list">${workouts.slice(0,4).map(w=>{
+    const cat=sportIconCat(w.kind,w);
+    const icoCls=cat==='strength'?'pink':cat==='swimming'?'cyan':cat==='snowboarding'?'blue':'amber';
+    const cal=w.calories!=null?`${fmt(Math.round(w.calories))} ккал`:null;
+    const src=(w.source==='opengym'||w.kind==='opengym'||w.gym)?'Open Gym':'Mi Fitness';
+    const bits=[timeFmt(w.start_ts),`${Math.round((w.duration_s||0)/60)} мин`,cal].filter(Boolean).join(' · ');
+    return `<div class="hint-row" style="cursor:pointer" data-open-workout="${esc(w.id)}"><div class="hint-ico ${icoCls}"><svg viewBox="0 0 24 24" aria-hidden="true">${sportIcon(w.kind,w).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg></div><div class="hint-body"><b>${esc(workoutTitle(w))}</b><p>${esc(bits)} · ${esc(src)}</p></div></div>`;
+  }).join('')}</div>`;
+  host.querySelectorAll('[data-open-workout]').forEach(el=>el.addEventListener('click',()=>openWorkout(el.dataset.openWorkout,true)));
 }
+
 function refreshDashboardRecovery(date){
   if(state.selectedDate!==date||state.view!=='dashboard')return;
   const rows=state.heatDaily.length?state.heatDaily:state.daily;
@@ -897,12 +857,10 @@ function refreshDashboardRecovery(date){
   const all=state.allWorkouts??state.workouts;
   const workouts=all.filter(w=>isoDate(w.start_ts)===date).sort((a,b)=>a.start_ts-b.start_ts);
   const rec=state.recDayCache[date],readiness=rec?.readiness||null;
-  renderBentoReadiness(day,weekRows,goals,readiness);
+  renderBentoReadiness(day,weekRows,goals,readiness,rec);
   renderBentoStats(day,weekDates,priorRows,goals,readiness,rec);
   renderBentoSleep(day,weekDates,byDay,goals,rec);
   renderBentoCoach(day,workouts,weekRows,goals,readiness,rec);
-  renderBentoGoals(weekDates,byDay,all,goals,rec);
-  renderBentoProgression(day,weekDates,prevDates,byDay,all,goals,rec);
   renderBentoWorkouts(workouts,readiness);
 }
 async function loadDayRecovery(date){
@@ -1335,6 +1293,37 @@ function fmtSwimPaceSec(sec){
   const m=Math.floor(n/60),ss=Math.round(n%60);
   return`${m}'${String(ss%60).padStart(2,'0')}"/100м`;
 }
+function renderZonesSummary(wos){
+  const host=$('#statsZonesSummary'),badge=$('#statsZonesBadge');if(!host)return;
+  const totals=[0,0,0,0,0];
+  wos.forEach(x=>{if(!x.zones||!x.zones.length)return;const total=x.zones.reduce((a,b)=>a+b,0);if(total<=0)return;for(let i=0;i<5;i++)totals[i]+=Number(x.zones[i])||0;});
+  const hours=totals.map(v=>v/3600),sum=hours.reduce((a,b)=>a+b,0);
+  if(sum<=0){host.innerHTML='<div class="empty">Нет данных о пульсовых зонах</div>';if(badge)badge.textContent='—';return}
+  if(badge)badge.textContent=`${sum.toFixed(1)} ч`;
+  const names=['Разминка','Жиросжигание','Аэробная','Анаэробная+','Максимум'];
+  const cols=['var(--lime)','var(--cyan)','var(--amber)','var(--red)','var(--purple)'];
+  host.innerHTML=`<div class="phase-bar" style="height:10px">${hours.map((v,i)=>v>0?`<span style="width:${(v/sum*100).toFixed(2)}%;background:${cols[i]}"></span>`:'').join('')}</div>
+    <div class="mini-grid two" style="margin-top:12px">${hours.slice(0,4).map((v,i)=>`<div class="mini-stat"><span>${names[i]}</span><b style="color:${cols[i]}">${v.toFixed(1)} ч</b></div>`).join('')}</div>`;
+}
+function renderSleepSummary(rows){
+  const host=$('#statsSleepSummary'),badge=$('#statsSleepBadge');if(!host)return;
+  const data=rows.filter(r=>r.sleep_min>0&&r.sleep_min<=960);
+  if(!data.length){host.innerHTML='<div class="empty">Нет данных о сне за период</div>';if(badge)badge.textContent='—';return}
+  const avg=key=>data.reduce((s,r)=>s+(Number(r[key])||0),0)/data.length;
+  const total=avg('sleep_min'),deep=avg('sleep_deep'),rem=avg('sleep_rem'),light=Math.max(0,total-deep-rem);
+  const bed=avg('sleep_bedtime'),wake=avg('sleep_waketime');
+  if(badge)badge.textContent=fmtMin(total);
+  const cols=[['var(--b-deep)',deep,'Глубокий'],['var(--purple)',rem,'REM'],['var(--b-light-bar)',light,'Лёгкий']];
+  const parts=cols.map(([,v])=>v).reduce((a,b)=>a+b,0)||1;
+  host.innerHTML=`<div class="phase-bar" style="height:10px">${cols.map(([c,v])=>v>0?`<span style="width:${(v/parts*100).toFixed(2)}%;background:${c}"></span>`:'').join('')}</div>
+    <div class="phase-legend">${cols.map(([c,v,n])=>`<span><i style="background:${c}"></i>${n} ${fmtMin(v)}</span>`).join('')}</div>
+    <div class="mini-grid" style="margin-top:12px">
+      <div class="mini-stat"><span>Отбой</span><b>${bed?fmtClock(bed):'—'}</b></div>
+      <div class="mini-stat"><span>Подъём</span><b>${wake?fmtClock(wake):'—'}</b></div>
+      <div class="mini-stat"><span>Долг</span><b class="dot-warn">${Math.max(0,Math.round((Number(state.user?.goals?.sleep_minutes)||450)-total))} мин</b></div>
+      <div class="mini-stat"><span>Ночные</span><b>${data.length}</b></div>
+    </div>`;
+}
 function renderZones(wos){
   const d=setupCanvas('zonesChart');if(!d)return;
   const{canvas,ctx,w,h}=d,pal=palette(),pad={l:36,r:8,t:10,b:24};
@@ -1504,6 +1493,7 @@ let statsChartObserver=null,statsChartToken=0;
 function renderAnalytics(){
   const rows=state.daily,wos=workoutsForPeriod();
   renderKpis(rows,wos);
+  if(state.view==='statistics'&&state.statsMode==='day')renderStatsDay(false);
   renderSports(wos);
   renderRecords(rows,wos);
   const jobs=[
@@ -1511,8 +1501,8 @@ function renderAnalytics(){
     ['heatmapChart',()=>renderHeatmap()],
     ['weekdayChart',()=>renderWeekday(rows,wos)],
     ['monthlyWorkoutsChart',()=>renderMonthlyWorkouts()],
-    ['zonesChart',()=>renderZones(wos)],
-    ['sleepStagesChart',()=>renderSleep(rows)],
+    ['statsZonesSummary',()=>renderZonesSummary(wos)],
+    ['statsSleepSummary',()=>renderSleepSummary(rows)],
     ['sleepScheduleChart',()=>renderSleepSchedule(rows)],
     ['hrChart',()=>renderHr(rows)],
     ['stressChart',()=>renderStress(rows)],
@@ -1535,6 +1525,81 @@ function renderAnalytics(){
   pending.forEach((fn,host)=>statsChartObserver.observe(host));
 }
 
+async function renderStatsDay(load=true){
+  const host=$('#statsDay');if(!host)return;
+  const rows=state.heatDaily.length?state.heatDaily:state.daily;
+  if(!rows.length){const el=$('#sdKpis');if(el)el.innerHTML='<div class="empty">Нет данных</div>';return}
+  const available=rows.map(r=>r.date).filter(Boolean).sort();
+  let date=state.statsDayDate||state.selectedDate;
+  if(!date||!available.includes(date))date=available.at(-1);
+  state.statsDayDate=date;
+  const byDay=new Map(rows.map(r=>[r.date,r])),day=byDay.get(date);
+  const all=state.allWorkouts??state.workouts??[];
+  const workouts=all.filter(w=>isoDate(w.start_ts)===date).sort((a,b)=>a.start_ts-b.start_ts);
+  const first=available[0],latest=available.at(-1);
+  const dObj=new Date(`${date}T12:00:00Z`),dow=(dObj.getUTCDay()+6)%7;
+  const monday=shiftIso(date,-dow);
+  const weekDates=Array.from({length:7},(_,i)=>shiftIso(monday,i));
+  const todayIso=isoDate(Math.floor(Date.now()/1000));
+  const sdDate=$('#sdDate');if(sdDate)sdDate.textContent=new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',day:'numeric',month:'short'}).format(dObj).replace('.','');
+  const sdLong=$('#sdDateLong');if(sdLong)sdLong.textContent=bentoDateLong(date);
+  const prev=$('#sdPrev'),next=$('#sdNext'),todayBtn=$('#sdToday');
+  if(prev)prev.disabled=date<=first;if(next)next.disabled=date>=latest;
+  if(todayBtn){todayBtn.disabled=date===latest;todayBtn.title=date===latest?'Вы на текущем дне':'Вернуться к последнему дню с данными'}
+  const strip=$('#sdWeekStrip');
+  if(strip)strip.innerHTML=weekDates.map(d=>{const dd=new Date(`${d}T12:00:00Z`);const future=d>todayIso&&d>latest;return `<button type="button" class="week-day${d===date?' active':''}${future?' future':''}" data-sd-date="${d}"><span>${bentoWeekday(d)}</span><b>${dd.getUTCDate()}</b></button>`}).join('');
+  const rec=state.recDayCache[date];
+  if(load&&day&&!Object.prototype.hasOwnProperty.call(state.recDayCache,date)){await loadDayRecovery(date)}
+  const recNow=state.recDayCache[date],r=recNow?.readiness||null;
+  const rd=$('#sdReadiness');
+  if(rd){
+    if(!day){rd.innerHTML='<div class="empty">Нет данных за этот день</div>'}
+    else if(!r){rd.innerHTML='<div class="card-head"><div><div class="card-title">Готовность организма</div><div class="card-sub">'+fmtDate(date)+'</div></div></div><div class="empty">Готовим оценку…</div>'}
+    else{
+      const score=r.score,tone=r.tone||(score>=75?'good':score>=55?'warn':'bad');
+      const bars=[['Вегетатика',r.autonomic,'var(--cyan)'],['Сон и долг',r.sleep,'var(--purple)'],['Баланс нагрузки',r.load,'var(--accent)']].filter(x=>x[1]!=null);
+      rd.innerHTML=`<div class="card-head"><div><div class="card-title">Готовность организма</div><div class="card-sub">${fmtDate(date)} · ${score??'—'} из 100</div></div>${r.label?`<span class="badge ${esc(tone)}">${esc(r.label)}</span>`:''}</div>
+      <div class="readiness-hero">${v2RingHtml(score)}<div class="ready-bars">${bars.map(([n,v,c])=>`<div class="ready-bar-row"><div class="ready-bar-lbl"><span>${n} (${n==='Баланс нагрузки'?30:35}%)</span><b>${Math.round(Number(v))}%</b></div><div class="track"><i style="width:${bentoClamp(Number(v),0,100)}%;background:${c}"></i></div></div>`).join('')}</div></div>`;
+    }
+  }
+  const kp=$('#sdKpis');
+  if(kp){
+    const goals=state.user?.goals||{},sleepNorm=effectiveSleepNorm(goals,recNow);
+    const val=day?.steps,pct=bentoPct(val,goals.steps);
+    const cal=day?.calories,calPct=bentoPct(cal,goals.calories);
+    const sl=day?.sleep_min,slPct=bentoPct(sl,sleepNorm);
+    const debt=recNow?.summary?.sleep_debt_min;
+    const rhr=day?.rhr,z=recNow?.summary?.z_rhr,pin=bentoClamp(50+Number(z||0)*22,6,94);
+    kp.innerHTML=`
+      <div class="kpi"><div class="kpi-top"><span>Шаги</span>${pct!=null?`<span class="badge ${pct>=95?'good':'warn'}">${pct}%</span>`:''}</div><div class="kpi-val">${val!=null?fmt(val):'—'}</div><div class="kpi-foot"><span class="muted">цель ${goals.steps?fmt(goals.steps):'—'}</span></div><div class="track"><i style="width:${bentoClamp(pct??0,0,100)}%;background:var(--lime)"></i></div></div>
+      <div class="kpi"><div class="kpi-top"><span>Калории</span>${calPct!=null?`<span class="badge ${calPct>=95?'good':'warn'}">${calPct}%</span>`:''}</div><div class="kpi-val">${cal!=null?fmt(Math.round(cal)):'—'}<small>ккал</small></div><div class="kpi-foot"><span class="muted">цель ${goals.calories?fmt(goals.calories):'—'}</span></div><div class="track"><i style="width:${bentoClamp(calPct??0,0,100)}%;background:var(--amber)"></i></div></div>
+      <div class="kpi"><div class="kpi-top"><span>Сон</span>${debt!=null?`<span class="badge ${debt>30?'warn':'good'}">${debt>0?'−'+Math.round(debt)+' мин':'0'}</span>`:slPct!=null?`<span class="badge warn">${slPct}%</span>`:''}</div><div class="kpi-val">${sl!=null?bentoHours(sl):'—'}</div><div class="kpi-foot"><span class="muted">цель ${sleepNorm?(sleepNorm/60).toFixed(1).replace('.',',').replace(/,0$/,'')+' ч':'—'}</span></div><div class="track"><i style="width:${bentoClamp(slPct??0,0,100)}%;background:var(--purple)"></i></div></div>
+      <div class="kpi"><div class="kpi-top"><span>RHR</span>${rhr!=null?'<span class="badge good">норма</span>':''}</div><div class="kpi-val">${rhr!=null?fmt(Math.round(rhr)):'—'}<small>уд/мин</small></div><div class="kpi-foot"><span class="muted">${recNow?.summary?.rhr_mu!=null?`цель ${Number(recNow.summary.rhr_mu).toFixed(1)} · z ${z>=0?'+':'−'}${Math.abs(Number(z||0)).toFixed(1)}`:''}</span></div><div class="kpi-corridor"><div class="kpi-corridor-ok" style="left:28%;width:44%"></div><span class="kpi-corridor-pin" style="left:${pin}%"></span></div></div>`;
+  }
+  await renderStatsDayPulse(date,day,workouts,recNow);
+  $$('#statsDay [data-sd-date]').forEach(btn=>btn.addEventListener('click',()=>{state.statsDayDate=btn.dataset.sdDate;state.selectedDate=btn.dataset.sdDate;renderStatsDay(true)}));
+}
+async function renderStatsDayPulse(date,day,workouts,recNow){
+  if(state._sdHrDate!==date){
+    state._sdHrDate=date;state._sdHr=[];
+    try{const data=await api(`/api/day/series?day=${encodeURIComponent(date)}`);if(state._sdHrDate!==date)return;state._sdHr=data.heart_rate||[]}catch{state._sdHr=[]}
+  }
+  const series=state._sdHr||[];
+  const data=(series||[]).filter(p=>p&&p.value>0).map(p=>({x:bentoMinuteOfDay(p.ts),y:Number(p.value),tip:`${timeFmt(p.ts)} · ${Math.round(p.value)} уд/мин`,value:p.value}));
+  const badge=$('#sdPulseBadge'),sports=$('#sdPulseSports'),stats=$('#sdPulseStats'),bar=$('#sdZonesBar'),legend=$('#sdZonesLegend');
+  if(!data.length){bentoEmpty('sdPulseChart','Нет пульса за этот день');if(badge)badge.textContent='—';if(sports)sports.innerHTML='';if(stats)stats.innerHTML='';if(bar)bar.innerHTML='';if(legend)legend.innerHTML='';return}
+  const vals=data.map(d=>d.y),min=Math.round(Math.min(...vals)),max=Math.round(Math.max(...vals)),peak=data.reduce((a,b)=>b.y>a.y?b:a),avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+  const markers=workouts.map(w=>{const start=bentoMinuteOfDay(w.start_ts),end=w.end_ts?bentoMinuteOfDay(w.end_ts):start+Math.max(5,(w.duration_s||0)/60);const cat=sportIconCat(w.kind,w);return{x0:start,x1:Math.max(start+2,end),color:sportChartColor(cat)}});
+  if(badge)badge.textContent=`ср. ${avg} · пик ${max}`;
+  bentoLineChart('sdPulseChart',data,{height:226,color:'var(--b-hr)',yMin:40,yMax:180,yStep:20,avg,markers,xTicks:[0,360,720,1080,1440].map(m=>({x:m,label:m===1440?'24':fmtClock(m/60)})),empty:'Нет пульса за этот день'});
+  if(sports){const seen=new Set();sports.innerHTML=workouts.map(w=>{const cat=sportIconCat(w.kind,w);if(seen.has(cat))return'';seen.add(cat);const color=sportChartColor(cat),label=SPORT_LABELS[sportCat(w)]||sportLabel(w);return `<span class="bento-hr-sport-item" title="${esc(workoutTitle(w))}"><span class="bento-hr-sport" style="color:${color};background:${color}22">${sportIcon(w.kind,w)}</span><span class="bento-hr-sport-label">${esc(label)} · ${timeFmt(w.start_ts)}</span></span>`}).join('')}
+  if(stats)stats.innerHTML=[['Средний',avg],['Пик',max],['Покой',day?.rhr!=null?Math.round(day.rhr):min]].map(([l,v])=>`<div class="chart-stat"><span>${l}</span><b>${v}<small>уд/мин</small></b></div>`).join('');
+  const zonesList=workouts.map(w=>workoutZonesMinutes(w,workoutHrPoints(w))).filter(z=>z&&z.some(v=>v>0));
+  const zones=zonesList.length?Array.from({length:5},(_,i)=>Math.round(zonesList.reduce((s,z)=>s+(Number(z[i])||0),0)*10)/10):null;
+  const zTotal=zones?zones.reduce((a,b)=>a+b,0):0;
+  if(bar)bar.innerHTML=zones?bentoZoneBar(zones):'';
+  if(legend)legend.innerHTML=zones&&zTotal?bentoZoneLegend(zones):'';
+}
 async function loadWorkouts(){
   if(state.workoutsPromise)return state.workoutsPromise;
   state.workoutsPromise=(async()=>{
@@ -1642,7 +1707,9 @@ function renderWorkoutFilters(){
   if(state.woSportMenuOpen)renderSportOptions();
   const systemEl=$('#woSystemFilters');
   if(systemEl)systemEl.innerHTML=WO_FILTER_SYSTEMS.map(([key,label])=>`<button type="button" class="system-tag${state.woSystems.includes(key)?' active':''}" data-system="${key}">${label}</button>`).join('');
-  const panel=$('#woFilterPanel');if(panel)panel.hidden=!state.woFiltersOpen;
+  const panel=$('#woFilterPanel');
+  if(panel){const isMob=window.innerWidth<=960;if(!state._woDetailsInit){panel.open=!isMob;state._woDetailsInit=true}if(!isMob)panel.open=true}
+  const fsum=$('#woFilterSummary');if(fsum){const pLbl=(WO_PERIODS.find(([k])=>k===state.woPeriod)||[])[1]||'Год';const sLbl=summary?.textContent||'Все виды спорта';const sysLbl=state.woSystems.length?state.woSystems.map(k=>(WO_FILTER_SYSTEMS.find(([kk])=>kk===k)||[])[1]).filter(Boolean).join(', '):'';fsum.textContent=[pLbl,sLbl,sysLbl].filter(Boolean).join(' · ')}
   const toggle=$('#woFiltersToggle');
   if(toggle){toggle.classList.toggle('active',state.woFiltersOpen);toggle.setAttribute('aria-expanded',state.woFiltersOpen?'true':'false')}
   const periodSummary=$('#woPeriodSummary');
@@ -1658,14 +1725,27 @@ function renderWorkoutFilters(){
 function renderWorkoutList(rows){
   const el=$('#workoutList');if(!el)return;
   const all=allWorkoutHistory().length,sub=$('#woListSub');
-  if(sub)sub.textContent=rows.length===all?`${all} тренировок`:`${rows.length} из ${all} тренировок`;
-  if(!rows.length){el.innerHTML=`<div class="empty">Нет тренировок по выбранным фильтрам.<div><button class="btn outline" type="button" id="woEmptyReset" style="margin-top:10px">Сбросить фильтры</button></div></div>`;const reset=$('#woEmptyReset',el);if(reset)reset.addEventListener('click',resetWorkoutFilters);return}
+  if(sub)sub.textContent=rows.length===all?`${all} записей · Open Gym и Mi Fitness`:`${rows.length} из ${all} тренировок`;
+  if(!rows.length){el.innerHTML=`<div class="empty">Нет тренировок по выбранным фильтрам.<div><button class="btn" type="button" id="woEmptyReset" style="margin-top:10px">Сбросить фильтры</button></div></div>`;const reset=$('#woEmptyReset',el);if(reset)reset.addEventListener('click',resetWorkoutFilters);return}
   const limit=Math.max(50,Number(state.woListLimit)||50),shown=rows.slice(0,limit),rest=rows.length-shown.length;
-  el.innerHTML=shown.map(w=>`<div class="workout-row" data-id="${w.id}"><span class="sport-icon cat-${sportIconCat(w.kind,w)}">${sportIcon(w.kind,w)}</span><div><div class="workout-name">${esc(workoutTitle(w))}</div><div class="workout-sub">${dateFmt(w.start_ts)} · ${timeFmt(w.start_ts)} · ${duration(w.duration_s)}${swimStyle(w)?` · ${esc(swimStyle(w))}`:''}<div class="source-tags">${sourceTags(w)}</div></div></div><div class="workout-stat"><span>Активные калории</span><b>${w.calories!=null?`${fmt(Math.round(w.calories))} ккал`:'—'}</b></div><div class="workout-stat"><span>Пульс ср.</span><b>${w.avg_hr?`${Math.round(w.avg_hr)} уд/мин`:'—'}</b></div><button class="btn outline" type="button">Подробнее</button></div>`).join('')+(rest>0?`<div class="wo-more-wrap"><button class="btn outline" type="button" id="woMoreBtn">Показать ещё (${rest})</button></div>`:'');
+  const iconCls=cat=>cat==='strength'?'pink':cat==='swimming'?'cyan':cat==='snowboarding'?'blue':cat==='running'?'amber':cat==='tennis'?'lime':'purple';
+  el.innerHTML=shown.map(w=>{
+    const cat=sportCat(w),src=(w.source==='opengym'||w.kind==='opengym'||w.gym)?'Open Gym':'Mi Fitness';
+    const dur=w.duration_s?`${Math.round(w.duration_s/60)} мин`:'';
+    const bits=[fmtDate(isoDate(w.start_ts)),timeFmt(w.start_ts),src,dur,swimStyle(w)].filter(Boolean).join(' · ');
+    const cal=w.calories!=null?`<b>${fmt(Math.round(w.calories))} ккал</b>`:'<b>—</b>';
+    let extra='';
+    const gym=w.gym?bentoGymStats(w):null;
+    if(gym&&gym.vol>0)extra=`${fmt(Math.round(gym.vol))} кг`;
+    else if(w.distance_m>0)extra=w.distance_m>=1000?`${(w.distance_m/1000).toFixed(1).replace('.',',')} км`:`${Math.round(w.distance_m)} м`;
+    else if(w.avg_hr)extra=`${Math.round(w.avg_hr)} уд/мин`;
+    return `<div class="workout-row list-row" data-id="${esc(w.id)}"><span class="row-icon ${iconCls(cat)}">${sportIcon(w.kind,w)}</span><span class="row-body"><b>${esc(workoutTitle(w))}</b><small>${esc(bits)}</small></span><span class="row-tail"><span>${cal}${extra?`<br>${esc(extra)}`:''}</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></div>`;
+  }).join('')+(rest>0?`<div class="wo-more-wrap"><button class="btn" type="button" id="woMoreBtn">Показать ещё (${rest})</button></div>`:'');
   $$('.workout-row',el).forEach(row=>row.addEventListener('click',()=>openWorkout(row.dataset.id,true)));
   const more=$('#woMoreBtn',el);
   if(more)more.addEventListener('click',()=>{state.woListLimit=limit+50;renderWorkoutList(rows)});
 }
+
 function renderWorkoutHeatmap(){
   const rows=filterBySportsSystems(allWorkoutHistory());
   const byDay=new Map();
@@ -1684,7 +1764,7 @@ function renderWorkoutHeatmap(){
   const narrow=window.matchMedia('(max-width:960px)').matches;
   const fallbackW=Math.max(320,(document.documentElement?.clientWidth||1440)-(narrow?56:320));
   const containerW=Math.max(240,(canvas.parentElement.clientWidth||fallbackW)-4);
-  const size=Math.max(narrow?16:14,Math.min(narrow?20:30,(containerW-left)/Math.max(1,cols)-gap));
+  const size=14;
   const gridW=left+cols*(size+gap)-gap;
   const canvasW=gridW>containerW?gridW+4:containerW;
   canvas.style.height=Math.round(top+7*(size+gap)+4)+'px';
@@ -2310,7 +2390,7 @@ function renderWorkoutPage(w){
   const page=$('#workoutPage');if(!page)return;
   const raw=w.raw||{},gym=w.gym?.detail;
   const isGym=w.source==='opengym'||w.kind==='opengym'||!!w.gym;
-  const eyebrow=w.merged?'OPEN GYM · MI FITNESS':isGym?'OPEN GYM':'ТРЕНИРОВКА MI FITNESS';
+  const eyebrow=`${dateFmt(w.start_ts)} · ${w.merged?'Open Gym · Mi Fitness':isGym?'Open Gym':'Mi Fitness'}`;
   const endTs=w.end_ts||((w.start_ts||0)+(w.duration_s||0));
   const hrPts=workoutHrPoints(w);
   const zones=workoutZonesMinutes(w,hrPts);
@@ -2324,169 +2404,115 @@ function renderWorkoutPage(w){
     const reps=sets.reduce((n,s)=>n+(Number(s.r)||0),0);
     const vol=sets.reduce((n,s)=>n+(Number(s.w)||0)*(Number(s.r)||0),0);
     gymSets+=sets.length;gymReps+=reps;gymVol+=vol;
-    return{
-      name:capFirst(e.exercise_name||e.name||e.id||'Упражнение'),
-      nameEn:e.exercise_name_en?capFirst(e.exercise_name_en):'',
-      sets,reps,vol
-    };
+    return{name:capFirst(e.exercise_name||e.name||e.id||'Упражнение'),nameEn:e.exercise_name_en?capFirst(e.exercise_name_en):'',sets,reps,vol};
   });
 
-  const kpis=[
-    {label:'Длительность',val:duration(w.duration_s),note:`${timeFmt(w.start_ts)} — ${timeFmt(endTs)}`,dot:cssColor('--cyan')},
-    {label:'Активные калории',val:w.calories!=null?`${fmt(Math.round(w.calories))} ккал`:'—',note:(raw.total_calories||raw.total_cal)?`Общие: ${fmt(Math.round(raw.total_calories||raw.total_cal))} ккал`:'За тренировку',dot:cssColor('--amber')},
-    {label:'Средний пульс',val:w.avg_hr?`${Math.round(w.avg_hr)} уд/мин`:'—',note:(w.min_hr||w.max_hr)?`Мин ${w.min_hr?Math.round(w.min_hr):'—'} · Макс ${w.max_hr?Math.round(w.max_hr):'—'}`:'Нет замеров пульса',dot:cssColor('--red')}
+  const mins=Math.round((w.duration_s||0)/60);
+  const distText=w.distance_m>0?(w.distance_m>=1000?`${(w.distance_m/1000).toFixed(2).replace('.',',')}`:`${Math.round(w.distance_m)}`):null;
+  const distUnit=w.distance_m>=1000?'км':'м';
+  const kcal=w.calories!=null?fmt(Math.round(w.calories)):'—';
+  const hrAvg=w.avg_hr?Math.round(w.avg_hr):null;
+  const hrMaxVal=w.max_hr?Math.round(w.max_hr):null;
+  const sourceFoot=w.merged?'Mi Fitness + Open Gym':isGym?'Open Gym':'Mi Fitness';
+  const kpiCards=[
+    {t:'Длительность',v:fmt(mins),u:'мин',f:exStats.length?`${gymSets} подходов`:`${timeFmt(w.start_ts)}–${timeFmt(endTs)}`},
+    exStats.length?{t:'Объём',v:fmt(Math.round(gymVol)),u:'кг',f:`${gymReps} повторов`}:(w.distance_m>0?{t:'Дистанция',v:distText,u:distUnit,f:(()=>{const distDur=w.distance_duration_s||w.duration_s;const pace=fmtPace(raw.avg_pace,w)||(distDur>0&&w.distance_m>0?fmtPace(distDur/(w.distance_m/(sportCat(w)==='swimming'?100:1000)),w):null);return pace?`Темп: ${pace}`:(raw.avg_speed?`Скорость: ${fmtSpeed(raw.avg_speed,w)||''}`:'')})()}:{t:'Шаги',v:stepsTotal?fmt(stepsTotal):'—',u:'',f:raw.avg_cadence?`Каденс ${Math.round(raw.avg_cadence)}`:'за тренировку'}),
+    {t:'Средний пульс',v:hrAvg??'—',u:'уд/мин',f:hrMaxVal?`пик ${hrMaxVal}`:(w.min_hr?`мин ${Math.round(w.min_hr)}`:'')},
+    {t:'Калории',v:kcal,u:'ккал',f:sourceFoot}
   ];
-  if(w.distance_m>0){
-    const distDur=w.distance_duration_s||w.duration_s;
-    const pace=fmtPace(raw.avg_pace,w)||((distDur>0)?fmtPace(distDur/(w.distance_m/(sportCat(w)==='swimming'?100:1000)),w):null);
-    const spd=fmtSpeed(raw.avg_speed,w)||(distDur>0?`${((w.distance_m/distDur)*3.6).toFixed(1)} км/ч`:null);
-    kpis.push({label:'Дистанция',val:w.distance_m>=1000?`${(w.distance_m/1000).toFixed(2)} км`:`${Math.round(w.distance_m)} м`,note:pace?`Темп: ${pace}`:(spd?`Скорость: ${spd}`:''),dot:cssColor('--pink')});
-  }else if(exStats.length){
-    kpis.push({label:'Тоннаж',val:`${fmt(Math.round(gymVol))} кг`,note:`${gymSets} подх. · ${gymReps} повт.`,dot:cssColor('--pink')});
+
+  const miParts=(w.mi_workouts||[]).length>1?w.mi_workouts.map(m=>`${SPORT_EXACT[m.name]||SPORT_EXACT[m.kind]||m.name} (${duration(m.duration_s)}${m.calories!=null?`, ${Math.round(m.calories)} ккал`:''})`).join(' + '):'';
+  const mergeNote=w.merged?(miParts?`Open Gym — основная запись, объединено ${w.mi_workouts.length} зап. Mi Fitness: ${miParts}.`:`Open Gym — основная запись, данные Mi Fitness добавлены. Окно объединения: ±${w.merge_window_minutes??60} мин.`):w.gym?'Тренировка из Open Gym.':'';
+  const badges=[`<span class="badge lime">${isGym?'Open Gym':'Mi Fitness'}</span>`,w.merged?'<span class="badge orange">Mi Fitness</span>':'',`<span class="badge pink">${esc(sportLabel(w))}</span>`].filter(Boolean).join('');
+
+  const gymTiming=w.gym?enrichGymSets(exStats,gym,hrPts,series.steps||[]):{ordered:[],avgGapSec:null,timedCount:0};
+  w._gymExStats=exStats;
+
+  // HR legend (exercises on chart)
+  let hrLegend='';
+  if(exStats.length){
+    const items=[];
+    const tsList=[];
+    exStats.forEach((ex,i)=>{const ts=(ex.setRows||[]).map(r=>r.startSec||r.atSec).filter(Boolean);if(ts.length){const t0=Math.min(...ts);tsList.push(t0);items.push(`<span class="wo-hr-ex-item"><i>${i+1}</i>${esc(ex.name)} <small>${timeFmt(t0)}</small></span>`)}});
+    if(items.length)hrLegend=`<div class="wo-hr-ex-legend" aria-label="Упражнения на графике">${items.join('')}</div>`;
   }
-  if(stepsTotal>0){
-    kpis.push({label:'Шаги за тренировку',val:fmt(stepsTotal),note:raw.avg_cadence?`Каденс: ${Math.round(raw.avg_cadence)} шаг/мин`:'За период занятия',dot:cssColor('--purple')});
-  }
-
-  const miParts=(w.mi_workouts||[]).length>1
-    ?w.mi_workouts.map(m=>`${SPORT_EXACT[m.name]||SPORT_EXACT[m.kind]||m.name} (${duration(m.duration_s)}${m.calories!=null?`, ${Math.round(m.calories)} ккал`:''})`).join(' + ')
-    :'';
-  const mergeNote=w.merged
-    ?(miParts
-      ?`Open Gym — основная запись, объединено ${w.mi_workouts.length} зап. Mi Fitness: ${miParts}.`
-      :`Open Gym — основная запись, данные Mi Fitness добавлены. Окно объединения: ±${w.merge_window_minutes??60} мин.`)
-    :w.gym?'Тренировка из Open Gym.':(raw.avg_pace||w.swolf?'Данные импортированы из Mi Fitness.':'');
-
-  const hrBadges=[
-    w.min_hr!=null?`<span class="wo-pill-stat">Мин <b>${Math.round(w.min_hr)}</b></span>`:'',
-    w.avg_hr!=null?`<span class="wo-pill-stat">Средн. <b>${Math.round(w.avg_hr)}</b></span>`:'',
-    w.max_hr!=null?`<span class="wo-pill-stat">Макс <b>${Math.round(w.max_hr)}</b></span>`:''
-  ].filter(Boolean).join('');
-
-  let zonesHtml='<div class="bento-zones"><div class="bento-zones-label"><span>Время в пульсовых зонах</span><b>—</b></div><div class="bento-zone-legend"><span class="muted tiny">Нет данных по зонам</span></div></div>';
+  let zonesBar='',zonesLegend='';
   if(zones){
-    const zSum=zones.reduce((a,b)=>a+b,0);
-    zonesHtml=`<div class="bento-zones"><div class="bento-zones-label"><span>Время в пульсовых зонах</span><b>${Math.round(zSum)} мин</b></div><div class="bento-zone-bar">${bentoZoneBar(zones)}</div><div class="bento-zone-legend">${bentoZoneLegend(zones)}</div></div>`;
+    const zTotal=zones.reduce((a,b)=>a+b,0);
+    zonesBar=`<div class="phase-bar" style="height:10px" aria-label="Пульсовые зоны">${bentoZoneBar(zones)}</div>`;
+    zonesLegend=`<div class="phase-legend">${zones.map((m,i)=>m>0?`<span><i style="background:${BENTO_ZONE_COLORS[i]}"></i>${BENTO_ZONE_NAMES[i]} ${Math.round(Number(m)||0)}м</span>`:'').join('')}</div>`;
   }
 
-  const hasSummaryHr=w.avg_hr!=null||w.min_hr!=null||w.max_hr!=null;
-  let hrBody='';
-  if(hrPts.length||hasSummaryHr){
-    hrBody=`<div id="woHrChart" class="bento-chart-host"></div>${zonesHtml}`;
-  }else{
-    hrBody=`<div class="empty">Нет данных пульса за период этой тренировки</div>${zonesHtml}`;
+  // Exercises accordion
+  const hrMax=Number(state.recovery?.physiology?.hr_max||state.user?.physiology?.hr_max||w.max_hr||190);
+  const zoneCls=bpm=>{const rr=Number(bpm)/hrMax;return rr>=.86?'z4':rr>=.76?'z3':rr>=.64?'z2':'z1'};
+  let gymHtml='';
+  if(w.gym){
+    const exRows=exStats.length?exStats.map((e,exIdx)=>{
+      const working=e.sets.filter(s=>!s.warmup);
+      const use=working.length?working:e.sets;
+      const repsCounts={};use.forEach(s=>{const r=Number(s.r)||0;repsCounts[r]=(repsCounts[r]||0)+1});
+      const modeRep=Number(Object.entries(repsCounts).sort((a,b)=>b[1]-a[1])[0]?.[0]||0);
+      const weight=Math.max(0,...use.map(s=>Number(s.w)||0));
+      const lastRir=[...use].reverse().find(s=>s.rir!=null)?.rir;
+      const meta=`${e.sets.length} × ${modeRep||'—'}${weight>0?` · ${bentoNum(weight,weight%1?1:0)} кг`:''}${lastRir!=null?` · RIR ${bentoNum(Number(lastRir),Number(lastRir)%1?1:0)}`:''}`;
+      const rows=(e.setRows||[]);
+      const maxBpm=Math.max(0,...rows.map(r=>r.hr?.bpm||0));
+      const hasChart=hrPts.length&&rows.some(r=>r.atSec);
+      const setRowsHtml=rows.length?`<div class="wo-set-list"><div class="wo-set-head"><span>№</span><span>Вес × повт. · время</span><span>Пульс</span></div>${rows.map((row,idx)=>{
+        const s=row.raw||{},at=row.atSec,hr=row.hr;
+        const timeBits=[];if(at)timeBits.push(timeFmt(at));
+        if(row.gapSec!=null)timeBits.push((idx===0&&row.exIdx!==undefined?'переход':'пауза')+' '+shortDur(row.gapSec));
+        else if(row.fromStartSec!=null)timeBits.push('от старта '+shortDur(row.fromStartSec));
+        const restVal=s.restHr?(Math.round(s.restHr.max||s.restHr.avg)):null;
+        const zc=hr?zoneCls(hr.bpm):'';
+        const bw=hr?Math.max(12,Math.min(100,Math.round((hr.bpm-60)/(hrMax-60)*100))):0;
+        const bpmTxt=hr?`${hr.exact?'':'~'}${Math.round(hr.bpm)}<small>уд/м</small>`:'—';
+        return `<div class="wo-set-row${hr&&hr.bpm===maxBpm&&maxBpm>0?' peak':''}"><span class="wo-set-num">${idx+1}</span><div class="wo-set-load"><b>${s.w!=null?`${bentoNum(Number(s.w),Number(s.w)%1?1:0)} кг`:''}${s.w!=null&&s.r!=null?' × ':''}${s.r!=null?s.r:''}</b><small>${esc(timeBits.join(' · '))}</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm ${zc}">${bpmTxt}</span><i class="wo-hr-meter ${zc}"><b style="width:${bw}%"></b></i>${restVal?`<span class="wo-set-rest">отдых ${restVal}</span>`:''}</div></div>`;
+      }).join('')}</div>`:'';
+      const fullSec=e.fullSec||0,workSec=e.execSec||e.setsDurSec||0,restSec=e.intraGapSum||0,restAvg=e.intraGapAvg||0;
+      return `<details class="ex-acc"${exIdx===0?' open':''}>
+        <summary>
+          <span class="ex-idx">${exIdx+1}</span>
+          <div class="ex-body"><b>${esc(e.name)}</b><small>${esc(meta)}</small></div>
+          <div class="ex-tail"><b>${fmt(Math.round(e.vol))} кг</b></div>
+          <span class="ex-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+        </summary>
+        <div class="ex-detail">
+          <div class="wo-ex-times">
+            <div class="wo-ex-stat"><span>Полное</span><b>${fullSec?shortDur(fullSec):'—'}</b></div>
+            <div class="wo-ex-stat work"><span>Работа</span><b>${workSec?shortDur(workSec):'—'}</b></div>
+            <div class="wo-ex-stat rest"><span>Паузы</span><b>${restSec?shortDur(restSec):'—'}</b>${restAvg?`<small>ср. ${shortDur(restAvg)}</small>`:''}</div>
+          </div>
+          ${hasChart?`<div class="wo-ex-chart-box" id="woExHr-${exIdx}"></div>`:''}
+          ${setRowsHtml}
+        </div>
+      </details>`;
+    }).join(''):'<div class="empty">Нет подробностей по упражнениям</div>';
+    gymHtml=`<article class="card" data-dc-id="wo-exercises">
+      <div class="card-head"><div><div class="card-title">Упражнения и подходы</div><div class="card-sub">${exStats.length} ${gymPlural(exStats.length,'упражнение','упражнения','упражнений')} · нажмите на упражнение</div></div><span class="badge good">${gymSets} подходов</span></div>
+      <div>${exRows}</div>
+    </article>`;
   }
 
   const availMetrics=Object.keys(METRIC_META).filter(k=>Array.isArray(series[k])&&series[k].length>0);
   if(availMetrics.length&&!availMetrics.includes(state.workoutMetricKey))state.workoutMetricKey=availMetrics[0];
-
   const gauges=[];
-  const aerobic=raw.train_effect??raw.aerobic_effect;
-  const anaerobic=raw.anaerobic_effect??raw.anaerobic_train_effect;
-  const vo2=raw.vo2_max;
-  const load=w.load??raw.train_load??raw.training_load;
-  const vit=w.vit??raw.vitality;
-  if(aerobic>0)gauges.push(ringCard('Аэробный эффект',aerobic>=4?'Отличный рост':aerobic>=3?'Улучшение':'Поддержание',Number(aerobic).toFixed(1),aerobic/5,cssColor('--cyan')));
-  if(anaerobic>0)gauges.push(ringCard('Анаэробный эффект',anaerobic>=3?'Высокий стимул':'Базовый вклад',Number(anaerobic).toFixed(1),anaerobic/5,cssColor('--pink')));
-  if(vo2>0)gauges.push(ringCard('VO₂ max','МПК / выносливость',String(Math.round(vo2)),vo2/70,cssColor('--lime')));
-  if(load>0)gauges.push(ringCard('Нагрузка устройства',load>=100?'Высокая':load>=50?'Умеренная':'Лёгкая',String(Math.round(load)),Math.min(1,load/200),cssColor('--amber')));
-  if(vit>0)gauges.push(ringCard('Активность','Баллы дня',String(Math.round(vit)),Math.min(1,vit/100),cssColor('--purple')));
-  const swolfVal=w.swolf||raw.avg_swolf;if(swolfVal>0)gauges.push(ringCard('SWOLF','Эффективность гребка',String(Math.round(swolfVal)),Math.max(0.15,Math.min(1,1-(swolfVal-30)/120)),cssColor('--cyan')));
+  const aerobic=raw.train_effect??raw.aerobic_effect,anaerobic=raw.anaerobic_effect??raw.anaerobic_train_effect,vo2=raw.vo2_max,load=w.load??raw.train_load??raw.training_load,vit=w.vit??raw.vitality;
+  if(aerobic>0)gauges.push({label:'Аэробный эффект',sub:aerobic>=4?'Отличный рост':aerobic>=3?'Улучшение':'Поддержание',val:Number(aerobic).toFixed(1),pct:aerobic/5,color:cssColor('--cyan')});
+  if(anaerobic>0)gauges.push({label:'Анаэробный эффект',sub:anaerobic>=3?'Высокий стимул':'Базовый вклад',val:Number(anaerobic).toFixed(1),pct:anaerobic/5,color:cssColor('--pink')});
+  if(vo2>0)gauges.push({label:'VO₂ max',sub:'МПК / выносливость',val:String(Math.round(vo2)),pct:vo2/70,color:cssColor('--lime')});
+  if(load>0)gauges.push({label:'Нагрузка устройства',sub:load>=100?'Высокая':load>=50?'Умеренная':'Лёгкая',val:String(Math.round(load)),pct:Math.min(1,load/200),color:cssColor('--amber')});
+  if(vit>0)gauges.push({label:'Активность',sub:'Баллы дня',val:String(Math.round(vit)),pct:Math.min(1,vit/100),color:cssColor('--purple')});
+  const swolfVal=w.swolf||raw.avg_swolf;if(swolfVal>0)gauges.push({label:'SWOLF',sub:'Эффективность гребка',val:String(Math.round(swolfVal)),pct:Math.max(0.15,Math.min(1,1-(swolfVal-30)/120)),color:cssColor('--cyan')});
 
   const splitRaw=(Array.isArray(raw.km_split)?raw.km_split:Array.isArray(raw.splits)?raw.splits:null);
   let splitsHtml='';
   if(splitRaw&&splitRaw.length){
     const vals=splitRaw.map(x=>Number(typeof x==='number'?x:(x?.pace??x?.duration??x?.time))).filter(v=>Number.isFinite(v)&&v>0);
-    if(vals.length){
-      const best=Math.min(...vals),worst=Math.max(...vals,best+1);
-      splitsHtml=`<div class="panel"><div class="panel-head"><div><h3>Отрезки по километрам</h3><p class="muted">Темп прохождения дистанции</p></div></div><div class="wo-splits">${vals.map((v,idx)=>{const p=fmtPace(v)||`${Math.round(v)} с`;const wPct=Math.max(25,Math.min(100,(v/worst)*100));return `<div class="wo-split-row${v===best?' best':''}"><span class="wo-split-km">${idx+1} км</span><div class="wo-split-track"><i style="width:${wPct.toFixed(1)}%"></i></div><span class="wo-split-val">${p}</span></div>`}).join('')}</div></div>`;
-    }
+    if(vals.length){const best=Math.min(...vals),worst=Math.max(...vals,best+1);
+      splitsHtml=`<article class="card"><div class="card-head"><div><div class="card-title">Отрезки по километрам</div><div class="card-sub">Темп прохождения дистанции</div></div></div><div class="wo-splits">${vals.map((v,idx)=>{const p=fmtPace(v)||`${Math.round(v)} с`;const wPct=Math.max(25,Math.min(100,(v/worst)*100));return `<div class="wo-split-row${v===best?' best':''}"><span class="wo-split-km">${idx+1} км</span><div class="wo-split-track"><i style="width:${wPct.toFixed(1)}%"></i></div><span class="wo-split-val">${p}</span></div>`}).join('')}</div></article>`;}
   }
-
-  const gymTiming=w.gym?enrichGymSets(exStats,gym,hrPts,series.steps||[]):{ordered:[],avgGapSec:null,timedCount:0};
-  w._gymExStats=exStats;
-
-  let gymHtml='';
-  if(w.gym){
-    const volEx=exStats.filter(e=>e.vol>0);
-    const maxVol=Math.max(1,...volEx.map(e=>e.vol));
-    const volBars=volEx.length?`<div class="wo-vol-head">Тоннаж по упражнениям (% от максимального за тренировку)</div><div class="wo-vol-bars">${volEx.slice(0,10).map(e=>{const pct=Math.round((e.vol/maxVol)*100);return `<div class="wo-vol-row"><span class="wo-vol-name" title="${esc(e.name)}">${esc(e.name)}</span><div class="wo-vol-track"><i style="width:${Math.max(3,pct)}%"></i></div><span class="wo-vol-val">${fmt(Math.round(e.vol))} кг · ${pct}%</span></div>`}).join('')}</div>`:'';
-    const timeEx=exStats.filter(e=>e.fullSec!=null&&e.fullSec>0);
-    const totalGymSec=timeEx.reduce((a,e)=>a+e.fullSec,0)||1;
-    const maxTime=Math.max(1,...timeEx.map(e=>e.fullSec));
-    const timeBars=timeEx.length?`<div class="wo-vol-head wo-time-head">Время по упражнениям (полное время с перерывом / время подходов)</div><div class="wo-vol-bars">${timeEx.slice(0,12).map(e=>{const wPct=Math.round((e.fullSec/maxTime)*100);const sharePct=Math.round((e.fullSec/totalGymSec)*100);const sub=e.execSec>0?` · подх. ${shortDur(e.execSec)}`:'';return `<div class="wo-vol-row"><span class="wo-vol-name" title="${esc(e.name)}">${esc(e.name)}</span><div class="wo-vol-track time"><i style="width:${Math.max(3,wPct)}%"></i></div><span class="wo-vol-val">${shortDur(e.fullSec)}${sub} · ${sharePct}%</span></div>`}).join('')}</div>`:'';
-    const hrLo=hrPts.length?Math.min(...hrPts.map(p=>p.value)):60;
-    const hrHi=hrPts.length?Math.max(hrLo+10,...hrPts.map(p=>p.value)):160;
-    const renderSetRow=(row,idx)=>{
-      const s=row.raw;
-      const bits=[];
-      if(row.durSec!=null){
-        bits.push(`<span class="wo-set-tag dur" title="${row.durSource==='timer'?'Длительность по таймеру Open Gym':'Длительность подхода'}">Подход: ${shortDur(row.durSec)}</span>`);
-      }
-      if(row.gapSec!=null){
-        const isFirstInEx=idx===0;
-        const gLabel=row.gapIsRest
-          ?(isFirstInEx?'Переход':'Перерыв')
-          :(isFirstInEx?'Переход + подход':'Перерыв + подход');
-        const gTip=row.gapIsRest
-          ?'Чистый перерыв от конца предыдущего подхода до старта этого'
-          :`Между завершением прошлого подхода и завершением этого прошло ${shortDur(row.gapSec)} (суммарно: перерыв и сам подход, так как время старта подхода не записано)`;
-        bits.push(`<span class="wo-set-tag gap" title="${gTip}"><span class="wo-set-tag-label">${gLabel}: </span>${shortDur(row.gapSec)}</span>`);
-      }else if(row.fromStartSec!=null){
-        bits.push(`<span class="wo-set-tag gap" title="Время от начала тренировки до завершения 1-го подхода"><span class="wo-set-tag-label">От старта: </span>${shortDur(row.fromStartSec)}</span>`);
-      }
-      if(row.hr){
-        const hrLabel=row.hr.exact?`♥ ${row.hr.bpm}`:`♥ ~${row.hr.bpm}`;
-        const hrTip=row.hr.exact
-          ?`Пульс Mi Fitness: ${row.hr.bpm} уд/мин (замер в ${timeSecFmt(row.hr.ts)})`
-          :`Оценка пульса Mi Fitness: ~${row.hr.bpm} уд/мин (интерполяция между ${timeFmt(row.hr.prev.ts)} [${Math.round(row.hr.prev.value)}] и ${timeFmt(row.hr.next.ts)} [${Math.round(row.hr.next.value)}])`;
-        const barPct=Math.max(12,Math.min(100,Math.round(((row.hr.bpm-hrLo)/(hrHi-hrLo))*100)));
-        bits.push(`<span class="wo-set-tag hr${row.hr.exact?'':' approx'}" title="${hrTip}">${hrLabel}<i class="wo-hr-mini"><b style="width:${barPct}%"></b></i></span>`);
-      }
-      if(s.restHr?.avg||s.restHr?.max){
-        const rVal=Math.round(s.restHr.max||s.restHr.avg);
-        bits.push(`<span class="wo-set-tag rest-hr" title="Пульс отдыха из Open Gym">отдых ♥ ${rVal}</span>`);
-      }
-      return `<div class="wo-set-row"><div class="wo-set-main"><span class="wo-set-num">#${idx+1}</span>${setMetricBadges(s)}</div>${bits.length?`<div class="wo-set-meta">${bits.join('')}</div>`:''}</div>`;
-    };
-    const exCards=exStats.length?`<div class="wo-ex-grid">${exStats.map((e,exIdx)=>{
-      const hasExChart=hrPts.length&&e.setRows?.some(r=>r.atSec);
-      const showEn=e.nameEn&&e.nameEn.toLowerCase()!==e.name.toLowerCase();
-      const timeTags=[];
-      if(e.fullSec!=null&&e.fullSec>0)timeTags.push(`<span class="wo-set-tag" title="Полное время на упражнение (от завершения прошлого упражнения или старта тренировки до конца последнего подхода)">Полное время: ${shortDur(e.fullSec)}</span>`);
-      if(e.execSec>0)timeTags.push(`<span class="wo-set-tag dur" title="Длительность самого упражнения (от первого до последнего подхода)">Упражнение: ${shortDur(e.execSec)}</span>`);
-      if(e.setsDurSec>0)timeTags.push(`<span class="wo-set-tag dur" title="Суммарное время под нагрузкой по таймеру">Подходы: ${shortDur(e.setsDurSec)}</span>`);
-      if(e.stepsTotal>0)timeTags.push(`<span class="wo-set-tag steps" title="Оценка шагов и среднего каденса за время упражнения по поминутным данным Mi Fitness">~${fmt(e.stepsTotal)} шаг.${e.stepsCadence?` · ${e.stepsCadence}/мин`:""}</span>`);
-      if(e.intraGapCount>0){
-        const gapTitle=e.intraGapAllPure?'Чистые перерывы между подходами этого упражнения':'Сумма и среднее интервалов между подходами (перерыв + сам подход, т.к. длительность подходов не замерена)';
-        const gapPrefix=e.intraGapAllPure?'Перерывы':'Паузы между подх.';
-        timeTags.push(`<span class="wo-set-tag gap" title="${gapTitle}">${gapPrefix}: ${shortDur(e.intraGapSum)} (ср. ${shortDur(e.intraGapAvg)})</span>`);
-      }
-      return `<div class="wo-ex-card"><div class="wo-ex-head"><div class="wo-ex-title">${esc(e.name)}${showEn?` <span class="wo-ex-en">(${esc(e.nameEn)})</span>`:''}</div>${e.vol?`<div class="wo-ex-vol">${fmt(Math.round(e.vol))} кг</div>`:''}</div><div class="wo-ex-meta">${e.sets.length} подх.${e.reps?` · ${e.reps} повт.`:''}${e.timeRange?` · ${e.timeRange}`:''}</div>${timeTags.length?`<div class="wo-ex-times">${timeTags.join('')}</div>`:''}${hasExChart?`<div id="woExHr-${exIdx}" class="wo-ex-chart-box"></div>`:''}${e.setRows?.length?`<div class="wo-set-list">${e.setRows.map(renderSetRow).join('')}</div>`:''}</div>`;
-    }).join('')}</div>`:'<p class="muted">Нет подробностей по упражнениям.</p>';
-    const timingNote=gymTiming.ordered.length
-      ?(gymTiming.timedCount===0
-        ?`Ср. интервал между отметками: ${gymTiming.avgGapSec!=null?shortDur(gymTiming.avgGapSec):'—'} · Для силовых подходов на повторения Open Gym фиксирует только момент отметки завершения — поэтому интервал между отметками включает и отдых, и сам подход.`
-        :(gymTiming.timedCount<gymTiming.ordered.length
-          ?`Ср. интервал: ${gymTiming.avgGapSec!=null?shortDur(gymTiming.avgGapSec):'—'} · для силовых подходов на повторения Open Gym фиксирует только момент завершения (длительность пишется только для упражнений на время / кардио).`
-          :`Ср. перерыв между подходами: ${gymTiming.avgGapSec!=null?shortDur(gymTiming.avgGapSec):'—'}`))
-      :'Время подходов, перерывы и график пульса Mi Fitness';
-    gymHtml=`<div class="panel gym-cmp-panel"><div class="panel-head"><div><h3>Силовая программа · ${esc(w.gym.name||workoutTitle(w))}</h3><p class="muted">Статистика упражнений в сравнении с прошлыми тренировками</p></div><span class="unit">Open Gym</span></div>${gymComparisonHtml(w)}</div><div class="panel wo-ex-panel"><div class="panel-head"><div><h3>Упражнения и подходы</h3><p class="muted">${esc(timingNote)}</p></div><button type="button" class="wo-info-btn" id="woExInfoBtn" aria-expanded="false" aria-controls="woExInfoPop" aria-label="Справка по обозначениям" title="Что означают элементы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v6"/><circle cx="12" cy="7.5" r=".7" fill="currentColor" stroke="none"/></svg></button></div><div class="wo-info-pop" id="woExInfoPop" hidden>
-      <div class="wo-info-pop-head"><span>Что означают элементы в карточках</span><button type="button" class="wo-info-close" id="woExInfoClose" aria-label="Закрыть">✕</button></div>
-      <div class="wo-info-grid">
-        <div class="wo-info-item"><span class="wo-set-tag">Полное время</span><span>От конца прошлого упражнения (или старта тренировки) до конца последнего подхода текущего, включая переходы и отдых.</span></div>
-        <div class="wo-info-item"><span class="wo-set-tag dur">Упражнение</span><span>Время от 1-го до последнего подхода внутри упражнения.</span></div>
-        <div class="wo-info-item"><span class="wo-set-tag dur">Подход / Подходы</span><span>Длительность под нагрузкой (пишется Open Gym для упражнений на время, например планки; для подходов на повторения Open Gym её не замеряет).</span></div>
-        <div class="wo-info-item"><span class="wo-set-tag gap">От старта</span><span>Время от начала тренировки до завершения 1-го подхода.</span></div>
-        <div class="wo-info-item"><span class="wo-set-tag gap">Переход + подход</span><span>Время от последнего подхода предыдущего упражнения до 1-го подхода этого (с учётом самого подхода, если его длительность не замерена).</span></div>
-        <div class="wo-info-item"><span class="wo-set-tag gap">Перерыв + подход</span><span>Интервал между отметками подходов внутри упражнения (включает и отдых, и сам подход, если его длительность не замерена).</span></div>
-        <div class="wo-info-item"><span class="wo-set-tag gap">Паузы / Перерывы</span><span>Суммарное и среднее время пауз между подходами упражнения.</span></div>
-        <div class="wo-info-item"><span class="wo-set-tag steps">~2 382 шаг.</span><span>Оценка шагов и среднего каденса за время кардио-подхода по поминутным данным Mi Fitness.</span></div>
-        <div class="wo-info-item"><span class="wo-info-tags"><span class="wo-set-tag hr">♥ 102</span><span class="wo-set-tag hr approx">♥ ~104</span></span><span>Пульс Mi Fitness в момент подхода: красный — точный замер, оранжевый со знаком ~ — оценка между редкими замерами; <span class="wo-set-tag rest-hr">отдых ♥ 69</span> — пульс отдыха из Open Gym.</span></div>
-      </div>
-    </div>${exCards}</div>`;
-  }
-
   const rawRows=Object.entries(raw).map(([k,v])=>{
     const meta=RAW_META[k];if(!meta)return'';
     if(v===null||v===undefined||typeof v==='object')return'';
@@ -2495,52 +2521,42 @@ function renderWorkoutPage(w){
     return `<div class="compare-stat"><span>${esc(meta[0])}</span><b>${esc(formatted)}</b></div>`;
   }).filter(Boolean).join('');
 
+  const extra=[]; 
+  const swimHtml=swimAveragesHtml(w);if(swimHtml)extra.push(swimHtml);
+  const snowHtml=snowboardPanelHtml(w);if(snowHtml)extra.push(snowHtml);
+  if(w.gym){extra.push(`<article class="card wo-desk-extra" data-dc-id="wo-progress-card"><div class="card-head"><div><div class="card-title">Сравнение с прошлыми тренировками</div><div class="card-sub">Статистика упражнений Open Gym</div></div><span class="badge pink">Open Gym</span></div><div class="gym-cmp-panel" style="padding:0;border:0;background:none">${gymComparisonHtml(w)}</div></article>`);}
+  if(availMetrics.length)extra.push(`<article class="card wo-desk-extra"><div class="card-head"><div><div class="card-title">Показатели за период</div><div class="card-sub">Детализация активности во время тренировки</div></div><div class="segmented" id="woMetricPills">${availMetrics.map(k=>`<button type="button" data-wmetric="${k}" class="${k===state.workoutMetricKey?'active':''}">${esc(METRIC_META[k].label)}</button>`).join('')}</div></div><div class="chart-box"><canvas id="woMetricChart"></canvas></div></article>`);
+  if(gauges.length)extra.push(`<article class="card wo-desk-extra"><div class="card-head"><div><div class="card-title">Тренировочный эффект и форма</div><div class="card-sub">Физиологические оценки занятия</div></div></div><div class="wo-gauges">${gauges.map(g=>`<div class="gauge-card">${v2RingHtml(g.val?Math.round(g.pct*100):0).replace('<small>/ 100</small>','').replace(/<b>([^<]*)<\/b>/,'<b>'+esc(g.val)+'</b>')}<div><b class="g-lbl">${esc(g.label)}</b><small>${esc(g.sub)}</small></div></div>`).join('')}</div></article>`);
+  if(splitsHtml)extra.push(splitsHtml);
+  if(rawRows)extra.push(`<article class="card wo-desk-extra"><div class="card-head"><div><div class="card-title">Дополнительные показатели</div><div class="card-sub">Данные, зафиксированные устройством</div></div></div><div class="wo-raw-grid">${rawRows}</div></article>`);
+
   page.innerHTML=`<div class="wo-page">
-    <div class="wo-top-nav">
-      <button class="btn outline wo-back" type="button" id="woBackBtn">← Назад к тренировкам</button>
-      <div class="source-tags">${sourceTags(w)}</div>
-    </div>
-    <div class="panel wo-hero">
-      <div class="wo-hero-top">
-        <div class="wo-hero-main">
-          <div class="wo-hero-icon cat-${sportIconCat(w.kind,w)}">${sportIcon(w.kind,w)}</div>
-          <div>
-            <div class="eyebrow">${esc(eyebrow)}</div>
-            <h2 class="wo-hero-title">${esc(workoutTitle(w))}</h2>
-            <div class="wo-hero-meta"><span>${dateFmt(w.start_ts)}</span><span>${timeFmt(w.start_ts)} — ${timeFmt(endTs)}</span><span>${duration(w.duration_s)}</span>${swimStyle(w)?`<span>${esc(swimStyle(w))}</span>`:""}</div>
-          </div>
-        </div>
+    <div class="page-head compact" data-dc-id="page-head">
+      <div class="page-head-left">
+        <button class="crumb-back desk-only" type="button" id="woBackBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>История тренировок</button>
+        <div class="eyebrow">${esc(eyebrow)}</div>
+        <h1 class="page-title">${esc(workoutTitle(w))}</h1>
+        <div class="page-sub">${mins} мин · ${kcal} ккал · ${timeFmt(w.start_ts)}</div>
       </div>
-      ${mergeNote?`<div class="wo-hero-note">${esc(mergeNote)}</div>`:''}
+      <div class="page-actions">${badges}</div>
     </div>
-    <div class="wo-kpis">${kpis.map(k=>`<div class="wo-kpi"><div class="wo-kpi-head"><span>${esc(k.label)}</span><span class="wo-kpi-dot" style="background:${k.dot}"></span></div><div class="wo-kpi-val">${esc(k.val)}</div><div class="wo-kpi-note">${esc(k.note)}</div></div>`).join('')}</div>
-    <div class="panel"><div class="panel-head"><div><h3>Пульс за тренировку</h3><p class="muted">Динамика ЧСС по минутам занятия</p></div><div class="wo-hr-badges">${hrBadges}</div></div>${hrBody}</div>
-    ${swimAveragesHtml(w)}
-    ${snowboardPanelHtml(w)}
+    ${mergeNote?`<div class="card-sub">${esc(mergeNote)}</div>`:''}
+    <div class="grid cols-4 wo-kpis">${kpiCards.map(k=>`<div class="kpi"><div class="kpi-top"><span>${esc(k.t)}</span></div><div class="kpi-val">${k.v}${k.u?`<small>${k.u}</small>`:''}</div><div class="kpi-foot"><span class="muted">${esc(k.f||'')}</span></div></div>`).join('')}</div>
+    <article class="card" data-dc-id="wo-hr-card">
+      <div class="card-head"><div><div class="card-title">Пульс за тренировку</div><div class="card-sub">Шкала 60–180 уд/мин · зоны ЧСС и упражнения</div></div><span class="badge pink">${mins} мин</span></div>
+      ${(hrPts.length||w.avg_hr)?`<div id="woHrChart" class="bento-chart-host"></div>`:'<div class="empty">Нет данных пульса за период этой тренировки</div>'}
+      ${hrLegend}
+      ${zonesBar}${zonesLegend}
+    </article>
     ${gymHtml}
-    ${availMetrics.length?`<div class="panel"><div class="panel-head"><div><h3>Показатели за период</h3><p class="muted">Детализация активности во время тренировки</p></div><div class="pills" id="woMetricPills">${availMetrics.map(k=>`<button type="button" data-wmetric="${k}" class="${k===state.workoutMetricKey?'active':''}">${esc(METRIC_META[k].label)}</button>`).join('')}</div></div><div class="chart-box"><canvas id="woMetricChart"></canvas></div></div>`:''}
-    ${gauges.length?`<div class="panel"><div class="panel-head"><div><h3>Тренировочный эффект и форма</h3><p class="muted">Физиологические оценки занятия</p></div></div><div class="wo-gauges">${gauges.join('')}</div></div>`:''}
-    ${splitsHtml}
-    ${rawRows?`<div class="panel"><div class="panel-head"><div><h3>Дополнительные показатели</h3><p class="muted">Данные, зафиксированные устройством</p></div></div><div class="wo-raw-grid">${rawRows}</div></div>`:''}
+    ${extra.length?`<div class="stack">${extra.join('')}</div>`:''}
   </div>`;
 
-  const infoBtn=$('#woExInfoBtn'),infoPop=$('#woExInfoPop'),infoClose=$('#woExInfoClose');
-  if(infoBtn&&infoPop){
-    const setInfoOpen=open=>{infoPop.hidden=!open;infoBtn.setAttribute('aria-expanded',String(open));infoBtn.classList.toggle('active',open)};
-    infoBtn.addEventListener('click',e=>{e.stopPropagation();setInfoOpen(infoPop.hidden)});
-    if(infoClose)infoClose.addEventListener('click',()=>setInfoOpen(false));
-  }
   const pills=$('#woMetricPills');
-  if(pills){
-    pills.addEventListener('click',e=>{
-      const btn=e.target.closest('button[data-wmetric]');if(!btn)return;
-      state.workoutMetricKey=btn.dataset.wmetric;
-      $$('button',pills).forEach(b=>b.classList.toggle('active',b===btn));
-      renderWorkoutMetricChart(w);
-    });
-  }
+  if(pills){pills.addEventListener('click',e=>{const btn=e.target.closest('button[data-wmetric]');if(!btn)return;state.workoutMetricKey=btn.dataset.wmetric;$$('button',pills).forEach(b=>b.classList.toggle('active',b===btn));renderWorkoutMetricChart(w)})}
   renderWorkoutCharts(w);
 }
+
 function renderWorkoutCharts(w){
   renderWorkoutHrChart(w);
   renderWorkoutExCharts(w);
@@ -2834,19 +2850,32 @@ const SETTINGS_CATS={
   region:['Регион и время','Часовой пояс для отображения и разбивки по дням','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18'],
   access:['Доступ','Приглашения для новых пользователей','M16 19v-1.5a4.5 4.5 0 0 0-9 0V19M11.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM19 8v6M16 11h6']
 };
+function shortTz(tz){const map={'Europe/Kaliningrad':'Калининград','Europe/Moscow':'Москва','Europe/Samara':'Самара','Asia/Yekaterinburg':'Екатеринбург','Asia/Omsk':'Омск','Asia/Novosibirsk':'Новосибирск','Asia/Krasnoyarsk':'Красноярск','Asia/Irkutsk':'Иркутск','Asia/Yakutsk':'Якутск','Asia/Vladivostok':'Владивосток','Asia/Magadan':'Магадан','Asia/Kamchatka':'Камчатка','UTC':'UTC','Europe/Berlin':'Берлин','Europe/London':'Лондон','Asia/Almaty':'Алматы','Asia/Tbilisi':'Тбилиси','Asia/Dubai':'Дубай','America/New_York':'Нью-Йорк'};return map[tz]||(tz||'').split('/').pop()||'Москва'}
+function updateSettingsHub(){
+  const g=state.user?.goals||{},ph=state.user?.physiology||{},x=state.xiaomi||{};
+  const xb=$('#hubXiaomiBadge');if(xb){xb.textContent=x.connected?'Подключено':'Не подключено';xb.className='badge dot '+(x.connected?'good':'')}
+  const gv=$('#hubGoalsValue');if(gv)gv.textContent=g.steps?`${fmt(g.steps)} шагов`:'—';
+  const mv=$('#hubMergeValue');if(mv)mv.textContent=`${state.user?.merge_window_minutes??60} мин`;
+  const pv=$('#hubProfileValue');if(pv)pv.textContent=ph.age?`${ph.age} лет${ph.sex==='female'?' · Ж':' · М'}`:(ph.sex?`Пол · ${ph.sex==='female'?'Ж':'М'}`:'—');
+  const rv=$('#hubRegionValue');if(rv)rv.textContent=shortTz(state.user?.timezone||'Europe/Moscow');
+}
 function setSettingsCategory(cat){
   const valid=cat&&SETTINGS_CATS[cat]?cat:null;
   state.settingsCategory=valid;
-  const hub=$('#settingsHub'),detail=$('#settingsDetail'),back=$('#settingsBack'),topNav=$('#settingsTopNav');
+  const hub=$('#settingsHub'),detail=$('#settingsDetail'),back=$('#settingsBack'),topNav=$('#settingsTopNav'),acct=$('#settingsAccountCard');
   if(hub)hub.hidden=!!valid;
   if(detail)detail.hidden=!valid;
   if(back)back.hidden=!valid;
-  if(topNav)topNav.hidden=!valid;
+  if(acct)acct.hidden=!!valid;
+  if(topNav)topNav.hidden=true;
   $$('[data-settings-panel]').forEach(p=>p.hidden=p.dataset.settingsPanel!==valid);
-  const title=$('#settingsTitle'),sub=$('#settingsSub'),icon=$('#settingsHeroIconPath');
+  const title=$('#settingsTitle'),sub=$('#settingsSub'),icon=$('#settingsHeroIconPath'),eyebrow=$('#settingsEyebrow');
   if(title)title.textContent=valid?SETTINGS_CATS[valid][0]:'Настройки';
-  if(sub)sub.textContent=valid?SETTINGS_CATS[valid][1]:'Выберите раздел настроек';
+  if(sub)sub.textContent=valid?SETTINGS_CATS[valid][1]:'Интеграции, цели и профиль — три простые группы';
+  if(eyebrow)eyebrow.textContent=valid?'Настройки':'Настройки';
   if(icon)icon.setAttribute('d',valid?SETTINGS_CATS[valid][2]:'M4 6h5M13 6h7M4 12h11M19 12h1M4 18h3M11 18h9');
+  const vs=$('#view-settings');if(vs)vs.classList.toggle('settings-cat-'+valid,!!valid),vs.classList.toggle('settings-is-detail',!!valid);
+  if(!valid)updateSettingsHub();
   updateMobileTopbar();
 }
 document.addEventListener('click',e=>{const cat=e.target.closest('[data-settings-cat]');if(cat){setSettingsCategory(cat.dataset.settingsCat);return}if(e.target.closest('#settingsBack'))setSettingsCategory(null)});
@@ -2883,8 +2912,8 @@ async function changeView(view,opts={}){
   if(view!=='workout')hideTip();
   $$('.view').forEach(el=>el.hidden=el.id!==`view-${view}`);
   const navKey=view==='workout'?'workouts':view;
-  $$('.nav-item').forEach(el=>el.classList.toggle('active',el.id==='navMore'?['compare','settings'].includes(view):el.dataset.view===navKey));
-  $('#pageTitle').textContent={dashboard:'Обзор',recovery:'Состояние',statistics:'Статистика',workouts:'Тренировки',workout:'Тренировка',compare:'Сравнение',settings:'Настройки'}[view]||'Обзор';
+  $$('.nav-item').forEach(el=>el.classList.toggle('active',el.classList.contains('nav-more')?view==='settings':el.dataset.view===navKey));
+  if(view==='statistics'&&state.statsMode==='day')setStatsMode('overview');
   updateMobileTopbar();
   if(push){
     const target=viewUrl(view,opts.workoutId??state.activeWorkout?.id);
@@ -2978,12 +3007,13 @@ function submitImport(e){
   xhr.addEventListener('error',()=>{local.status='error';local.error='Связь с сервером прервана';renderImports();notice('Связь прервана. Проверяем статус импорта…',true);setTimeout(()=>loadImports(true),2500)});
   xhr.send(form);
 }
-async function loadGymStatus(){try{const s=await api('/api/opengym/status'),connected=s.connected;const gymSchedule=$('#gymSchedule');if(gymSchedule&&s.interval_hours!=null)gymSchedule.textContent=s.auto_sync===false?'Автообновление отключено':`Автообновление: ${syncEvery(s.interval_hours)} · вся история по токену`;$('#gymState').hidden=!connected;$('#gymActions').hidden=!connected;$('#gymForm').hidden=connected;if(connected){$('#gymServer').textContent=s.base_url||'';$('#gymWorkouts').textContent=fmt(s.workouts);$('#gymForm [name=base_url]').value=s.base_url||'';$('#gymForm [name=token]').value=''}else{$('#gymConnect').textContent='Подключить'}}catch(err){notice(err.message,true)}}
+async function loadGymStatus(){try{const s=await api('/api/opengym/status'),connected=s.connected;const hb=$('#hubGymBadge');if(hb){hb.textContent=connected?`${fmt(s.workouts||0)} трен.`:'Не подключён';hb.className='badge '+(connected?'cyan':'')}const gymSchedule=$('#gymSchedule');if(gymSchedule&&s.interval_hours!=null)gymSchedule.textContent=s.auto_sync===false?'Автообновление отключено':`Автообновление: ${syncEvery(s.interval_hours)} · вся история по токену`;$('#gymState').hidden=!connected;$('#gymActions').hidden=!connected;$('#gymForm').hidden=connected;if(connected){$('#gymServer').textContent=s.base_url||'';$('#gymWorkouts').textContent=fmt(s.workouts);$('#gymForm [name=base_url]').value=s.base_url||'';$('#gymForm [name=token]').value=''}else{$('#gymConnect').textContent='Подключить'}}catch(err){notice(err.message,true)}}
 function xiaomiMoment(value){return value?new Intl.DateTimeFormat('ru-RU',{timeZone:userTz(),day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(value)):'—'}
 function syncEvery(hours){const n=Math.max(1,Math.round(Number(hours)||1));if(n<24)return n===1?'раз в час':`раз в ${n} ч`;const d=Math.round(n/24);return d===1?'раз в сутки':`раз в ${d} сут`}
 function stopXiaomiPoll(){if(state.xiaomiPoll)clearInterval(state.xiaomiPoll);state.xiaomiPoll=null}
 function setImportSection(open){const body=$('#importSectionBody'),toggle=$('#importToggle');if(!body||!toggle)return;body.hidden=!open;toggle.setAttribute('aria-expanded',open?'true':'false')}
 function renderXiaomi(s){
+  const hxb=$('#hubXiaomiBadge');if(hxb){hxb.textContent=s.connected?'Подключено':'Не подключено';hxb.className='badge dot '+(s.connected?'good':'')}
   state.xiaomi=s;
   const connected=!!s.connected,login=s.login;
   if(state.importOpen==null)setImportSection(!connected);
@@ -3559,7 +3589,7 @@ function renderRecovery(){
     ['#recKpiGrid','#recHintsCard','#recMuscleBodyMap','#recMuscleEtas','#recMuscleInspector','#recChartPmc','#recChartAcwr','#recChartSleep','#recChartAutonomic'].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=''});
     return;
   }
-  if(cap)cap.textContent=`${fmtDate(d.date)} · HRmax ${d.physiology?.hr_max??'—'} · OSD ${recFmtMin(d.physiology?.osd_minutes)} · вес ${d.physiology?.weight_kg??'—'} кг`;
+  if(cap)cap.textContent=`${bentoDateLong(d.date)} · графики за 30 дней`;
   if(picker)picker.value=d.date;
   const recToday=$('#recDayToday');if(recToday){const target=latestKnownDate();recToday.disabled=d.date===target;recToday.title=d.date===target?'Вы на текущем дне':(isoDate(Math.floor(Date.now()/1000))===target?'Вернуться к текущему дню':'Вернуться к последнему дню с данными')}
   $$('#recMuscleSourcePills button').forEach(b=>b.classList.toggle('active',b.dataset.mfilter===state.recMuscleFilter));
@@ -3568,12 +3598,17 @@ function renderRecovery(){
   const r=d.readiness||{},s=d.summary||{};
   const rc=$('#recReadinessCard');
   if(rc){
-    rc.innerHTML=`<div class="panel-head" style="margin-bottom:0"><div><span class="eyebrow">ИНДЕКС СОСТОЯНИЯ</span><h3 style="margin-top:4px">Готовность организма</h3></div><div class="rec-head-tools"><span class="rec-badge ${esc(r.tone||'')}">${esc(r.label||'—')}</span>${recInfoBtn('readiness')}</div></div>
-      <div class="rec-score-row"><div class="rec-score-big"><b>${r.score??'—'}</b><span>/ 100</span></div><span class="tiny muted">Buchheit + Kitamura + PMC</span></div>
-      <div class="rec-bars">
-        <div class="rec-bar-item"><div class="rec-bar-head"><span>Вегетатика (35%)</span><b>${r.autonomic!=null?r.autonomic+'%':'—'}</b></div><div class="rec-track"><i style="width:${r.autonomic??0}%;background:var(--cyan)"></i></div><div class="rec-bar-sub">RHR ${s.rhr!=null?Math.round(s.rhr):'—'}${s.z_rhr!=null?` (z ${s.z_rhr>=0?'+':''}${s.z_rhr})`:''} · Dip ${s.dip_pct!=null?s.dip_pct+'%':'—'} · Стресс ${s.stress_avg!=null?Math.round(s.stress_avg):'—'}</div></div>
-        <div class="rec-bar-item"><div class="rec-bar-head"><span>Сон и долг (35%)</span><b>${r.sleep!=null?r.sleep+'%':'—'}</b></div><div class="rec-track"><i style="width:${r.sleep??0}%;background:var(--purple)"></i></div><div class="rec-bar-sub">${s.sleep_min!=null?recFmtMin(s.sleep_min):'—'} сегодня · Долг ${s.sleep_debt_min>0?'−'+recFmtMin(s.sleep_debt_min):'0'} · SJL ${s.sjl_min!=null?s.sjl_min+' мин':'—'}</div></div>
-        <div class="rec-bar-item"><div class="rec-bar-head"><span>Баланс нагрузки (30%)</span><b>${r.load!=null?r.load+'%':'—'}</b></div><div class="rec-track"><i style="width:${r.load??0}%;background:var(--pink)"></i></div><div class="rec-bar-sub">TSB ${s.tsb!=null?(s.tsb>=0?'+':'')+Math.round(s.tsb):'—'} · ACWR ${s.acwr??'—'} · Монотонность ${s.monotony??'—'}</div></div>
+    const tone=r.tone||(r.score>=75?'good':r.score>=55?'warn':'bad');
+    rc.innerHTML=`<div class="card-head">
+        <div><div class="card-title">Готовность организма</div><div class="card-sub">Модель Buchheit + Kitamura + PMC · 3 критерия</div></div>
+        <div class="rec-head-tools">${r.label?`<span class="badge ${esc(tone)}">${esc(r.label)}${r.score!=null?` · ${Math.round(r.score)} / 100`:''}</span>`:''}${recInfoBtn('readiness')}</div>
+      </div>
+      <div class="readiness-hero">${v2RingHtml(r.score)}
+        <div class="ready-bars">
+          <div class="ready-bar-row"><div class="ready-bar-lbl"><span>Вегетатика (35%)</span><b>${r.autonomic!=null?r.autonomic+'%':'—'}</b></div><div class="track"><i style="width:${bentoClamp(r.autonomic??0,0,100)}%;background:var(--cyan)"></i></div><div class="ready-bar-sub">RHR ${s.rhr!=null?Math.round(s.rhr):'—'}${s.z_rhr!=null?` (z ${s.z_rhr>=0?'+':'−'}${Math.abs(Number(s.z_rhr)).toFixed(1)})`:''} · Dip ${s.dip_pct!=null?s.dip_pct+'%':'—'} · Стресс ${s.stress_avg!=null?Math.round(s.stress_avg):'—'}</div></div>
+          <div class="ready-bar-row"><div class="ready-bar-lbl"><span>Сон и долг (35%)</span><b>${r.sleep!=null?r.sleep+'%':'—'}</b></div><div class="track"><i style="width:${bentoClamp(r.sleep??0,0,100)}%;background:var(--purple)"></i></div><div class="ready-bar-sub">${s.sleep_min!=null?recFmtMin(s.sleep_min):'—'} сегодня · Долг ${s.sleep_debt_min>0?'−'+recFmtMin(s.sleep_debt_min):'0'} · SJL ${s.sjl_min!=null?s.sjl_min+' мин':'—'}</div></div>
+          <div class="ready-bar-row"><div class="ready-bar-lbl"><span>Баланс нагрузки (30%)</span><b>${r.load!=null?r.load+'%':'—'}</b></div><div class="track"><i style="width:${bentoClamp(r.load??0,0,100)}%;background:var(--accent)"></i></div><div class="ready-bar-sub">TSB ${s.tsb!=null?(s.tsb>=0?'+':'')+Math.round(s.tsb):'—'} · ACWR ${s.acwr??'—'} · Монотонность ${s.monotony??'—'}</div></div>
+        </div>
       </div>`;
   }
 
@@ -3586,17 +3621,17 @@ function renderRecovery(){
     const debt=s.sleep_debt_min||0,debtTone=debt>90?'bad':debt>30?'warn':'good';
     const dip=s.dip_pct,dipTone=dip==null?'':dip<10?'warn':'good';
     kg.innerHTML=`
-      <div class="rec-kpi-tile"><div class="rec-kpi-top"><span>ACWR (EWMA 7/28)</span><span class="rec-kpi-tools"><span class="rec-badge ${acwrTone}">${acwrLabel}</span>${recInfoBtn('acwr')}</span></div><div class="rec-kpi-val">${acwr??'—'}</div><div class="rec-corridor"><div class="rec-corridor-ok" style="left:28.6%;width:35.7%"></div><span class="rec-corridor-pin" style="left:${acwrPin}%;background:${acwrTone==='bad'?'var(--red)':acwrTone==='warn'?'var(--amber)':'var(--cyan)'}"></span></div><div class="rec-kpi-note">Коридор 0.8–1.3 · скачок &gt; 1.5</div></div>
-      <div class="rec-kpi-tile"><div class="rec-kpi-top"><span>Монотонность / Strain</span><span class="rec-kpi-tools"><span class="rec-badge ${monoTone}">${mono==null?'—':mono>2?'Высокая':'Норма'}</span>${recInfoBtn('monotony')}</span></div><div class="rec-kpi-val">${mono??'—'}<small>/ ${s.strain!=null?Math.round(s.strain):'—'}</small></div><div class="rec-track"><i style="width:${mono!=null?Math.min(100,mono/2.5*100):0}%;background:${mono>2?'var(--red)':'var(--purple)'}"></i></div><div class="rec-kpi-note">Foster 1998 · порог &gt; 2.0</div></div>
-      <div class="rec-kpi-tile"><div class="rec-kpi-top"><span>Долг сна (Kitamura)</span><span class="rec-kpi-tools"><span class="rec-badge ${debtTone}">${debt>0?'−'+debt+' мин':'Нет'}</span>${recInfoBtn('sleepDebt')}</span></div><div class="rec-kpi-val">${debt>0?'−'+debt:'0'}<small>мин</small></div><div class="rec-track"><i style="width:${Math.min(100,debt/180*100)}%;background:${debt>90?'var(--red)':debt>30?'var(--amber)':'var(--cyan)'}"></i></div><div class="rec-kpi-note">${debt>0?`~${s.sleep_debt_recovery_days} дн. до погашения`:'Режим в норме'}${s.midpoint_sd_min!=null?` · сдвиг ±${s.midpoint_sd_min}м`:''}</div></div>
-      <div class="rec-kpi-tile"><div class="rec-kpi-top"><span>Ночной провал ЧСС</span><span class="rec-kpi-tools"><span class="rec-badge ${dipTone}">${dip!=null?dip+'%':'—'}</span>${recInfoBtn('nocturnalDip')}</span></div><div class="rec-kpi-val">${s.sleep_min_hr!=null?Math.round(s.sleep_min_hr):'—'}<small>уд/мин мин.</small></div><div class="rec-track"><i style="width:${dip!=null?Math.min(100,Math.max(10,dip/22*100)):0}%;background:${dip!=null&&dip<10?'var(--amber)':'var(--cyan)'}"></i></div><div class="rec-kpi-note">Ср. сон ${s.sleep_hr!=null?Math.round(s.sleep_hr):'—'} · SpO₂ ${s.spo2_avg!=null?s.spo2_avg.toFixed(1)+'%':'—'}</div></div>`;
+      <div class="kpi"><div class="kpi-top"><span>ACWR</span><span class="rec-kpi-tools"><span class="badge ${acwrTone}">${acwrLabel}</span>${recInfoBtn('acwr')}</span></div><div class="kpi-val">${acwr??'—'}</div><div class="kpi-corridor"><div class="kpi-corridor-ok" style="left:30%;width:35%"></div><span class="kpi-corridor-pin" style="left:${acwrPin}%;background:${acwrTone==='bad'?'var(--red)':acwrTone==='warn'?'var(--amber)':'var(--cyan)'}"></span></div><div class="kpi-foot"><span class="muted">коридор 0.8–1.3 · скачок 1.5</span></div></div>
+      <div class="kpi"><div class="kpi-top"><span>Монотонность</span><span class="rec-kpi-tools"><span class="badge ${monoTone}">${mono==null?'—':mono>2?'Высокая':'Норма'}</span>${recInfoBtn('monotony')}</span></div><div class="kpi-val">${mono??'—'}<small>/ ${s.strain!=null?Math.round(s.strain):'—'}</small></div><div class="track"><i style="width:${mono!=null?Math.min(100,mono/2.5*100):0}%;background:var(--purple)"></i></div><div class="kpi-foot"><span class="muted">Foster 1998 · порог &gt; 2.0</span></div></div>
+      <div class="kpi"><div class="kpi-top"><span>Долг сна</span><span class="rec-kpi-tools"><span class="badge ${debtTone}">${debt>0?'−'+Math.round(debt)+' мин':'Нет'}</span>${recInfoBtn('sleepDebt')}</span></div><div class="kpi-val">${debt>0?'−'+Math.round(debt):'0'}<small>мин</small></div><div class="track"><i style="width:${Math.min(100,debt/180*100)}%;background:var(--amber)"></i></div><div class="kpi-foot"><span class="muted">${debt>0?`~${s.sleep_debt_recovery_days} ночи до погашения`:'Режим в норме'}${s.midpoint_sd_min!=null?` · сдвиг ±${s.midpoint_sd_min} мин`:''}</span></div></div>
+      <div class="kpi"><div class="kpi-top"><span>Ночной провал</span><span class="rec-kpi-tools"><span class="badge ${dipTone}">${dip!=null?dip+'%':'—'}</span>${recInfoBtn('nocturnalDip')}</span></div><div class="kpi-val">${s.sleep_min_hr!=null?Math.round(s.sleep_min_hr):'—'}<small>уд/мин мин.</small></div><div class="track"><i style="width:${dip!=null?Math.min(100,Math.max(10,dip/22*100)):0}%;background:var(--cyan)"></i></div><div class="kpi-foot"><span class="muted">норма 10–20% · SpO₂ ${s.spo2_avg!=null?s.spo2_avg.toFixed(1)+'%':'—'}</span></div></div>`;
   }
 
   const hc=$('#recHintsCard');
   if(hc){
     const hints=d.hints||[];
-    hc.innerHTML=`<div class="panel-head" style="margin-bottom:0"><div><span class="eyebrow">РЕКОМЕНДАЦИИ</span><h3 style="margin-top:4px">Научные подсказки на сегодня</h3></div><div class="rec-head-tools"><span class="rec-badge info">${hints.length}</span>${recInfoBtn('hints')}</div></div>
-      <div class="rec-hint-list">${hints.map(h=>`<div class="rec-hint-row ${esc(h.tone||'')}"><div class="rec-hint-top"><span>${esc(h.title)}</span><span class="rec-hint-tag">${esc(h.tag||'')}</span></div><p class="rec-hint-body">${esc(h.body)}</p></div>`).join('')}</div>`;
+    hc.innerHTML=`<div class="card-head"><div><div class="card-title">Научные подсказки на сегодня</div><div class="card-sub">${hints.length} ${hints.length===1?'вывод':'вывода'} по нагрузке, мышцам и сну</div></div><div class="rec-head-tools"><span class="badge pink">${hints.length} ${hints.length===1?'вывод':'вывода'}</span>${recInfoBtn('hints')}</div></div>
+      <div class="hint-card-list">${hints.length?hints.map(h=>`<div class="hint-item ${esc(h.tone||'')}"><div class="hint-item-top"><span>${esc(h.title)}</span><span class="hint-tag">${esc(h.tag||'')}</span></div><p>${esc(h.body)}</p></div>`).join(''):'<div class="empty">На сегодня нет дополнительных подсказок</div>'}</div>`;
   }
 
   renderRecoveryMuscles();
@@ -3720,7 +3755,7 @@ function renderRecoveryCharts(){
     lines:[{data:rows.map(r=>r.ctl),color:cssColor('--cyan'),width:2.2},{data:rows.map(r=>r.atl),color:cssColor('--pink'),width:2.2}],
     tips:i=>`${rows[i].date}\nCTL: ${rows[i].ctl} · ATL: ${rows[i].atl}\nTSB: ${rows[i].tsb>=0?'+':''}${rows[i].tsb}\nМодельная нагрузка: ${rows[i].load} AU`
   });
-  const pf=$('#recChartPmcFoot');if(pf)pf.innerHTML=`<span>CTL (фитнес): <b>${s.ctl??'—'}</b></span><span>ATL (усталость): <b>${s.atl??'—'}</b></span><span>TSB (форма): <b style="color:${(s.tsb??0)>=0?'var(--cyan)':'var(--amber)'}">${s.tsb!=null?(s.tsb>=0?'+':'')+s.tsb:'—'}</b></span>`;
+  const pf=$('#recChartPmcFoot');if(pf)pf.innerHTML=`<span>Фитнес CTL: <b>${s.ctl??'—'}</b></span><span>Усталость ATL: <b>${s.atl??'—'}</b></span><span>Форма TSB: <b style="color:${(s.tsb??0)>=0?'var(--cyan)':'var(--amber)'}">${s.tsb!=null?(s.tsb>=0?'+':'')+s.tsb:'—'}</b></span>`;
 
   if(state.recAcwrMode==='acwr'){
     recSvgChart('recChartAcwr',{
@@ -3749,7 +3784,7 @@ function renderRecoveryCharts(){
     lines:[{data:rows.map(r=>r.sleep_debt_min),yMin:0,yMax:maxDebt,color:cssColor('--amber'),width:2.1,dots:true}],
     tips:i=>`${rows[i].date}\nСон: ${rows[i].sleep_min!=null?recFmtMin(rows[i].sleep_min):'—'}\nДолг сна: ${Math.round(rows[i].sleep_debt_min||0)} мин`
   });
-  const sf=$('#recChartSleepFoot');if(sf)sf.innerHTML=`<span>Норма OSD: <b>${recFmtMin(d.physiology?.osd_minutes)}</b></span><span>Долг сна: <b style="color:${(s.sleep_debt_min||0)>60?'var(--amber)':'var(--cyan)'}">${s.sleep_debt_min||0} мин</b></span><span>Соц. джетлаг: <b>${s.sjl_min!=null?s.sjl_min+' мин':'—'}</b></span>`;
+  const sf=$('#recChartSleepFoot');if(sf)sf.innerHTML=`<span>Ср. сон: <b>${s.sleep_avg!=null?recFmtMin(s.sleep_avg):'—'}</b></span><span>Долг сна: <b style="color:${(s.sleep_debt_min||0)>60?'var(--amber)':'var(--cyan)'}">${s.sleep_debt_min!=null?'−'+Math.round(s.sleep_debt_min)+' мин':'—'}</b></span><span>SJL: <b>${s.sjl_min!=null?s.sjl_min+' мин':'—'}</b></span>`;
 
   const hrVals=rows.flatMap(r=>[r.rhr,r.sleep_hr]).filter(v=>v!=null);
   const hrMin=hrVals.length?Math.floor(Math.min(...hrVals)-4):42,hrMax=hrVals.length?Math.ceil(Math.max(...hrVals)+4):68;
@@ -3764,13 +3799,20 @@ function renderRecoveryCharts(){
     ],
     tips:i=>`${rows[i].date}\nRHR: ${rows[i].rhr??'—'}${rows[i].z_rhr!=null?` (z ${rows[i].z_rhr>=0?'+':''}${rows[i].z_rhr})`:''}\nСон ЧСС: ${rows[i].sleep_hr??'—'}\nDip: ${rows[i].dip_pct!=null?rows[i].dip_pct+'%':'—'}`
   });
-  const auf=$('#recChartAutonomicFoot');if(auf)auf.innerHTML=`<span>RHR: <b>${s.rhr!=null?Math.round(s.rhr):'—'}</b> (μ ${s.rhr_mu??'—'})</span><span>Z-score: <b>${s.z_rhr!=null?(s.z_rhr>=0?'+':'')+s.z_rhr:'—'}</b></span><span>Ночной Dip: <b>${s.dip_pct!=null?s.dip_pct+'%':'—'}</b></span>`;
+  const auf=$('#recChartAutonomicFoot');if(auf)auf.innerHTML=`<span>RHR: <b>${s.rhr!=null?Math.round(s.rhr):'—'} уд/мин</b> (μ ${s.rhr_mu??'—'})</span><span>Z-score: <b>${s.z_rhr!=null?(s.z_rhr>=0?'+':'')+s.z_rhr:'—'}</b></span><span>Dip: <b>${s.dip_pct!=null?s.dip_pct+'%':'—'}</b></span>`;
 }
-document.addEventListener('click',async e=>{if(e.target.closest('#woBackBtn'))return changeView('workouts');const dailyWorkout=e.target.closest('.daily-workout');if(dailyWorkout)return openWorkout(dailyWorkout.dataset.id,true);if(e.target.closest('#dayPrev')){state.selectedDate=shiftIso(state.selectedDate,-1);return renderDailyDashboard()}if(e.target.closest('#dayNext')){state.selectedDate=shiftIso(state.selectedDate,1);return renderDailyDashboard()}const nav=e.target.closest('[data-view]');if(nav){const sheetCat=nav.dataset.sheetCat;if(sheetCat)return changeView(nav.dataset.view).then(()=>setSettingsCategory(sheetCat));return changeView(nav.dataset.view)}const brand=e.target.closest('.brand,.topbar-brand');if(brand){e.preventDefault();return changeView('dashboard')}const goto=e.target.closest('[data-goto]');if(goto)return changeView(goto.dataset.goto);const period=e.target.closest('#periods [data-period]');if(period){state.period=period.dataset.period;$$('#periods button').forEach(b=>b.classList.toggle('active',b===period));updateMobileTopbar();if(state.view==='statistics'){setViewLoading('statistics',true);return loadStatistics(true)}return loadDashboard()}if(e.target.closest('#importOpen,#importOpen2'))return openImport();if(e.target.closest('[data-close]'))return e.target.closest('dialog').close();if(e.target.closest('#importStatusClose')){state.importsHidden=true;try{localStorage.setItem('ogd_imports_dismissed','1')}catch{}renderImports();return}if(e.target.closest('#importHistoryShow')){state.importsHidden=false;try{localStorage.removeItem('ogd_imports_dismissed')}catch{}renderImports();return}if(e.target.closest('#gymSync'))return syncGym();if(e.target.closest('#gymReplace')){$('#gymForm').hidden=false;$('#gymState').hidden=true;$('#gymActions').hidden=true;$('#gymForm [name=token]').value='';$('#gymConnect').textContent='Сохранить токен';$('#gymForm [name=token]').focus();return}if(e.target.closest('#gymDisconnect')){if(!await confirmAction({eyebrow:'ИНТЕГРАЦИЯ',title:'Отключить Open Gym?',message:'Токен будет удалён, а автоматическая синхронизация тренировок остановится.',confirmLabel:'Отключить',danger:true}))return;try{await api('/api/opengym/connect',{method:'DELETE'});toast('Open Gym отключён');await loadWorkouts();await loadGymStatus()}catch(err){notice(err.message,true)}}if(e.target.closest('#xiaomiConnect,#xiaomiRelogin'))return startXiaomiLogin();if(e.target.closest('#xiaomiSync'))return syncXiaomi();if(e.target.closest('#xiaomiDisconnect'))return disconnectXiaomi();if(e.target.closest('#xiaomiCancel')){stopXiaomiPoll();$('#xiaomiLogin').hidden=true;return}if(e.target.closest('#importToggle')){state.importOpen=$('#importSectionBody').hidden;setImportSection(state.importOpen);return}if(e.target.closest('#inviteCreate')){try{const d=await api('/api/invites',{method:'POST'}),link=$('#newInvite'),meta=$('#inviteMeta');link.href=d.url;link.textContent=d.url;link.hidden=false;meta.textContent=`Ссылка действует до ${new Date(d.expires_at).toLocaleString('ru-RU',{timeZone:userTz()})}`;meta.hidden=false;try{await navigator.clipboard?.writeText(d.url);toast('Ссылка скопирована')}catch{toast('Ссылка создана')}}catch(err){notice(err.message,true)}}if(e.target.closest('#logout,#logoutProfile')){if(!await confirmAction({eyebrow:'АККАУНТ',title:'Выйти из аккаунта?',message:'Текущая сессия на этом устройстве будет завершена.',confirmLabel:'Выйти',danger:true}))return;await api('/api/logout',{method:'POST'});location.reload()}});
+document.addEventListener('click',async e=>{if(e.target.closest('#woBackBtn'))return changeView('workouts');const dailyWorkout=e.target.closest('.daily-workout');if(dailyWorkout)return openWorkout(dailyWorkout.dataset.id,true);if(e.target.closest('#dayPrev')){state.selectedDate=shiftIso(state.selectedDate,-1);return renderDailyDashboard()}if(e.target.closest('#dayNext')){state.selectedDate=shiftIso(state.selectedDate,1);return renderDailyDashboard()}const nav=e.target.closest('[data-view]');if(nav){const sheetCat=nav.dataset.sheetCat;if(sheetCat)return changeView(nav.dataset.view).then(()=>setSettingsCategory(sheetCat));return changeView(nav.dataset.view)}const brand=e.target.closest('.brand,.topbar-brand');if(brand){e.preventDefault();return changeView('dashboard')}const goto=e.target.closest('[data-goto]');if(goto)return changeView(goto.dataset.goto);const period=e.target.closest('#periods [data-period]');if(period){state.period=period.dataset.period;$$('#periods button').forEach(b=>b.classList.toggle('active',b===period));$$('#periodsMobile button').forEach(b=>b.classList.toggle('active',b.dataset.period===period.dataset.period));updateMobileTopbar();if(state.view==='statistics'){setViewLoading('statistics',true);return loadStatistics(true)}return loadDashboard()}if(e.target.closest('#importOpen,#importOpen2'))return openImport();if(e.target.closest('[data-close]'))return e.target.closest('dialog').close();if(e.target.closest('#importStatusClose')){state.importsHidden=true;try{localStorage.setItem('ogd_imports_dismissed','1')}catch{}renderImports();return}if(e.target.closest('#importHistoryShow')){state.importsHidden=false;try{localStorage.removeItem('ogd_imports_dismissed')}catch{}renderImports();return}if(e.target.closest('#gymSync'))return syncGym();if(e.target.closest('#gymReplace')){$('#gymForm').hidden=false;$('#gymState').hidden=true;$('#gymActions').hidden=true;$('#gymForm [name=token]').value='';$('#gymConnect').textContent='Сохранить токен';$('#gymForm [name=token]').focus();return}if(e.target.closest('#gymDisconnect')){if(!await confirmAction({eyebrow:'ИНТЕГРАЦИЯ',title:'Отключить Open Gym?',message:'Токен будет удалён, а автоматическая синхронизация тренировок остановится.',confirmLabel:'Отключить',danger:true}))return;try{await api('/api/opengym/connect',{method:'DELETE'});toast('Open Gym отключён');await loadWorkouts();await loadGymStatus()}catch(err){notice(err.message,true)}}if(e.target.closest('#xiaomiConnect,#xiaomiRelogin'))return startXiaomiLogin();if(e.target.closest('#xiaomiSync'))return syncXiaomi();if(e.target.closest('#xiaomiDisconnect'))return disconnectXiaomi();if(e.target.closest('#xiaomiCancel')){stopXiaomiPoll();$('#xiaomiLogin').hidden=true;return}if(e.target.closest('#importToggle')){state.importOpen=$('#importSectionBody').hidden;setImportSection(state.importOpen);return}if(e.target.closest('#inviteCreate')){try{const d=await api('/api/invites',{method:'POST'}),link=$('#newInvite'),meta=$('#inviteMeta');link.href=d.url;link.textContent=d.url;link.hidden=false;meta.textContent=`Ссылка действует до ${new Date(d.expires_at).toLocaleString('ru-RU',{timeZone:userTz()})}`;meta.hidden=false;try{await navigator.clipboard?.writeText(d.url);toast('Ссылка скопирована')}catch{toast('Ссылка создана')}}catch(err){notice(err.message,true)}}if(e.target.closest('#logout,#logoutProfile')){if(!await confirmAction({eyebrow:'АККАУНТ',title:'Выйти из аккаунта?',message:'Текущая сессия на этом устройстве будет завершена.',confirmLabel:'Выйти',danger:true}))return;await api('/api/logout',{method:'POST'});location.reload()}});
 $('#authForm').addEventListener('submit',loginForm);$('#importForm').addEventListener('submit',submitImport);$('#gymForm').addEventListener('submit',submitGym);$('#mergeForm').addEventListener('submit',saveMergeWindow);$('#xiaomiSyncDaysForm')?.addEventListener('submit',saveXiaomiSyncDays);$('#xiaomiDaysPills')?.addEventListener('click',e=>{const btn=e.target.closest('button[data-days]');if(!btn)return;const v=btn.dataset.days,form=$('#xiaomiSyncDaysForm');if(v==='custom'){if(form){form.hidden=!form.hidden;if(!form.hidden)$('#xiaomiSyncDays')?.focus()}return}if(form)form.hidden=true;updateXiaomiSyncDays(Number(v))});$('#timezoneForm').addEventListener('submit',saveTimezone);$('#goalsForm').addEventListener('submit',saveGoals);$('#physiologyForm')?.addEventListener('submit',savePhysiology);$('#recDayPrev')?.addEventListener('click',()=>{if(!state.recDate)return;state.recDate=shiftIso(state.recDate,-1);loadRecovery()});$('#recDayNext')?.addEventListener('click',()=>{if(!state.recDate)return;state.recDate=shiftIso(state.recDate,1);loadRecovery()});$('#recDayPicker')?.addEventListener('change',e=>{if(e.target.value){state.recDate=e.target.value;loadRecovery()}});$('#recDayToday')?.addEventListener('click',()=>{const target=latestKnownDate();if(!target)return;state.recDate=target;loadRecovery()});$('#recMuscleSourcePills')?.addEventListener('click',e=>{const btn=e.target.closest('button[data-mfilter]');if(!btn)return;state.recMuscleFilter=btn.dataset.mfilter;$$('#recMuscleSourcePills button').forEach(b=>b.classList.toggle('active',b===btn));renderRecoveryMuscles()});$('#recAcwrModePills')?.addEventListener('click',e=>{const btn=e.target.closest('button[data-acwrmode]');if(!btn)return;state.recAcwrMode=btn.dataset.acwrmode;$$('#recAcwrModePills button').forEach(b=>b.classList.toggle('active',b===btn));renderRecoveryCharts()});document.addEventListener('click',e=>{const m=e.target.closest('[data-rmuscle]');if(m&&state.view==='recovery'){state.recSelectedMuscle=state.recSelectedMuscle===m.dataset.rmuscle?null:m.dataset.rmuscle;renderRecoveryMuscles()}});$('#woPeriodToggle').addEventListener('click',()=>{state.woPeriodMenuOpen=!state.woPeriodMenuOpen;if(state.woPeriodMenuOpen)state.woSportMenuOpen=false;renderWorkoutFilters()});$('#woPeriodOptions').addEventListener('click',e=>{const btn=e.target.closest('button[data-period]');if(!btn)return;state.woPeriod=btn.dataset.period;state.woPeriodMenuOpen=false;state.woDay=null;state.woHeatScrollRight=true;renderWorkoutHistory()});$('#woFiltersToggle').addEventListener('click',()=>{state.woFiltersOpen=!state.woFiltersOpen;if(!state.woFiltersOpen){state.woSportMenuOpen=false;state.woPeriodMenuOpen=false}renderWorkoutFilters()});$('#woSportToggle').addEventListener('click',()=>{state.woSportMenuOpen=!state.woSportMenuOpen;if(state.woSportMenuOpen)state.woPeriodMenuOpen=false;renderWorkoutFilters();if(state.woSportMenuOpen)setTimeout(()=>$('#woSportSearch')?.focus(),0)});$('#woSportSearch').addEventListener('input',e=>{state.woSportQuery=e.target.value;renderSportOptions()});$('#woSportOptions').addEventListener('click',e=>{const btn=e.target.closest('button[data-sport]');if(!btn)return;const key=btn.dataset.sport;state.woSports=state.woSports.includes(key)?state.woSports.filter(x=>x!==key):[...state.woSports,key];renderWorkoutHistory()});$('#woSystemFilters').addEventListener('click',e=>{const btn=e.target.closest('button[data-system]');if(!btn)return;const key=btn.dataset.system;state.woSystems=state.woSystems.includes(key)?state.woSystems.filter(x=>x!==key):[...state.woSystems,key];renderWorkoutHistory()});$('#woFiltersReset').addEventListener('click',resetWorkoutFilters);$('#woDayChip').addEventListener('click',()=>{state.woDay=null;renderWorkoutHistory()});$('#dayPicker').addEventListener('change',e=>{if(e.target.value){state.selectedDate=e.target.value;renderDailyDashboard()}});$('#shareToggle').addEventListener('change',async e=>{try{await api('/api/preferences/sharing',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:e.target.checked})});state.user.share_comparison=e.target.checked;toast(e.target.checked?'Согласие на сравнение включено':'Согласие отозвано');if(state.view==='compare')renderCompare(await api('/api/compare'))}catch(err){e.target.checked=!e.target.checked;notice(err.message,true)}});window.addEventListener('popstate',()=>{if(state.user)syncRoute(false)});let viewRedrawTimer=null;
 function redrawActiveView(){if($('#app').hidden)return;if(state.view==='dashboard')renderDailyDashboard();else if(state.view==='statistics')renderAnalytics();else if(state.view==='workout'&&state.activeWorkout)renderWorkoutCharts(state.activeWorkout);else if(state.view==='workouts'&&!['week','day'].includes(state.woPeriod))renderWorkoutHeatmap()}
 function scheduleViewRedraw(delay=150){clearTimeout(viewRedrawTimer);viewRedrawTimer=setTimeout(redrawActiveView,delay)}
-window.addEventListener('resize',()=>scheduleViewRedraw(150));window.addEventListener('orientationchange',()=>scheduleViewRedraw(220));$('#hmPills').addEventListener('click',e=>{const btn=e.target.closest('button[data-hm]');if(!btn)return;state.hm=btn.dataset.hm;$$('#hmPills button').forEach(b=>b.classList.toggle('active',b===btn));renderHeatmap()});
+document.addEventListener('click',e=>{
+  const sm=e.target.closest('[data-stats-mode]');if(sm){e.preventDefault();setStatsMode(sm.dataset.statsMode);return}
+  const per=e.target.closest('#periodsMobile [data-period]');if(per){state.period=per.dataset.period;$$('#periodsMobile button').forEach(b=>b.classList.toggle('active',b===per));$$('#periods button').forEach(b=>b.classList.toggle('active',b.dataset.period===per.dataset.period));updateMobileTopbar();if(state.view==='statistics'){setViewLoading('statistics',true);loadStatistics(true)}else loadDashboard();return}
+  if(e.target.closest('#sdPrev')){const rows=state.heatDaily.length?state.heatDaily:state.daily;const av=rows.map(r=>r.date).filter(Boolean).sort();const idx=av.indexOf(state.statsDayDate);if(idx>0){state.statsDayDate=av[idx-1];state.selectedDate=state.statsDayDate;renderStatsDay(true)}return}
+  if(e.target.closest('#sdNext')){const rows=state.heatDaily.length?state.heatDaily:state.daily;const av=rows.map(r=>r.date).filter(Boolean).sort();const idx=av.indexOf(state.statsDayDate);if(idx>=0&&idx<av.length-1){state.statsDayDate=av[idx+1];state.selectedDate=state.statsDayDate;renderStatsDay(true)}return}
+  if(e.target.closest('#sdToday')){const d=latestKnownDate();if(d){state.statsDayDate=d;state.selectedDate=d;renderStatsDay(true)}return}
+});
+window.addEventListener('resize',()=>{syncBodyMode();updateMobileTopbar();if(state.view==='workout'&&state.activeWorkout)renderWorkoutPage(state.activeWorkout);scheduleViewRedraw(150)});window.addEventListener('orientationchange',()=>{syncBodyMode();updateMobileTopbar();scheduleViewRedraw(220)});$('#hmPills').addEventListener('click',e=>{const btn=e.target.closest('button[data-hm]');if(!btn)return;state.hm=btn.dataset.hm;$$('#hmPills button').forEach(b=>b.classList.toggle('active',b===btn));renderHeatmap()});
 document.addEventListener('click',e=>{let changed=false;if(state.woSportMenuOpen&&!e.target.closest('#woSportSelect')){state.woSportMenuOpen=false;changed=true}if(state.woPeriodMenuOpen&&!e.target.closest('#woPeriodSelect')){state.woPeriodMenuOpen=false;changed=true}if(changed)renderWorkoutFilters()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(state.woSportMenuOpen||state.woPeriodMenuOpen)){state.woSportMenuOpen=false;state.woPeriodMenuOpen=false;renderWorkoutFilters()}});
 document.addEventListener('click',e=>{const open=e.target.closest('.bento-wo-open');if(open){e.preventDefault();openWorkout(open.dataset.id,true)}});

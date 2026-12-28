@@ -307,36 +307,38 @@ function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getCom
 
   const RICH_TIPS = {
   "readiness": {
-    "intro": "Готовность организма — интегральный индекс 0–100: 35% вегетатика (RHR, ночной dip, стресс, SpO₂), 35% сон (длительность к OSD, долг, регулярность), 30% баланс нагрузки (ACWR, TSB, монотонность).",
+    "intro": "Простыми словами: это общая оценка от 0 до 100, показывающая, насколько организм восстановился и готов к тренировке сегодня. Чем выше цифра — тем лучше тело перенесёт нагрузку.\n\nИз чего складывается балл:\n• Вегетатика (35%) — насколько спокойно работает сердце и нервная система: утренний пульс покоя (RHR), насколько глубоко падает пульс во сне, стресс и кислород в крови (SpO₂).\n• Сон и долг (35%) — выспались ли вы относительно своей нормы, накопился ли недосып и стабилен ли режим отбоя.\n• Баланс нагрузки (30%) — не перебрали ли вы с тренировками за последние 7 дней по сравнению с привычным фоном.",
+    "why": "Помогает выбрать правильную нагрузку на день: давить в полную силу, когда тело готово, и сбавить темп до того, как накопятся переутомление или риск травмы.",
     "variants": [
       {
         "label": "В форме",
         "tone": "good",
         "range": "75–100",
-        "text": "Можно тренироваться, включая интенсивные сессии"
+        "text": "Тело хорошо восстановилось — можно тренироваться в обычном или интенсивном режиме"
       },
       {
         "label": "Умеренно",
         "tone": "warn",
         "range": "55–74",
-        "text": "Лучше без интенсивных нагрузок; подойдёт Z2 или среднее кардио"
+        "text": "Есть лёгкая усталость — лучше без максимумов, подойдёт спокойное кардио (Z2) или умеренный объём"
       },
       {
         "label": "Восстановление",
         "tone": "bad",
         "range": "0–54",
-        "text": "Нужен отдых или лёгкая активность"
+        "text": "Организм не успел отдохнуть — нужен день отдыха, лёгкая прогулка или растяжка"
       },
       {
         "label": "Нет данных",
         "tone": "",
         "range": "—",
-        "text": "Недостаточно замеров для расчёта"
+        "text": "Недостаточно замеров пульса или сна для расчёта оценки"
       }
     ]
   },
   "acwr": {
-    "intro": "ACWR (EWMA 7/28) — отношение острой нагрузки за 7 дней к хронической за 28 дней со сглаживанием.",
+    "intro": "ACWR (EWMA 7/28) — отношение острой нагрузки за последние 7 дней к привычной хронической за 28 дней. Показывает, не растёт ли объём тренировок слишком резко.",
+    "why": "Резкий скачок нагрузки — одна из главных причин спортивных травм и выгорания. Показатель заранее предупреждает, когда тело не успевает адаптироваться, и помогает расти стабильно.",
     "variants": [
       {
         "label": "Недостаточно",
@@ -372,6 +374,7 @@ function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getCom
   },
   "monotony": {
     "intro": "Монотонность (Foster, 1998) — средняя дневная нагрузка за 7 дней, делённая на её стандартное отклонение; Strain = недельная нагрузка × монотонность.",
+    "why": "Даже умеренные тренировки каждый день без контраста (тяжёлые дни / лёгкие / отдых) постепенно изматывают нервную систему и иммунитет. Это важный сигнал против перетренированности.",
     "variants": [
       {
         "label": "Разнообразно",
@@ -401,6 +404,7 @@ function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getCom
   },
   "sleepDebt": {
     "intro": "Кумулятивный долг сна (Kitamura, 2016) — накопленный недосып относительно нормы OSD; около 4 дней на компенсацию каждого часа.",
+    "why": "Именно во сне восстанавливаются мышцы, вырабатываются гормоны и закрепляется эффект тренировок. Накопленный недосып снижает силу и выносливость и повышает риск травм и простуд.",
     "variants": [
       {
         "label": "Норма",
@@ -448,6 +452,7 @@ function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getCom
   },
   "nocturnalDip": {
     "intro": "Ночной провал ЧСС (%) = (утренний RHR − минимальный пульс во сне) / утренний RHR × 100.",
+    "why": "Показывает, действительно ли нервная система расслабилась и перешла в режим восстановления ночью. Слабое снижение пульса во сне — один из самых ранних сигналов перегрузки, стресса или начинающегося ОРВИ.",
     "variants": [
       {
         "label": "Норма",
@@ -725,8 +730,9 @@ function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getCom
   const RICH_TIP_DC = {"info-readiness": "readiness", "info-acwr": "acwr", "info-monotony": "monotony", "info-sleepDebt": "sleepDebt", "info-nocturnalDip": "nocturnalDip", "info-hints": "hints", "info-muscle": "muscle", "info-pmcChart": "pmcChart", "info-acwrChart": "acwrChart", "info-sleepChart": "sleepChart", "info-autonomicChart": "autonomicChart"};
   const escTip = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function richTipHtml(cfg) {
+    const why = cfg.why ? `<span class="rec-tip-why-box"><span class="rec-tip-why-label">Почему это важно</span><span class="rec-tip-why">${escTip(cfg.why)}</span></span>` : '';
     const rows = (cfg.variants || []).map(v => `<span class="rec-tip-item"><span class="rec-tip-head"><span class="rec-tip-badge ${escTip(v.tone || '')}">${escTip(v.label)}</span>${v.range ? `<span class="rec-tip-range">${escTip(v.range)}</span>` : ''}</span>${v.text ? `<span class="rec-tip-desc">${escTip(v.text)}</span>` : ''}</span>`).join('');
-    return `<span class="rec-tip"><span class="rec-tip-intro">${escTip(cfg.intro)}</span>${rows ? `<span class="rec-tip-section">Возможные варианты</span><span class="rec-tip-list">${rows}</span>` : ''}</span>`;
+    return `<span class="rec-tip"><span class="rec-tip-intro">${escTip(cfg.intro)}</span>${why}${rows ? `<span class="rec-tip-section">Возможные варианты</span><span class="rec-tip-list">${rows}</span>` : ''}</span>`;
   }
   function initRichTooltips() {
     document.querySelectorAll('.rec-info-btn[data-dc-id]').forEach(btn => {

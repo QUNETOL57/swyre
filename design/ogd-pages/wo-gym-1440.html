@@ -1,55 +1,411 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Силовая — Desktop 1440px</title>
-  <link rel="stylesheet" href="ogd-design.css">
-  <link rel="stylesheet" href="tweaks.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWYRE v2 — Native App · Тренировка — 1440px</title>
+<link rel="stylesheet" href="native-v2.css">
+<link rel="stylesheet" href="tweaks.css">
 </head>
-<body data-ogd-view="workout-gym">
-  <div id="app" class="app-shell">
-    <aside class="sidebar" data-dc-id="sidebar">
-      <a class="brand" href="#" aria-label="SWYRE dashboard" data-dc-id="brand-logo">
-        <span class="brand-logo">
-          <span class="logo-line"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -6 462 112" aria-hidden="true"><g fill="none" stroke="#f74f9e" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52L29 29C47 11 57 43 76 16"/><path d="M10 72L32 50C51 31 60 67 81 37L88 27"/><path d="M25 83L38 70C55 53 66 88 85 60L95 45"/></g><g fill="#d4d4d4" transform="translate(118.3331 72.967) scale(1.13)"><path transform="translate(0 0)" d="M 27.2 1.2 C 22.03 1.2 17.77 0.45 14.43 -1.06 C 11.09 -2.57 8.6 -4.63 6.94 -7.25 C 5.29 -9.88 4.35 -12.85 4.13 -16.18 L 17.3 -16.18 C 17.5 -14.86 17.95 -13.64 18.66 -12.55 C 19.37 -11.45 20.41 -10.58 21.8 -9.92 C 23.19 -9.26 24.93 -8.93 27.03 -8.93 C 28.82 -8.93 30.34 -9.19 31.61 -9.71 C 32.88 -10.22 33.84 -10.95 34.49 -11.89 C 35.14 -12.82 35.46 -13.9 35.46 -15.13 C 35.46 -16.74 35.05 -18 34.23 -18.93 C 33.42 -19.85 32.23 -20.57 30.67 -21.09 C 29.11 -21.61 27.17 -22 24.84 -22.27 C 21.76 -22.74 19 -23.35 16.57 -24.1 C 14.14 -24.86 12.08 -25.83 10.38 -27.03 C 8.69 -28.23 7.4 -29.74 6.53 -31.56 C 5.65 -33.38 5.22 -35.57 5.22 -38.15 C 5.22 -41.16 6.05 -43.86 7.71 -46.22 C 9.37 -48.59 11.77 -50.44 14.89 -51.79 C 18.02 -53.13 21.78 -53.8 26.16 -53.8 C 32.52 -53.8 37.46 -52.45 40.96 -49.73 C 44.46 -47.02 46.55 -43.32 47.22 -38.63 L 34.79 -38.63 C 34.38 -40.22 33.43 -41.45 31.94 -42.31 C 30.45 -43.18 28.47 -43.61 26 -43.61 C 23.41 -43.61 21.43 -43.15 20.07 -42.23 C 18.7 -41.32 18.02 -40.07 18.02 -38.48 C 18.02 -37.42 18.32 -36.46 18.92 -35.59 C 19.52 -34.73 20.59 -33.98 22.13 -33.35 C 23.66 -32.72 25.8 -32.2 28.52 -31.8 C 33.23 -31.12 37.07 -30.24 40.04 -29.17 C 43.01 -28.1 45.21 -26.52 46.65 -24.45 C 48.08 -22.37 48.77 -19.51 48.7 -15.88 C 48.7 -12.3 47.81 -9.24 46.03 -6.7 C 44.25 -4.15 41.75 -2.2 38.54 -0.84 C 35.33 0.52 31.55 1.2 27.2 1.2 Z M 27.2 1.2 "/><path transform="translate(51.190625 0)" d="M 17.5 0 L 1.95 -52.6 L 14.98 -52.6 L 24.55 -14.39 L 34.93 -52.6 L 49.56 -52.6 L 59.98 -14.44 L 69.51 -52.6 L 82.59 -52.6 L 67.04 0 L 53.36 0 L 42.27 -39.5 L 31.18 0 Z M 17.5 0 "/><path transform="translate(134.490625 0)" d="M 13.66 22 L 25.29 -5.6 L 22.28 -5.6 L 2.36 -52.6 L 16.7 -52.6 L 30.95 -17.89 L 44.04 -52.6 L 58.09 -52.6 L 27.55 22 Z M 13.66 22 "/><path transform="translate(193.696875 0)" d="M 6.93 0 L 6.93 -52.6 L 18.67 -52.6 L 19.82 -43.44 C 21.17 -45.73 22.83 -47.64 24.8 -49.16 C 26.77 -50.69 29.07 -51.85 31.71 -52.63 C 34.35 -53.41 37.27 -53.8 40.48 -53.8 L 40.48 -39.87 L 33.3 -39.87 C 31.52 -39.87 29.83 -39.66 28.24 -39.23 C 26.65 -38.81 25.24 -38.1 24.02 -37.11 C 22.79 -36.11 21.84 -34.75 21.16 -33.03 C 20.48 -31.31 20.13 -29.16 20.13 -26.58 L 20.13 0 Z M 6.93 0 "/><path transform="translate(234.6375 0)" d="M 30.5 1.2 C 25.5 1.2 21.1 0.07 17.3 -2.2 C 13.5 -4.46 10.54 -7.64 8.41 -11.72 C 6.29 -15.8 5.22 -20.51 5.22 -25.86 C 5.22 -31.32 6.27 -36.15 8.38 -40.36 C 10.49 -44.57 13.44 -47.86 17.24 -50.23 C 21.04 -52.61 25.47 -53.8 30.54 -53.8 C 35.71 -53.8 40.12 -52.67 43.76 -50.4 C 47.4 -48.13 50.18 -45.04 52.12 -41.11 C 54.05 -37.18 55.02 -32.73 55.02 -27.75 C 55.02 -27.09 55.02 -26.36 55 -25.59 C 54.98 -24.81 54.92 -23.97 54.81 -23.07 L 14.66 -23.07 L 14.66 -31.23 L 41.8 -31.23 C 41.71 -35 40.6 -37.93 38.48 -40 C 36.37 -42.08 33.73 -43.11 30.55 -43.11 C 28.27 -43.11 26.19 -42.53 24.32 -41.37 C 22.45 -40.2 20.97 -38.47 19.87 -36.17 C 18.77 -33.88 18.22 -30.96 18.22 -27.44 L 18.22 -24.53 C 18.22 -21.46 18.71 -18.8 19.7 -16.57 C 20.69 -14.34 22.09 -12.62 23.91 -11.41 C 25.72 -10.2 27.88 -9.6 30.39 -9.6 C 33.17 -9.6 35.29 -10.07 36.76 -11 C 38.23 -11.94 39.38 -13.23 40.19 -14.86 L 53.63 -14.86 C 52.71 -11.86 51.18 -9.13 49.03 -6.69 C 46.88 -4.24 44.24 -2.32 41.11 -0.91 C 37.98 0.5 34.44 1.2 30.5 1.2 Z M 30.5 1.2 "/></g></svg></span>
-        </span>
-      </a>
-      <div class="side-label">РАЗДЕЛЫ</div>
-      <nav class="nav" data-dc-id="main-nav">
-        <button class="nav-item" data-view="dashboard" data-dc-id="nav-dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span class="nav-label"><span class="nav-full">Обзор</span><span class="nav-short" aria-hidden="true">Обзор</span></span></button>
-        <button class="nav-item" data-view="recovery" data-dc-id="nav-recovery"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z"/><path d="M8 12h2l1.5-2.5L13 14l1.5-2H16"/></svg></span><span class="nav-label"><span class="nav-full">Состояние</span><span class="nav-short" aria-hidden="true">Статус</span></span></button>
-        <button class="nav-item active" data-view="workouts" data-dc-id="nav-workouts"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span><span class="nav-label"><span class="nav-full">Тренировки</span><span class="nav-short" aria-hidden="true">Спорт</span></span></button>
-        <button class="nav-item" data-view="statistics" data-dc-id="nav-statistics"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg></span><span class="nav-label"><span class="nav-full">Статистика</span><span class="nav-short" aria-hidden="true">Графики</span></span></button>
-        <button class="nav-item nav-more" type="button" data-more="true" data-dc-id="nav-more"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><span class="nav-label"><span class="nav-full">Ещё</span><span class="nav-short" aria-hidden="true">Ещё</span></span></button>
-        <button class="nav-item nav-secondary" data-view="compare" data-dc-id="nav-compare"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16"/><path d="m16 21 4-4-4-4M20 17H4"/></svg></span><span class="nav-label"><span class="nav-full">Сравнение</span><span class="nav-short" aria-hidden="true">Сравн.</span></span></button>
-        <button class="nav-item nav-secondary" data-view="settings" data-dc-id="nav-settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5M13 6h7M4 12h11M19 12h1M4 18h3M11 18h9"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></span><span class="nav-label"><span class="nav-full">Настройки</span><span class="nav-short" aria-hidden="true">Настр.</span></span></button>
-      </nav>
-      <div class="side-bottom" data-dc-id="user-profile-mini">
-        <div class="user-mini"><span class="avatar">Q</span><span><b>qunetol</b><small>Личный профиль</small></span></div>
-        <button class="text-btn" type="button">Выйти</button>
-      </div>
-    </aside>
-
-    <section class="main-area">
-      <header class="topbar" data-dc-id="mobile-topbar">
-        <div class="topbar-head">
-          <a class="topbar-brand" href="#" aria-label="SWYRE dashboard — обзор">
-            <span class="brand-logo">
-              <span class="logo-line"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -6 462 112" aria-hidden="true"><g fill="none" stroke="#f74f9e" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52L29 29C47 11 57 43 76 16"/><path d="M10 72L32 50C51 31 60 67 81 37L88 27"/><path d="M25 83L38 70C55 53 66 88 85 60L95 45"/></g><g fill="#d4d4d4" transform="translate(118.3331 72.967) scale(1.13)"><path transform="translate(0 0)" d="M 27.2 1.2 C 22.03 1.2 17.77 0.45 14.43 -1.06 C 11.09 -2.57 8.6 -4.63 6.94 -7.25 C 5.29 -9.88 4.35 -12.85 4.13 -16.18 L 17.3 -16.18 C 17.5 -14.86 17.95 -13.64 18.66 -12.55 C 19.37 -11.45 20.41 -10.58 21.8 -9.92 C 23.19 -9.26 24.93 -8.93 27.03 -8.93 C 28.82 -8.93 30.34 -9.19 31.61 -9.71 C 32.88 -10.22 33.84 -10.95 34.49 -11.89 C 35.14 -12.82 35.46 -13.9 35.46 -15.13 C 35.46 -16.74 35.05 -18 34.23 -18.93 C 33.42 -19.85 32.23 -20.57 30.67 -21.09 C 29.11 -21.61 27.17 -22 24.84 -22.27 C 21.76 -22.74 19 -23.35 16.57 -24.1 C 14.14 -24.86 12.08 -25.83 10.38 -27.03 C 8.69 -28.23 7.4 -29.74 6.53 -31.56 C 5.65 -33.38 5.22 -35.57 5.22 -38.15 C 5.22 -41.16 6.05 -43.86 7.71 -46.22 C 9.37 -48.59 11.77 -50.44 14.89 -51.79 C 18.02 -53.13 21.78 -53.8 26.16 -53.8 C 32.52 -53.8 37.46 -52.45 40.96 -49.73 C 44.46 -47.02 46.55 -43.32 47.22 -38.63 L 34.79 -38.63 C 34.38 -40.22 33.43 -41.45 31.94 -42.31 C 30.45 -43.18 28.47 -43.61 26 -43.61 C 23.41 -43.61 21.43 -43.15 20.07 -42.23 C 18.7 -41.32 18.02 -40.07 18.02 -38.48 C 18.02 -37.42 18.32 -36.46 18.92 -35.59 C 19.52 -34.73 20.59 -33.98 22.13 -33.35 C 23.66 -32.72 25.8 -32.2 28.52 -31.8 C 33.23 -31.12 37.07 -30.24 40.04 -29.17 C 43.01 -28.1 45.21 -26.52 46.65 -24.45 C 48.08 -22.37 48.77 -19.51 48.7 -15.88 C 48.7 -12.3 47.81 -9.24 46.03 -6.7 C 44.25 -4.15 41.75 -2.2 38.54 -0.84 C 35.33 0.52 31.55 1.2 27.2 1.2 Z M 27.2 1.2 "/><path transform="translate(51.190625 0)" d="M 17.5 0 L 1.95 -52.6 L 14.98 -52.6 L 24.55 -14.39 L 34.93 -52.6 L 49.56 -52.6 L 59.98 -14.44 L 69.51 -52.6 L 82.59 -52.6 L 67.04 0 L 53.36 0 L 42.27 -39.5 L 31.18 0 Z M 17.5 0 "/><path transform="translate(134.490625 0)" d="M 13.66 22 L 25.29 -5.6 L 22.28 -5.6 L 2.36 -52.6 L 16.7 -52.6 L 30.95 -17.89 L 44.04 -52.6 L 58.09 -52.6 L 27.55 22 Z M 13.66 22 "/><path transform="translate(193.696875 0)" d="M 6.93 0 L 6.93 -52.6 L 18.67 -52.6 L 19.82 -43.44 C 21.17 -45.73 22.83 -47.64 24.8 -49.16 C 26.77 -50.69 29.07 -51.85 31.71 -52.63 C 34.35 -53.41 37.27 -53.8 40.48 -53.8 L 40.48 -39.87 L 33.3 -39.87 C 31.52 -39.87 29.83 -39.66 28.24 -39.23 C 26.65 -38.81 25.24 -38.1 24.02 -37.11 C 22.79 -36.11 21.84 -34.75 21.16 -33.03 C 20.48 -31.31 20.13 -29.16 20.13 -26.58 L 20.13 0 Z M 6.93 0 "/><path transform="translate(234.6375 0)" d="M 30.5 1.2 C 25.5 1.2 21.1 0.07 17.3 -2.2 C 13.5 -4.46 10.54 -7.64 8.41 -11.72 C 6.29 -15.8 5.22 -20.51 5.22 -25.86 C 5.22 -31.32 6.27 -36.15 8.38 -40.36 C 10.49 -44.57 13.44 -47.86 17.24 -50.23 C 21.04 -52.61 25.47 -53.8 30.54 -53.8 C 35.71 -53.8 40.12 -52.67 43.76 -50.4 C 47.4 -48.13 50.18 -45.04 52.12 -41.11 C 54.05 -37.18 55.02 -32.73 55.02 -27.75 C 55.02 -27.09 55.02 -26.36 55 -25.59 C 54.98 -24.81 54.92 -23.97 54.81 -23.07 L 14.66 -23.07 L 14.66 -31.23 L 41.8 -31.23 C 41.71 -35 40.6 -37.93 38.48 -40 C 36.37 -42.08 33.73 -43.11 30.55 -43.11 C 28.27 -43.11 26.19 -42.53 24.32 -41.37 C 22.45 -40.2 20.97 -38.47 19.87 -36.17 C 18.77 -33.88 18.22 -30.96 18.22 -27.44 L 18.22 -24.53 C 18.22 -21.46 18.71 -18.8 19.7 -16.57 C 20.69 -14.34 22.09 -12.62 23.91 -11.41 C 25.72 -10.2 27.88 -9.6 30.39 -9.6 C 33.17 -9.6 35.29 -10.07 36.76 -11 C 38.23 -11.94 39.38 -13.23 40.19 -14.86 L 53.63 -14.86 C 52.71 -11.86 51.18 -9.13 49.03 -6.69 C 46.88 -4.24 44.24 -2.32 41.11 -0.91 C 37.98 0.5 34.44 1.2 30.5 1.2 Z M 30.5 1.2 "/></g></svg></span>
-            </span>
-          </a>
-          <div class="topbar-title"><span class="breadcrumb">ЗДОРОВЬЕ</span><h1>Тренировка</h1></div>
-        </div>
-      </header>
-            <section class="view" id="view-workout" data-dc-id="view-workout">
-        <div id="workoutPage"></div>
-      </section>
-      <footer data-dc-id="app-footer">SWYRE dashboard <span>Ваши данные изолированы и доступны только вашему аккаунту.</span></footer>
-    </section>
+<body class="desktop">
+<div class="shell"><aside class="sidebar" data-dc-id="sidebar">
+  <a class="sidebar-logo" href="dash-1440.html" aria-label="SWYRE"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -6 462 112" aria-hidden="true"><g fill="none" stroke="#f74f9e" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52L29 29C47 11 57 43 76 16"/><path d="M10 72L32 50C51 31 60 67 81 37L88 27"/><path d="M25 83L38 70C55 53 66 88 85 60L95 45"/></g><g fill="#d4d4d4" transform="translate(118.3331 72.967) scale(1.13)"><path transform="translate(0 0)" d="M 27.2 1.2 C 22.03 1.2 17.77 0.45 14.43 -1.06 C 11.09 -2.57 8.6 -4.63 6.94 -7.25 C 5.29 -9.88 4.35 -12.85 4.13 -16.18 L 17.3 -16.18 C 17.5 -14.86 17.95 -13.64 18.66 -12.55 C 19.37 -11.45 20.41 -10.58 21.8 -9.92 C 23.19 -9.26 24.93 -8.93 27.03 -8.93 C 28.82 -8.93 30.34 -9.19 31.61 -9.71 C 32.88 -10.22 33.84 -10.95 34.49 -11.89 C 35.14 -12.82 35.46 -13.9 35.46 -15.13 C 35.46 -16.74 35.05 -18 34.23 -18.93 C 33.42 -19.85 32.23 -20.57 30.67 -21.09 C 29.11 -21.61 27.17 -22 24.84 -22.27 C 21.76 -22.74 19 -23.35 16.57 -24.1 C 14.14 -24.86 12.08 -25.83 10.38 -27.03 C 8.69 -28.23 7.4 -29.74 6.53 -31.56 C 5.65 -33.38 5.22 -35.57 5.22 -38.15 C 5.22 -41.16 6.05 -43.86 7.71 -46.22 C 9.37 -48.59 11.77 -50.44 14.89 -51.79 C 18.02 -53.13 21.78 -53.8 26.16 -53.8 C 32.52 -53.8 37.46 -52.45 40.96 -49.73 C 44.46 -47.02 46.55 -43.32 47.22 -38.63 L 34.79 -38.63 C 34.38 -40.22 33.43 -41.45 31.94 -42.31 C 30.45 -43.18 28.47 -43.61 26 -43.61 C 23.41 -43.61 21.43 -43.15 20.07 -42.23 C 18.7 -41.32 18.02 -40.07 18.02 -38.48 C 18.02 -37.42 18.32 -36.46 18.92 -35.59 C 19.52 -34.73 20.59 -33.98 22.13 -33.35 C 23.66 -32.72 25.8 -32.2 28.52 -31.8 C 33.23 -31.12 37.07 -30.24 40.04 -29.17 C 43.01 -28.1 45.21 -26.52 46.65 -24.45 C 48.08 -22.37 48.77 -19.51 48.7 -15.88 C 48.7 -12.3 47.81 -9.24 46.03 -6.7 C 44.25 -4.15 41.75 -2.2 38.54 -0.84 C 35.33 0.52 31.55 1.2 27.2 1.2 Z M 27.2 1.2 "/><path transform="translate(51.190625 0)" d="M 17.5 0 L 1.95 -52.6 L 14.98 -52.6 L 24.55 -14.39 L 34.93 -52.6 L 49.56 -52.6 L 59.98 -14.44 L 69.51 -52.6 L 82.59 -52.6 L 67.04 0 L 53.36 0 L 42.27 -39.5 L 31.18 0 Z M 17.5 0 "/><path transform="translate(134.490625 0)" d="M 13.66 22 L 25.29 -5.6 L 22.28 -5.6 L 2.36 -52.6 L 16.7 -52.6 L 30.95 -17.89 L 44.04 -52.6 L 58.09 -52.6 L 27.55 22 Z M 13.66 22 "/><path transform="translate(193.696875 0)" d="M 6.93 0 L 6.93 -52.6 L 18.67 -52.6 L 19.82 -43.44 C 21.17 -45.73 22.83 -47.64 24.8 -49.16 C 26.77 -50.69 29.07 -51.85 31.71 -52.63 C 34.35 -53.41 37.27 -53.8 40.48 -53.8 L 40.48 -39.87 L 33.3 -39.87 C 31.52 -39.87 29.83 -39.66 28.24 -39.23 C 26.65 -38.81 25.24 -38.1 24.02 -37.11 C 22.79 -36.11 21.84 -34.75 21.16 -33.03 C 20.48 -31.31 20.13 -29.16 20.13 -26.58 L 20.13 0 Z M 6.93 0 "/><path transform="translate(234.6375 0)" d="M 30.5 1.2 C 25.5 1.2 21.1 0.07 17.3 -2.2 C 13.5 -4.46 10.54 -7.64 8.41 -11.72 C 6.29 -15.8 5.22 -20.51 5.22 -25.86 C 5.22 -31.32 6.27 -36.15 8.38 -40.36 C 10.49 -44.57 13.44 -47.86 17.24 -50.23 C 21.04 -52.61 25.47 -53.8 30.54 -53.8 C 35.71 -53.8 40.12 -52.67 43.76 -50.4 C 47.4 -48.13 50.18 -45.04 52.12 -41.11 C 54.05 -37.18 55.02 -32.73 55.02 -27.75 C 55.02 -27.09 55.02 -26.36 55 -25.59 C 54.98 -24.81 54.92 -23.97 54.81 -23.07 L 14.66 -23.07 L 14.66 -31.23 L 41.8 -31.23 C 41.71 -35 40.6 -37.93 38.48 -40 C 36.37 -42.08 33.73 -43.11 30.55 -43.11 C 28.27 -43.11 26.19 -42.53 24.32 -41.37 C 22.45 -40.2 20.97 -38.47 19.87 -36.17 C 18.77 -33.88 18.22 -30.96 18.22 -27.44 L 18.22 -24.53 C 18.22 -21.46 18.71 -18.8 19.7 -16.57 C 20.69 -14.34 22.09 -12.62 23.91 -11.41 C 25.72 -10.2 27.88 -9.6 30.39 -9.6 C 33.17 -9.6 35.29 -10.07 36.76 -11 C 38.23 -11.94 39.38 -13.23 40.19 -14.86 L 53.63 -14.86 C 52.71 -11.86 51.18 -9.13 49.03 -6.69 C 46.88 -4.24 44.24 -2.32 41.11 -0.91 C 37.98 0.5 34.44 1.2 30.5 1.2 Z M 30.5 1.2 "/></g></svg></a>
+  <div class="nav-section">Разделы</div>
+  <nav class="nav-list" data-dc-id="main-nav"><a class="nav-item" href="dash-1440.html" data-dc-id="nav-dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Обзор</span></a><a class="nav-item" href="recovery-1440.html" data-dc-id="nav-recovery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z"/><path d="M8 12h2l1.5-2.5L13 14l1.5-2H16"/></svg><span>Состояние</span></a><a class="nav-item active" href="workouts-1440.html" data-dc-id="nav-workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Тренировки</span></a><a class="nav-item" href="stats-1440.html" data-dc-id="nav-statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg><span>Статистика</span></a><a class="nav-item" href="#" data-dc-id="nav-compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Сравнение</span></a><a class="nav-item" href="settings-1440.html" data-dc-id="nav-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.38.44.7.82.87.2.09.42.13.65.13H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg><span>Настройки</span></a></nav>
+  <div class="sidebar-foot">
+    <div class="user-mini"><span class="avatar">Q</span><span><b>qunetol</b><small>Личный профиль</small></span></div>
+    <button class="link-btn" type="button">Выйти</button>
   </div>
-  <div id="tip" class="tip"></div>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="ogd-charts.js" defer></script>
+</aside><main class="main">
+<a class="crumb-back" href="workouts-1440.html" data-dc-id="workout-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Тренировки</a>
+<div class="page-head " data-dc-id="page-head">
+  <div class="page-head-left">
+    <div class="eyebrow">Тренировка · 18 декабря 2026</div>
+    <h1 class="page-title">Силовая: грудь и трицепс</h1>
+    <div class="page-sub">Open Gym · 19:05–20:07 · 62 мин · объединено с Mi Fitness</div>
+  </div>
+  <div class="page-actions"><span class="badge lime">Open Gym</span><span class="badge pink">Силовая</span></div>
+</div>
+<div class="grid cols-4">
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Длительность</span></div>
+  <div class="kpi-val">62<small>мин</small></div>
+  <div class="kpi-foot"><span class="muted">17 подходов · 152 повтора</span></div>
+</div>
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Объём</span></div>
+  <div class="kpi-val">8 450<small>кг</small></div>
+  <div class="kpi-foot"><span class="muted">ср. вес 55.6 кг</span></div>
+</div>
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Средний пульс</span></div>
+  <div class="kpi-val">128<small>уд/мин</small></div>
+  <div class="kpi-foot"><span class="muted">пик 162 · RHR 54</span></div>
+</div>
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Калории</span></div>
+  <div class="kpi-val">486<small>ккал</small></div>
+  <div class="kpi-foot"><span class="muted">Mi Fitness + Open Gym</span></div>
+</div>
+</div>
+<div class="grid cols-main-side">
+  <article class="card" data-dc-id="wo-exercises">
+    <div class="card-head"><div><div class="card-title">Упражнения и подходы</div><div class="card-sub">Open Gym · силовая программа · нажмите на упражнение</div></div><span class="badge good">+4% объёма</span></div>
+    <div>
+      <details class="ex-acc" open>
+        <summary>
+          <span class="ex-idx">1</span>
+          <div class="ex-body"><b>Жим штанги лёжа</b><small>4 × 8 · 80 кг · RIR 2 · темп 3-1-1</small></div>
+          <div class="ex-tail"><b>3 200 кг</b>4 × 8</div>
+          <span class="ex-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+        </summary>
+        <div class="ex-detail">
+          <div class="wo-ex-times">
+          <div class="wo-ex-stat"><span>Полное</span><b>10м 45с</b></div>
+          <div class="wo-ex-stat work"><span>Работа</span><b>8м 20с</b></div>
+          <div class="wo-ex-stat rest"><span>Паузы</span><b>6м 45с</b><small>ср. 2м 15с</small></div>
+        </div>
+          <div class="wo-ex-chart-box">
+            <svg class="bento-chart-svg" viewBox="0 0 310 96" role="img" aria-label="Пульс и подходы">
+            <defs><linearGradient id="exHrD1" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)"/><stop offset="23.33%" stop-color="var(--lime)"/><stop offset="23.33%" stop-color="var(--cyan)"/><stop offset="55.00%" stop-color="var(--cyan)"/><stop offset="55.00%" stop-color="var(--amber)"/><stop offset="86.67%" stop-color="var(--amber)"/><stop offset="86.67%" stop-color="var(--red)"/><stop offset="100%" stop-color="var(--red)"/></linearGradient><linearGradient id="exHrD1A" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)" stop-opacity="0.04"/><stop offset="23.33%" stop-color="var(--lime)" stop-opacity="0.08"/><stop offset="23.33%" stop-color="var(--cyan)" stop-opacity="0.08"/><stop offset="55.00%" stop-color="var(--cyan)" stop-opacity="0.14"/><stop offset="55.00%" stop-color="var(--amber)" stop-opacity="0.14"/><stop offset="86.67%" stop-color="var(--amber)" stop-opacity="0.20"/><stop offset="86.67%" stop-color="var(--red)" stop-opacity="0.20"/><stop offset="100%" stop-color="var(--red)" stop-opacity="0.22"/></linearGradient></defs>
+            <rect x="59.9" y="10.0" width="21.8" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="70.8" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#1</text>
+            <rect x="127.9" y="10.0" width="21.8" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="138.8" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#2</text>
+            <rect x="195.9" y="10.0" width="21.8" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="206.8" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#3</text>
+            <rect x="261.2" y="10.0" width="21.8" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="272.1" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#4</text>
+            <line x1="30" y1="78.0" x2="302" y2="78.0" class="b-grid"/>
+            <text x="25" y="81.0" text-anchor="end" class="b-axis">100</text>
+            <line x1="30" y1="55.3" x2="302" y2="55.3" class="b-grid"/>
+            <text x="25" y="58.3" text-anchor="end" class="b-axis">120</text>
+            <line x1="30" y1="32.7" x2="302" y2="32.7" class="b-grid"/>
+            <text x="25" y="35.7" text-anchor="end" class="b-axis">140</text>
+            <line x1="30" y1="10.0" x2="302" y2="10.0" class="b-grid"/>
+            <text x="25" y="13.0" text-anchor="end" class="b-axis">160</text>
+            <line x1="30" y1="62.1" x2="302" y2="62.1" stroke="var(--cyan)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="40.6" x2="302" y2="40.6" stroke="var(--amber)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="19.1" x2="302" y2="19.1" stroke="var(--red)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M30.0 68.9 C34.1 67.6,47.2 66.3,54.5 61.0 C61.7 55.7,66.7 38.3,73.5 37.2 C80.3 36.1,87.6 50.8,95.3 54.2 C103.0 57.6,112.1 61.4,119.8 57.6 C127.5 53.8,133.8 32.7,141.5 31.5 C149.2 30.4,158.3 46.8,166.0 50.8 C173.7 54.8,180.5 59.7,187.8 55.3 C195.0 51.0,202.3 26.1,209.5 24.7 C216.8 23.4,224.0 42.9,231.3 47.4 C238.5 51.9,245.8 56.7,253.0 51.9 C260.3 47.2,266.6 20.0,274.8 19.1 C283.0 18.1,297.5 41.7,302.0 46.3 L302.0 78.0 L30.0 78.0 Z" fill="url(#exHrD1A)"/>
+            <path d="M30.0 68.9 C34.1 67.6,47.2 66.3,54.5 61.0 C61.7 55.7,66.7 38.3,73.5 37.2 C80.3 36.1,87.6 50.8,95.3 54.2 C103.0 57.6,112.1 61.4,119.8 57.6 C127.5 53.8,133.8 32.7,141.5 31.5 C149.2 30.4,158.3 46.8,166.0 50.8 C173.7 54.8,180.5 59.7,187.8 55.3 C195.0 51.0,202.3 26.1,209.5 24.7 C216.8 23.4,224.0 42.9,231.3 47.4 C238.5 51.9,245.8 56.7,253.0 51.9 C260.3 47.2,266.6 20.0,274.8 19.1 C283.0 18.1,297.5 41.7,302.0 46.3" fill="none" stroke="url(#exHrD1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="73.5" cy="37.2" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="141.5" cy="31.5" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="209.5" cy="24.7" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="274.8" cy="19.1" r="2.6" fill="var(--card)" stroke="var(--red)" stroke-width="1.8"/>
+            <text x="30" y="92" text-anchor="start" class="b-axis">19:07</text>
+            <text x="302" y="92" text-anchor="end" class="b-axis">19:19</text>
+            </svg>
+          </div>
+          <div class="wo-set-list">
+          <div class="wo-set-head"><span>№</span><span>Вес × повт. · время</span><span>Пульс</span></div>
+          <div class="wo-set-row"><span class="wo-set-num">1</span><div class="wo-set-load"><b>80 кг × 8</b><small>19:08 · от старта 3м 10с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">136<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:60%"></b></i><span class="wo-set-rest">отдых 118</span></div></div>
+          <div class="wo-set-row"><span class="wo-set-num">2</span><div class="wo-set-load"><b>80 кг × 8</b><small>19:11 · пауза 2м 15с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">141<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:68%"></b></i><span class="wo-set-rest">отдых 121</span></div></div>
+          <div class="wo-set-row"><span class="wo-set-num">3</span><div class="wo-set-load"><b>80 кг × 8</b><small>19:14 · пауза 2м 10с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3 approx" title="Оценочный пульс">~147<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:78%"></b></i><span class="wo-set-rest">отдых 124</span></div></div>
+          <div class="wo-set-row peak"><span class="wo-set-num">4</span><div class="wo-set-load"><b>80 кг × 8</b><small>19:17 · пауза 2м 20с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z4">152<small>уд/м</small></span><i class="wo-hr-meter z4"><b style="width:87%"></b></i><span class="wo-set-rest">отдых 128</span></div></div>
+        </div></div>
+      </details>
+      <details class="ex-acc">
+        <summary>
+          <span class="ex-idx">2</span>
+          <div class="ex-body"><b>Жим гантелей на наклонной</b><small>3 × 10 · 28 кг · RIR 2 · 30°</small></div>
+          <div class="ex-tail"><b>1 680 кг</b>3 × 10</div>
+          <span class="ex-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+        </summary>
+        <div class="ex-detail">
+          <div class="wo-ex-times">
+          <div class="wo-ex-stat"><span>Полное</span><b>9м 10с</b></div>
+          <div class="wo-ex-stat work"><span>Работа</span><b>6м 40с</b></div>
+          <div class="wo-ex-stat rest"><span>Паузы</span><b>4м 20с</b><small>ср. 2м 10с</small></div>
+        </div>
+          <div class="wo-ex-chart-box">
+            <svg class="bento-chart-svg" viewBox="0 0 310 96" role="img" aria-label="Пульс и подходы">
+            <defs><linearGradient id="exHrD2" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)"/><stop offset="23.33%" stop-color="var(--lime)"/><stop offset="23.33%" stop-color="var(--cyan)"/><stop offset="55.00%" stop-color="var(--cyan)"/><stop offset="55.00%" stop-color="var(--amber)"/><stop offset="86.67%" stop-color="var(--amber)"/><stop offset="86.67%" stop-color="var(--red)"/><stop offset="100%" stop-color="var(--red)"/></linearGradient><linearGradient id="exHrD2A" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)" stop-opacity="0.04"/><stop offset="23.33%" stop-color="var(--lime)" stop-opacity="0.08"/><stop offset="23.33%" stop-color="var(--cyan)" stop-opacity="0.08"/><stop offset="55.00%" stop-color="var(--cyan)" stop-opacity="0.14"/><stop offset="55.00%" stop-color="var(--amber)" stop-opacity="0.14"/><stop offset="86.67%" stop-color="var(--amber)" stop-opacity="0.20"/><stop offset="86.67%" stop-color="var(--red)" stop-opacity="0.20"/><stop offset="100%" stop-color="var(--red)" stop-opacity="0.22"/></linearGradient></defs>
+            <rect x="81.7" y="10.0" width="24.5" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="93.9" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#1</text>
+            <rect x="152.4" y="10.0" width="24.5" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="164.6" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#2</text>
+            <rect x="228.6" y="10.0" width="24.5" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="240.8" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#3</text>
+            <line x1="30" y1="78.0" x2="302" y2="78.0" class="b-grid"/>
+            <text x="25" y="81.0" text-anchor="end" class="b-axis">100</text>
+            <line x1="30" y1="55.3" x2="302" y2="55.3" class="b-grid"/>
+            <text x="25" y="58.3" text-anchor="end" class="b-axis">120</text>
+            <line x1="30" y1="32.7" x2="302" y2="32.7" class="b-grid"/>
+            <text x="25" y="35.7" text-anchor="end" class="b-axis">140</text>
+            <line x1="30" y1="10.0" x2="302" y2="10.0" class="b-grid"/>
+            <text x="25" y="13.0" text-anchor="end" class="b-axis">160</text>
+            <line x1="30" y1="62.1" x2="302" y2="62.1" stroke="var(--cyan)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="40.6" x2="302" y2="40.6" stroke="var(--amber)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="19.1" x2="302" y2="19.1" stroke="var(--red)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M30.0 62.1 C36.3 60.6,57.2 58.4,68.1 53.1 C79.0 47.8,84.4 30.8,95.3 30.4 C106.2 30.0,121.6 51.9,133.4 50.8 C145.1 49.7,153.3 24.2,166.0 23.6 C178.7 23.0,196.8 48.5,209.5 47.4 C222.2 46.3,231.3 18.5,242.2 16.8 C253.0 15.1,264.8 31.7,274.8 37.2 C284.8 42.7,297.5 47.6,302.0 49.7 L302.0 78.0 L30.0 78.0 Z" fill="url(#exHrD2A)"/>
+            <path d="M30.0 62.1 C36.3 60.6,57.2 58.4,68.1 53.1 C79.0 47.8,84.4 30.8,95.3 30.4 C106.2 30.0,121.6 51.9,133.4 50.8 C145.1 49.7,153.3 24.2,166.0 23.6 C178.7 23.0,196.8 48.5,209.5 47.4 C222.2 46.3,231.3 18.5,242.2 16.8 C253.0 15.1,264.8 31.7,274.8 37.2 C284.8 42.7,297.5 47.6,302.0 49.7" fill="none" stroke="url(#exHrD2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="95.3" cy="30.4" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="166.0" cy="23.6" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="242.2" cy="16.8" r="2.6" fill="var(--card)" stroke="var(--red)" stroke-width="1.8"/>
+            <text x="30" y="92" text-anchor="start" class="b-axis">19:20</text>
+            <text x="302" y="92" text-anchor="end" class="b-axis">19:31</text>
+            </svg>
+          </div>
+          <div class="wo-set-list">
+          <div class="wo-set-head"><span>№</span><span>Вес × повт. · время</span><span>Пульс</span></div>
+          <div class="wo-set-row"><span class="wo-set-num">1</span><div class="wo-set-load"><b>28 кг × 10</b><small>19:22 · перерыв 2м 30с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">142<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:70%"></b></i></div></div>
+          <div class="wo-set-row"><span class="wo-set-num">2</span><div class="wo-set-load"><b>28 кг × 10</b><small>19:25 · пауза 2м 05с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">148<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:80%"></b></i></div></div>
+          <div class="wo-set-row peak"><span class="wo-set-num">3</span><div class="wo-set-load"><b>28 кг × 10</b><small>19:28 · пауза 2м 15с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z4 approx" title="Оценочный пульс">~154<small>уд/м</small></span><i class="wo-hr-meter z4"><b style="width:90%"></b></i></div></div>
+        </div></div>
+      </details>
+      <details class="ex-acc">
+        <summary>
+          <span class="ex-idx">3</span>
+          <div class="ex-body"><b>Разводка гантелей</b><small>3 × 12 · 12 кг · RIR 3</small></div>
+          <div class="ex-tail"><b>864 кг</b>3 × 12</div>
+          <span class="ex-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+        </summary>
+        <div class="ex-detail">
+          <div class="wo-ex-times">
+          <div class="wo-ex-stat"><span>Полное</span><b>7м 50с</b></div>
+          <div class="wo-ex-stat work"><span>Работа</span><b>5м 30с</b></div>
+          <div class="wo-ex-stat rest"><span>Паузы</span><b>3м 40с</b><small>ср. 1м 50с</small></div>
+        </div>
+          <div class="wo-ex-chart-box">
+            <svg class="bento-chart-svg" viewBox="0 0 310 96" role="img" aria-label="Пульс и подходы">
+            <defs><linearGradient id="exHrD3" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)"/><stop offset="40.00%" stop-color="var(--lime)"/><stop offset="40.00%" stop-color="var(--cyan)"/><stop offset="71.67%" stop-color="var(--cyan)"/><stop offset="71.67%" stop-color="var(--amber)"/><stop offset="100%" stop-color="var(--amber)"/></linearGradient><linearGradient id="exHrD3A" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)" stop-opacity="0.04"/><stop offset="40.00%" stop-color="var(--lime)" stop-opacity="0.11"/><stop offset="40.00%" stop-color="var(--cyan)" stop-opacity="0.11"/><stop offset="71.67%" stop-color="var(--cyan)" stop-opacity="0.17"/><stop offset="71.67%" stop-color="var(--amber)" stop-opacity="0.17"/><stop offset="100%" stop-color="var(--amber)" stop-opacity="0.22"/></linearGradient></defs>
+            <rect x="87.1" y="10.0" width="24.5" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="99.4" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#1</text>
+            <rect x="157.8" y="10.0" width="24.5" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="170.1" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#2</text>
+            <rect x="231.3" y="10.0" width="24.5" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="243.5" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#3</text>
+            <line x1="30" y1="78.0" x2="302" y2="78.0" class="b-grid"/>
+            <text x="25" y="81.0" text-anchor="end" class="b-axis">90</text>
+            <line x1="30" y1="55.3" x2="302" y2="55.3" class="b-grid"/>
+            <text x="25" y="58.3" text-anchor="end" class="b-axis">110</text>
+            <line x1="30" y1="32.7" x2="302" y2="32.7" class="b-grid"/>
+            <text x="25" y="35.7" text-anchor="end" class="b-axis">130</text>
+            <line x1="30" y1="10.0" x2="302" y2="10.0" class="b-grid"/>
+            <text x="25" y="13.0" text-anchor="end" class="b-axis">150</text>
+            <line x1="30" y1="50.8" x2="302" y2="50.8" stroke="var(--cyan)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="29.3" x2="302" y2="29.3" stroke="var(--amber)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M30.0 59.9 C37.3 58.7,61.7 56.8,73.5 53.1 C85.3 49.3,89.8 37.2,100.7 37.2 C111.6 37.2,127.0 53.8,138.8 53.1 C150.6 52.3,158.7 33.0,171.4 32.7 C184.1 32.3,202.7 51.6,215.0 50.8 C227.2 50.0,234.0 29.3,244.9 28.1 C255.8 27.0,270.7 39.5,280.2 44.0 C289.8 48.5,298.4 53.4,302.0 55.3 L302.0 78.0 L30.0 78.0 Z" fill="url(#exHrD3A)"/>
+            <path d="M30.0 59.9 C37.3 58.7,61.7 56.8,73.5 53.1 C85.3 49.3,89.8 37.2,100.7 37.2 C111.6 37.2,127.0 53.8,138.8 53.1 C150.6 52.3,158.7 33.0,171.4 32.7 C184.1 32.3,202.7 51.6,215.0 50.8 C227.2 50.0,234.0 29.3,244.9 28.1 C255.8 27.0,270.7 39.5,280.2 44.0 C289.8 48.5,298.4 53.4,302.0 55.3" fill="none" stroke="url(#exHrD3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="100.7" cy="37.2" r="2.6" fill="var(--card)" stroke="var(--cyan)" stroke-width="1.8"/>
+            <circle cx="171.4" cy="32.7" r="2.6" fill="var(--card)" stroke="var(--cyan)" stroke-width="1.8"/>
+            <circle cx="244.9" cy="28.1" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <text x="30" y="92" text-anchor="start" class="b-axis">19:32</text>
+            <text x="302" y="92" text-anchor="end" class="b-axis">19:42</text>
+            </svg>
+          </div>
+          <div class="wo-set-list">
+          <div class="wo-set-head"><span>№</span><span>Вес × повт. · время</span><span>Пульс</span></div>
+          <div class="wo-set-row"><span class="wo-set-num">1</span><div class="wo-set-load"><b>12 кг × 12</b><small>19:34 · перерыв 2м 10с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z2">126<small>уд/м</small></span><i class="wo-hr-meter z2"><b style="width:45%"></b></i></div></div>
+          <div class="wo-set-row"><span class="wo-set-num">2</span><div class="wo-set-load"><b>12 кг × 12</b><small>19:36 · пауза 1м 45с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z2">130<small>уд/м</small></span><i class="wo-hr-meter z2"><b style="width:52%"></b></i></div></div>
+          <div class="wo-set-row peak"><span class="wo-set-num">3</span><div class="wo-set-load"><b>12 кг × 12</b><small>19:39 · пауза 1м 55с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">134<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:58%"></b></i></div></div>
+        </div></div>
+      </details>
+      <details class="ex-acc">
+        <summary>
+          <span class="ex-idx">4</span>
+          <div class="ex-body"><b>Французский жим</b><small>4 × 10 · 25 кг · RIR 1</small></div>
+          <div class="ex-tail"><b>1 000 кг</b>4 × 10</div>
+          <span class="ex-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+        </summary>
+        <div class="ex-detail">
+          <div class="wo-ex-times">
+          <div class="wo-ex-stat"><span>Полное</span><b>11м 20с</b></div>
+          <div class="wo-ex-stat work"><span>Работа</span><b>8м 50с</b></div>
+          <div class="wo-ex-stat rest"><span>Паузы</span><b>6м 15с</b><small>ср. 2м 05с</small></div>
+        </div>
+          <div class="wo-ex-chart-box">
+            <svg class="bento-chart-svg" viewBox="0 0 310 96" role="img" aria-label="Пульс и подходы">
+            <defs><linearGradient id="exHrD4" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)"/><stop offset="23.33%" stop-color="var(--lime)"/><stop offset="23.33%" stop-color="var(--cyan)"/><stop offset="55.00%" stop-color="var(--cyan)"/><stop offset="55.00%" stop-color="var(--amber)"/><stop offset="86.67%" stop-color="var(--amber)"/><stop offset="86.67%" stop-color="var(--red)"/><stop offset="100%" stop-color="var(--red)"/></linearGradient><linearGradient id="exHrD4A" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)" stop-opacity="0.04"/><stop offset="23.33%" stop-color="var(--lime)" stop-opacity="0.08"/><stop offset="23.33%" stop-color="var(--cyan)" stop-opacity="0.08"/><stop offset="55.00%" stop-color="var(--cyan)" stop-opacity="0.14"/><stop offset="55.00%" stop-color="var(--amber)" stop-opacity="0.14"/><stop offset="86.67%" stop-color="var(--amber)" stop-opacity="0.20"/><stop offset="86.67%" stop-color="var(--red)" stop-opacity="0.20"/><stop offset="100%" stop-color="var(--red)" stop-opacity="0.22"/></linearGradient></defs>
+            <rect x="65.4" y="10.0" width="21.8" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="76.2" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#1</text>
+            <rect x="133.4" y="10.0" width="21.8" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="144.2" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#2</text>
+            <rect x="204.1" y="10.0" width="21.8" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="215.0" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#3</text>
+            <rect x="250.3" y="10.0" width="21.8" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="261.2" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#4</text>
+            <line x1="30" y1="78.0" x2="302" y2="78.0" class="b-grid"/>
+            <text x="25" y="81.0" text-anchor="end" class="b-axis">100</text>
+            <line x1="30" y1="55.3" x2="302" y2="55.3" class="b-grid"/>
+            <text x="25" y="58.3" text-anchor="end" class="b-axis">120</text>
+            <line x1="30" y1="32.7" x2="302" y2="32.7" class="b-grid"/>
+            <text x="25" y="35.7" text-anchor="end" class="b-axis">140</text>
+            <line x1="30" y1="10.0" x2="302" y2="10.0" class="b-grid"/>
+            <text x="25" y="13.0" text-anchor="end" class="b-axis">160</text>
+            <line x1="30" y1="62.1" x2="302" y2="62.1" stroke="var(--cyan)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="40.6" x2="302" y2="40.6" stroke="var(--amber)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="19.1" x2="302" y2="19.1" stroke="var(--red)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M30.0 64.4 C34.5 62.9,49.0 60.4,57.2 55.3 C65.4 50.2,70.8 34.0,79.0 33.8 C87.1 33.6,98.0 51.2,106.2 54.2 C114.3 57.2,121.1 56.3,127.9 51.9 C134.7 47.6,139.3 28.3,147.0 28.1 C154.7 27.9,165.5 47.4,174.2 50.8 C182.8 54.2,191.4 53.3,198.6 48.5 C205.9 43.8,210.4 22.8,217.7 22.5 C224.9 22.1,234.5 47.6,242.2 46.3 C249.9 44.9,253.9 15.1,263.9 14.5 C273.9 14.0,295.7 38.1,302.0 42.9 L302.0 78.0 L30.0 78.0 Z" fill="url(#exHrD4A)"/>
+            <path d="M30.0 64.4 C34.5 62.9,49.0 60.4,57.2 55.3 C65.4 50.2,70.8 34.0,79.0 33.8 C87.1 33.6,98.0 51.2,106.2 54.2 C114.3 57.2,121.1 56.3,127.9 51.9 C134.7 47.6,139.3 28.3,147.0 28.1 C154.7 27.9,165.5 47.4,174.2 50.8 C182.8 54.2,191.4 53.3,198.6 48.5 C205.9 43.8,210.4 22.8,217.7 22.5 C224.9 22.1,234.5 47.6,242.2 46.3 C249.9 44.9,253.9 15.1,263.9 14.5 C273.9 14.0,295.7 38.1,302.0 42.9" fill="none" stroke="url(#exHrD4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="79.0" cy="33.8" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="147.0" cy="28.1" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="217.7" cy="22.5" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="263.9" cy="14.5" r="2.6" fill="var(--card)" stroke="var(--red)" stroke-width="1.8"/>
+            <text x="30" y="92" text-anchor="start" class="b-axis">19:43</text>
+            <text x="302" y="92" text-anchor="end" class="b-axis">19:56</text>
+            </svg>
+          </div>
+          <div class="wo-set-list">
+          <div class="wo-set-head"><span>№</span><span>Вес × повт. · время</span><span>Пульс</span></div>
+          <div class="wo-set-row"><span class="wo-set-num">1</span><div class="wo-set-load"><b>25 кг × 10</b><small>19:45 · перерыв 2м 30с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">139<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:65%"></b></i></div></div>
+          <div class="wo-set-row"><span class="wo-set-num">2</span><div class="wo-set-load"><b>25 кг × 10</b><small>19:48 · пауза 2м 00с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">144<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:74%"></b></i></div></div>
+          <div class="wo-set-row"><span class="wo-set-num">3</span><div class="wo-set-load"><b>25 кг × 10</b><small>19:51 · пауза 2м 15с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">149<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:82%"></b></i></div></div>
+          <div class="wo-set-row peak"><span class="wo-set-num">4</span><div class="wo-set-load"><b>25 кг × 10</b><small>19:54 · пауза 2м 00с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z4 approx" title="Оценочный пульс">~156<small>уд/м</small></span><i class="wo-hr-meter z4"><b style="width:93%"></b></i></div></div>
+        </div></div>
+      </details>
+      <details class="ex-acc">
+        <summary>
+          <span class="ex-idx">5</span>
+          <div class="ex-body"><b>Трицепс на блоке</b><small>3 × 12 · 30 кг · RIR 2</small></div>
+          <div class="ex-tail"><b>1 080 кг</b>3 × 12</div>
+          <span class="ex-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+        </summary>
+        <div class="ex-detail">
+          <div class="wo-ex-times">
+          <div class="wo-ex-stat"><span>Полное</span><b>8м 30с</b></div>
+          <div class="wo-ex-stat work"><span>Работа</span><b>6м 05с</b></div>
+          <div class="wo-ex-stat rest"><span>Паузы</span><b>3м 55с</b><small>ср. 1м 58с</small></div>
+        </div>
+          <div class="wo-ex-chart-box">
+            <svg class="bento-chart-svg" viewBox="0 0 310 96" role="img" aria-label="Пульс и подходы">
+            <defs><linearGradient id="exHrD5" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)"/><stop offset="23.33%" stop-color="var(--lime)"/><stop offset="23.33%" stop-color="var(--cyan)"/><stop offset="55.00%" stop-color="var(--cyan)"/><stop offset="55.00%" stop-color="var(--amber)"/><stop offset="86.67%" stop-color="var(--amber)"/><stop offset="86.67%" stop-color="var(--red)"/><stop offset="100%" stop-color="var(--red)"/></linearGradient><linearGradient id="exHrD5A" gradientUnits="userSpaceOnUse" x1="0" y1="78.0" x2="0" y2="10.0"><stop offset="0%" stop-color="var(--lime)" stop-opacity="0.04"/><stop offset="23.33%" stop-color="var(--lime)" stop-opacity="0.08"/><stop offset="23.33%" stop-color="var(--cyan)" stop-opacity="0.08"/><stop offset="55.00%" stop-color="var(--cyan)" stop-opacity="0.14"/><stop offset="55.00%" stop-color="var(--amber)" stop-opacity="0.14"/><stop offset="86.67%" stop-color="var(--amber)" stop-opacity="0.20"/><stop offset="86.67%" stop-color="var(--red)" stop-opacity="0.20"/><stop offset="100%" stop-color="var(--red)" stop-opacity="0.22"/></linearGradient></defs>
+            <rect x="84.4" y="10.0" width="24.5" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="96.6" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#1</text>
+            <rect x="157.8" y="10.0" width="24.5" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="170.1" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#2</text>
+            <rect x="231.3" y="10.0" width="24.5" height="68.0" fill="var(--pink)" fill-opacity=".14" rx="2"/>
+            <text x="243.5" y="19.0" text-anchor="middle" class="b-marker-label" fill="var(--pink)">#3</text>
+            <line x1="30" y1="78.0" x2="302" y2="78.0" class="b-grid"/>
+            <text x="25" y="81.0" text-anchor="end" class="b-axis">100</text>
+            <line x1="30" y1="55.3" x2="302" y2="55.3" class="b-grid"/>
+            <text x="25" y="58.3" text-anchor="end" class="b-axis">120</text>
+            <line x1="30" y1="32.7" x2="302" y2="32.7" class="b-grid"/>
+            <text x="25" y="35.7" text-anchor="end" class="b-axis">140</text>
+            <line x1="30" y1="10.0" x2="302" y2="10.0" class="b-grid"/>
+            <text x="25" y="13.0" text-anchor="end" class="b-axis">160</text>
+            <line x1="30" y1="62.1" x2="302" y2="62.1" stroke="var(--cyan)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="40.6" x2="302" y2="40.6" stroke="var(--amber)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="19.1" x2="302" y2="19.1" stroke="var(--red)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M30.0 59.9 C36.8 58.5,59.5 55.9,70.8 51.9 C82.1 48.0,86.7 35.7,98.0 36.1 C109.3 36.4,126.6 55.3,138.8 54.2 C151.0 53.1,158.7 29.8,171.4 29.3 C184.1 28.7,202.7 51.4,215.0 50.8 C227.2 50.2,234.0 26.8,244.9 25.9 C255.8 24.9,270.7 39.5,280.2 45.1 C289.8 50.8,298.4 57.4,302.0 59.9 L302.0 78.0 L30.0 78.0 Z" fill="url(#exHrD5A)"/>
+            <path d="M30.0 59.9 C36.8 58.5,59.5 55.9,70.8 51.9 C82.1 48.0,86.7 35.7,98.0 36.1 C109.3 36.4,126.6 55.3,138.8 54.2 C151.0 53.1,158.7 29.8,171.4 29.3 C184.1 28.7,202.7 51.4,215.0 50.8 C227.2 50.2,234.0 26.8,244.9 25.9 C255.8 24.9,270.7 39.5,280.2 45.1 C289.8 50.8,298.4 57.4,302.0 59.9" fill="none" stroke="url(#exHrD5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="98.0" cy="36.1" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="171.4" cy="29.3" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <circle cx="244.9" cy="25.9" r="2.6" fill="var(--card)" stroke="var(--amber)" stroke-width="1.8"/>
+            <text x="30" y="92" text-anchor="start" class="b-axis">19:57</text>
+            <text x="302" y="92" text-anchor="end" class="b-axis">20:07</text>
+            </svg>
+          </div>
+          <div class="wo-set-list">
+          <div class="wo-set-head"><span>№</span><span>Вес × повт. · время</span><span>Пульс</span></div>
+          <div class="wo-set-row"><span class="wo-set-num">1</span><div class="wo-set-load"><b>30 кг × 12</b><small>19:59 · перерыв 2м 20с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">137<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:62%"></b></i></div></div>
+          <div class="wo-set-row"><span class="wo-set-num">2</span><div class="wo-set-load"><b>30 кг × 12</b><small>20:02 · пауза 1м 55с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">143<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:72%"></b></i></div></div>
+          <div class="wo-set-row peak"><span class="wo-set-num">3</span><div class="wo-set-load"><b>30 кг × 12</b><small>20:04 · пауза 2м 00с</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm z3">146<small>уд/м</small></span><i class="wo-hr-meter z3"><b style="width:77%"></b></i></div></div>
+        </div></div>
+      </details>
+    </div>
+  </article>
+  <div class="stack">
+    <article class="card" data-dc-id="wo-hr-card">
+      <div class="card-head"><div><div class="card-title">Пульс за тренировку</div><div class="card-sub">Шкала 60–180 уд/мин · зоны ЧСС и упражнения</div></div><span class="badge pink">62 мин</span></div>
+      <svg class="bento-chart-svg" viewBox="0 0 520 168" role="img" aria-label="Пульс за тренировку">
+        <defs>
+          <linearGradient id="woHrZ1440" gradientUnits="userSpaceOnUse" x1="0" y1="146.0" x2="0" y2="12.0"><stop offset="0%" stop-color="var(--lime)"/><stop offset="45.00%" stop-color="var(--lime)"/><stop offset="45.00%" stop-color="var(--cyan)"/><stop offset="60.83%" stop-color="var(--cyan)"/><stop offset="60.83%" stop-color="var(--amber)"/><stop offset="76.67%" stop-color="var(--amber)"/><stop offset="76.67%" stop-color="var(--red)"/><stop offset="92.50%" stop-color="var(--red)"/><stop offset="92.50%" stop-color="var(--purple)"/><stop offset="100%" stop-color="var(--purple)"/></linearGradient>
+          <linearGradient id="woHrZ1440Area" gradientUnits="userSpaceOnUse" x1="0" y1="146.0" x2="0" y2="12.0"><stop offset="0%" stop-color="var(--lime)" stop-opacity="0.05"/><stop offset="45.00%" stop-color="var(--lime)" stop-opacity="0.14"/><stop offset="45.00%" stop-color="var(--cyan)" stop-opacity="0.14"/><stop offset="60.83%" stop-color="var(--cyan)" stop-opacity="0.17"/><stop offset="60.83%" stop-color="var(--amber)" stop-opacity="0.17"/><stop offset="76.67%" stop-color="var(--amber)" stop-opacity="0.20"/><stop offset="76.67%" stop-color="var(--red)" stop-opacity="0.20"/><stop offset="92.50%" stop-color="var(--red)" stop-opacity="0.24"/><stop offset="92.50%" stop-color="var(--purple)" stop-opacity="0.24"/><stop offset="100%" stop-color="var(--purple)" stop-opacity="0.25"/></linearGradient>
+        </defs>
+        <g aria-label="Интервалы упражнений">
+          <rect x="47.4" y="12" width="92.5" height="134" fill="var(--pink)" fill-opacity=".07" rx="2"/>
+          <rect x="47.4" y="12" width="92.5" height="2.4" fill="var(--pink)" fill-opacity=".75" rx="1"/>
+          <rect x="85.2" y="17" width="17" height="13" rx="3" fill="var(--card)" stroke="var(--pink)" stroke-opacity=".55" stroke-width=".9"/>
+          <text x="93.7" y="26.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="var(--mono)" fill="var(--pink)">1</text>
+          <rect x="147.6" y="12" width="84.8" height="134" fill="var(--pink)" fill-opacity=".05" rx="2"/>
+          <rect x="147.6" y="12" width="84.8" height="2.4" fill="var(--pink)" fill-opacity=".75" rx="1"/>
+          <rect x="181.5" y="17" width="17" height="13" rx="3" fill="var(--card)" stroke="var(--pink)" stroke-opacity=".55" stroke-width=".9"/>
+          <text x="190.0" y="26.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="var(--mono)" fill="var(--pink)">2</text>
+          <rect x="240.2" y="12" width="77.1" height="134" fill="var(--pink)" fill-opacity=".07" rx="2"/>
+          <rect x="240.2" y="12" width="77.1" height="2.4" fill="var(--pink)" fill-opacity=".75" rx="1"/>
+          <rect x="270.2" y="17" width="17" height="13" rx="3" fill="var(--card)" stroke="var(--pink)" stroke-opacity=".55" stroke-width=".9"/>
+          <text x="278.7" y="26.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="var(--mono)" fill="var(--pink)">3</text>
+          <rect x="325.0" y="12" width="100.2" height="134" fill="var(--pink)" fill-opacity=".05" rx="2"/>
+          <rect x="325.0" y="12" width="100.2" height="2.4" fill="var(--pink)" fill-opacity=".75" rx="1"/>
+          <rect x="366.6" y="17" width="17" height="13" rx="3" fill="var(--card)" stroke="var(--pink)" stroke-opacity=".55" stroke-width=".9"/>
+          <text x="375.1" y="26.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="var(--mono)" fill="var(--pink)">4</text>
+          <rect x="432.9" y="12" width="77.1" height="134" fill="var(--pink)" fill-opacity=".07" rx="2"/>
+          <rect x="432.9" y="12" width="77.1" height="2.4" fill="var(--pink)" fill-opacity=".75" rx="1"/>
+          <rect x="463.0" y="17" width="17" height="13" rx="3" fill="var(--card)" stroke="var(--pink)" stroke-opacity=".55" stroke-width=".9"/>
+          <text x="471.5" y="26.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="var(--mono)" fill="var(--pink)">5</text>
+        </g>
+        <rect x="32" y="43.3" width="478" height="42.4" fill="var(--cyan)" fill-opacity=".06" rx="2"/>
+        <text x="507" y="53.3" text-anchor="end" class="b-marker-label" fill="var(--cyan)">Z2–Z3</text>
+        <line x1="32" y1="146.0" x2="510" y2="146.0" class="b-grid"/>
+        <text x="26" y="149.0" text-anchor="end" class="b-axis">60</text>
+        <line x1="32" y1="112.5" x2="510" y2="112.5" class="b-grid"/>
+        <text x="26" y="115.5" text-anchor="end" class="b-axis">90</text>
+        <line x1="32" y1="79.0" x2="510" y2="79.0" class="b-grid"/>
+        <text x="26" y="82.0" text-anchor="end" class="b-axis">120</text>
+        <line x1="32" y1="45.5" x2="510" y2="45.5" class="b-grid"/>
+        <text x="26" y="48.5" text-anchor="end" class="b-axis">150</text>
+        <line x1="32" y1="12.0" x2="510" y2="12.0" class="b-grid"/>
+        <text x="26" y="15.0" text-anchor="end" class="b-axis">180</text>
+        <line x1="32" y1="85.7" x2="510" y2="85.7" stroke="var(--cyan)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="32" y1="64.5" x2="510" y2="64.5" stroke="var(--amber)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="32" y1="43.3" x2="510" y2="43.3" stroke="var(--red)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="32" y1="22.0" x2="510" y2="22.0" stroke="var(--purple)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 4"/>
+        <path d="M32.0 117.0 C37.1 114.0,52.6 105.1,62.8 99.1 C73.1 93.1,83.4 86.8,93.7 81.2 C104.0 75.6,114.2 66.3,124.5 65.6 C134.8 64.9,145.1 79.0,155.4 76.8 C165.6 74.5,175.9 57.8,186.2 52.2 C196.5 46.6,206.8 39.9,217.0 43.3 C227.3 46.6,237.6 69.7,247.9 72.3 C258.2 74.9,268.4 64.9,278.7 58.9 C289.0 52.9,300.6 41.0,309.5 36.6 C318.5 32.1,323.7 29.9,332.7 32.1 C341.7 34.3,353.2 44.4,363.5 50.0 C373.8 55.5,384.1 60.0,394.4 65.6 C404.6 71.2,414.9 82.7,425.2 83.5 C435.5 84.2,445.8 69.3,456.0 70.1 C466.3 70.8,477.9 82.0,486.9 87.9 C495.9 93.9,506.1 102.8,510.0 105.8 L510.0 146.0 L32.0 146.0 Z" fill="url(#woHrZ1440Area)"/>
+        <path d="M32.0 117.0 C37.1 114.0,52.6 105.1,62.8 99.1 C73.1 93.1,83.4 86.8,93.7 81.2 C104.0 75.6,114.2 66.3,124.5 65.6 C134.8 64.9,145.1 79.0,155.4 76.8 C165.6 74.5,175.9 57.8,186.2 52.2 C196.5 46.6,206.8 39.9,217.0 43.3 C227.3 46.6,237.6 69.7,247.9 72.3 C258.2 74.9,268.4 64.9,278.7 58.9 C289.0 52.9,300.6 41.0,309.5 36.6 C318.5 32.1,323.7 29.9,332.7 32.1 C341.7 34.3,353.2 44.4,363.5 50.0 C373.8 55.5,384.1 60.0,394.4 65.6 C404.6 71.2,414.9 82.7,425.2 83.5 C435.5 84.2,445.8 69.3,456.0 70.1 C466.3 70.8,477.9 82.0,486.9 87.9 C495.9 93.9,506.1 102.8,510.0 105.8" fill="none" stroke="url(#woHrZ1440)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="32" y1="70.1" x2="510" y2="70.1" class="b-avg"/>
+        <text x="35" y="66.1" text-anchor="start" class="b-avg-label">ср. 128</text>
+        <circle cx="332.7" cy="32.1" r="3.4" fill="var(--card)" stroke="var(--red)" stroke-width="2"/>
+        <line x1="32.0" y1="146" x2="32.0" y2="150" class="b-tick"/>
+        <text x="32.0" y="164" text-anchor="middle" class="b-axis">0′</text>
+        <line x1="147.6" y1="146" x2="147.6" y2="150" class="b-tick"/>
+        <text x="147.6" y="164" text-anchor="middle" class="b-axis">15′</text>
+        <line x1="263.3" y1="146" x2="263.3" y2="150" class="b-tick"/>
+        <text x="263.3" y="164" text-anchor="middle" class="b-axis">30′</text>
+        <line x1="378.9" y1="146" x2="378.9" y2="150" class="b-tick"/>
+        <text x="378.9" y="164" text-anchor="middle" class="b-axis">45′</text>
+        <line x1="510.0" y1="146" x2="510.0" y2="150" class="b-tick"/>
+        <text x="510.0" y="164" text-anchor="middle" class="b-axis">62′</text>
+      </svg>
+      <div class="wo-hr-ex-legend" aria-label="Упражнения на графике">
+        <span class="wo-hr-ex-item"><i>1</i>Жим лёжа <small>19:07</small></span>
+        <span class="wo-hr-ex-item"><i>2</i>Жим гантелей <small>19:20</small></span>
+        <span class="wo-hr-ex-item"><i>3</i>Разводка <small>19:32</small></span>
+        <span class="wo-hr-ex-item"><i>4</i>Французский жим <small>19:43</small></span>
+        <span class="wo-hr-ex-item"><i>5</i>Трицепс на блоке <small>19:57</small></span>
+      </div>
+      <div class="chart-stats">
+        <div class="chart-stat"><span>Средний</span><b>128<small>уд/мин</small></b></div>
+        <div class="chart-stat"><span>Пик</span><b>162<small>уд/мин</small></b></div>
+        <div class="chart-stat"><span>В Z2–Z3</span><b>53<small>мин · 86%</small></b></div>
+      </div>
+    </article>
+    <article class="card" data-dc-id="wo-zones-card">
+      <div class="card-head"><div><div class="card-title">Пульсовые зоны</div><div class="card-sub">Время по зонам</div></div><span class="badge lime">TRIMP 74</span></div>
+      <div class="phase-bar" style="height:10px"><span style="width:28%;background:var(--lime)"></span><span style="width:38%;background:var(--cyan)"></span><span style="width:24%;background:var(--amber)"></span><span style="width:10%;background:var(--red)"></span></div>
+      <div class="phase-legend"><span><i style="background:var(--lime)"></i>Разминка 17м</span><span><i style="background:var(--cyan)"></i>Жиросжиг. 24м</span><span><i style="background:var(--amber)"></i>Аэробная 15м</span><span><i style="background:var(--red)"></i>Анаэробная 6м</span></div>
+    </article>
+  </div>
+</div>
+<div class="grid cols-2">
+  <article class="card" data-dc-id="wo-progress-card">
+    <div class="card-head"><div><div class="card-title">Сравнение с прошлой тренировкой</div><div class="card-sub">Силовая: грудь и трицепс · 11 декабря</div></div><span class="badge good">+4% объёма</span></div>
+    <div class="mini-grid">
+      <div class="mini-stat"><span>Объём</span><b>8 450 кг <span class="dot-good">+320</span></b></div>
+      <div class="mini-stat"><span>Повторы</span><b>152 <span class="dot-good">+8</span></b></div>
+      <div class="mini-stat"><span>Ср. пульс</span><b>128 <span class="dot-good">−3</span></b></div>
+      <div class="mini-stat"><span>TRIMP</span><b>74 <span class="dot-warn">+5</span></b></div>
+    </div>
+  </article>
+  <article class="card" data-dc-id="wo-notes-card">
+    <div class="card-head"><div><div class="card-title">Восстановление после сессии</div><div class="card-sub">Оценка усталости мышц</div></div><span class="badge warn dot">завтра 18:00</span></div>
+    <div class="hint-list">
+      <div class="hint-row"><div class="hint-ico amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c3-3 6-1 8 1l4 1c2 .5 3 2 3 4 0 3-3 5-7 5-3 0-5-1-7-3-1.5-1.5-2-5-1-8Z"/><path d="M8 8c1-1 3-1 4 0"/></svg></div><div class="hint-body"><b>Грудь и трицепс получили основную нагрузку</b><p>Ожидаемое восстановление через 24–30 ч. Завтра лучше выбрать ноги или лёгкое кардио Z2.</p></div></div>
+      <div class="hint-row"><div class="hint-ico cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></div><div class="hint-body"><b>Сон после тренировки 7 ч 05 м</b><p>Долг сна −52 мин. Добавьте +25–30 мин ко сну сегодня.</p></div></div>
+    </div>
+  </article>
+</div>
+</main></div>
 </body>
 </html>
