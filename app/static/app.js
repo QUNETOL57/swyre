@@ -205,6 +205,7 @@ async function loadStatistics(force=false){
       const periodLabels={day:'за день',week:'за неделю',month:'за месяц',year:'за год',all:'за всё время'};
       const periodTxt=periodLabels[period]||periodLabels.year;
       $('#rangeCaption').textContent=first&&last?`${first} — ${last} · ${periodTxt}`:'Загрузите архив данных, чтобы увидеть аналитику';
+      updateStatsFilterUI();
       if(state.view==='statistics')renderAnalytics();
     }catch(err){notice(err.message||'Не удалось загрузить статистику',true)}
     finally{state.statsPromise=null;state.statsPromisePeriod=null;setViewLoading('statistics',false)}
