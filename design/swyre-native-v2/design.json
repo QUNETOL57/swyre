@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "title": "SWYRE v2 — Единая концепция (Native App)",
+  "kind": "prototype",
+  "description": "Прототип единой концепции B (Native App / iOS-style) для SWYRE: единый topbar, единый page-head, 3 радиуса (6/8/12px), единый KPI и Badge, упрощённые Настройки (3 группы вместо 6), синхронная работа на 360px, 390px и 1440px. Код приложения и design/ogd-pages не изменены.",
+  "artboards": [
+    {
+      "id": "system-tokens",
+      "title": "Токены и единые компоненты",
+      "file": "system-tokens.html",
+      "width": 1440,
+      "height": 980,
+      "group": "Система",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "dash-390",
+      "title": "Обзор — 390px",
+      "file": "dash-390.html",
+      "width": 390,
+      "height": 844,
+      "group": "Телефон 390px",
+      "x": 0,
+      "y": 1120
+    },
+    {
+      "id": "recovery-390",
+      "title": "Состояние — 390px",
+      "file": "recovery-390.html",
+      "width": 390,
+      "height": 844,
+      "group": "Телефон 390px",
+      "x": 450,
+      "y": 1120
+    },
+    {
+      "id": "workouts-390",
+      "title": "Тренировки — 390px",
+      "file": "workouts-390.html",
+      "width": 390,
+      "height": 844,
+      "group": "Телефон 390px",
+      "x": 900,
+      "y": 1120
+    },
+    {
+      "id": "workout-390",
+      "title": "Тренировка (вложен.) — 390px",
+      "file": "workout-390.html",
+      "width": 390,
+      "height": 844,
+      "group": "Телефон 390px",
+      "x": 1350,
+      "y": 1120
+    },
+    {
+      "id": "stats-390",
+      "title": "Статистика — 390px",
+      "file": "stats-390.html",
+      "width": 390,
+      "height": 844,
+      "group": "Телефон 390px",
+      "x": 1800,
+      "y": 1120
+    },
+    {
+      "id": "settings-390",
+      "title": "Настройки — 390px",
+      "file": "settings-390.html",
+      "width": 390,
+      "height": 844,
+      "group": "Телефон 390px",
+      "x": 2250,
+      "y": 1120
+    },
+    {
+      "id": "settings-profile-390",
+      "title": "Профиль (вложен.) — 390px",
+      "file": "settings-profile-390.html",
+      "width": 390,
+      "height": 844,
+      "group": "Телефон 390px",
+      "x": 2700,
+      "y": 1120
+    },
+    {
+      "id": "dash-360",
+      "title": "Обзор компакт — 360px",
+      "file": "dash-360.html",
+      "width": 360,
+      "height": 760,
+      "group": "Телефон 360px",
+      "x": 3180,
+      "y": 1120
+    },
+    {
+      "id": "dash-1440",
+      "title": "Обзор — 1440px",
+      "file": "dash-1440.html",
+      "width": 1440,
+      "height": 960,
+      "group": "Десктоп 1440px",
+      "x": 0,
+      "y": 2120
+    },
+    {
+      "id": "recovery-1440",
+      "title": "Состояние — 1440px",
+      "file": "recovery-1440.html",
+      "width": 1440,
+      "height": 960,
+      "group": "Десктоп 1440px",
+      "x": 1520,
+      "y": 2120
+    },
+    {
+      "id": "workouts-1440",
+      "title": "Тренировки — 1440px",
+      "file": "workouts-1440.html",
+      "width": 1440,
+      "height": 960,
+      "group": "Десктоп 1440px",
+      "x": 3040,
+      "y": 2120
+    },
+    {
+      "id": "workout-1440",
+      "title": "Тренировка — 1440px",
+      "file": "workout-1440.html",
+      "width": 1440,
+      "height": 900,
+      "group": "Десктоп 1440px",
+      "x": 0,
+      "y": 3180
+    },
+    {
+      "id": "stats-1440",
+      "title": "Статистика — 1440px",
+      "file": "stats-1440.html",
+      "width": 1440,
+      "height": 960,
+      "group": "Десктоп 1440px",
+      "x": 1520,
+      "y": 3180
+    },
+    {
+      "id": "settings-1440",
+      "title": "Настройки — 1440px",
+      "file": "settings-1440.html",
+      "width": 1440,
+      "height": 900,
+      "group": "Десктоп 1440px",
+      "x": 3040,
+      "y": 3180
+    }
+  ]
+}
