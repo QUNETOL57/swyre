@@ -1239,9 +1239,19 @@ body.mobile #app .stats-desktop-extra .grid.cols-2 { grid-template-columns: 1fr;
 body.mobile #app #statsOverview { gap: 12px; }
 #app .segmented.mode-switch { width: 100%; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; }
 #app .segmented.mode-switch button { text-align: center; height: 32px; padding: 0 10px; border-radius: var(--r-xs); font-size: 12px; font-weight: 650; }
-#app .stats-mobile-controls { display: grid; gap: 8px; }
-#app .stats-mobile-controls .segmented { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); width: 100%; padding: 3px; }
-#app .stats-mobile-controls .segmented button { text-align: center; height: 32px; padding: 0 6px; font-size: 12px; font-weight: 600; }
+#app .stats-filter-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+#app #statsFilterPanel .filter-group { min-width: 0; }
+#app #statsFilterPanel .filter-grow { flex: 1 1 280px; }
+#app #statsFilterPanel .segmented { display: grid; padding: 3px; width: 100%; }
+#app #statsFilterPanel #periods { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#app #statsFilterPanel .segmented button { text-align: center; height: 32px; padding: 0 8px; border-radius: var(--r-xs); font-size: 12px; font-weight: 600; white-space: nowrap; }
+#app #statsFilterPanel .day-nav { width: 100%; display: flex; }
+#app #statsFilterPanel .day-date { flex: 1; justify-content: center; }
+@media (max-width: 600px) {
+  #app .stats-filter-row { flex-direction: column; align-items: stretch; }
+  #app #statsFilterPanel .filter-grow { flex: 1 1 auto; }
+  #app #statsFilterPanel .segmented button { font-size: 11px; padding: 0 4px; }
+}
 #app .week-strip { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 6px; }
 #app .week-day { display: grid; place-items: center; gap: 2px; padding: 6px 0; border-radius: var(--r-sm); font-variant-numeric: tabular-nums; color: var(--muted); background: none; border: 0; }
 #app .week-day span { font-size: 9.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
@@ -1544,7 +1554,6 @@ body.mobile #app .settings-detail .goals-fields{grid-template-columns:1fr}
 body.mobile #app .settings-head .page-actions{display:none}
 body.mobile #app .settings-head .eyebrow{display:none}
 body.mobile #app .stats-head.mob-hidden{display:none!important}
-@media(min-width:961px){#app #statsDay{display:none!important}}
 
 body.mobile #mobileTopbar .brand{display:inline-flex!important;align-items:center;padding:0}
 #app .dash-kpis .kpi:last-child{grid-column:auto!important}

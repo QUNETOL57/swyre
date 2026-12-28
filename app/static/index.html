@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/swyre-icon.svg?v=153">
   <link rel="stylesheet" href="/styles.css?v=153">
   <link rel="stylesheet" href="/extras.css?v=157">
-  <link rel="stylesheet" href="/v2.css?v=23">
+  <link rel="stylesheet" href="/v2.css?v=24">
 </head>
 <body>
 <main id="auth" class="auth-wrap" hidden>
@@ -214,25 +214,40 @@
       </section>
 
       <section class="view" id="view-statistics" hidden>
-        <div class="page-head stats-head" data-dc-id="page-head">
+        <div class="page-head wo-page-head stats-head" data-dc-id="page-head">
           <div class="page-head-left">
             <div class="eyebrow">Ваше здоровье</div>
             <h1 class="page-title">Статистика</h1>
             <div class="page-sub" id="rangeCaption">—</div>
           </div>
-          <div class="page-actions">
-            <div class="segmented mode-switch mob-only" data-dc-id="stats-mode">
-              <button type="button" class="active" data-stats-mode="overview">Общая</button>
-              <button type="button" data-stats-mode="day">По дням</button>
-            </div>
-            <div class="segmented desk-only" id="periods" data-dc-id="period-segmented">
-              <button data-period="day">День</button><button data-period="week">Неделя</button><button data-period="month">Месяц</button><button data-period="year">Год</button><button data-period="all" class="active">Всё время</button>
-            </div>
+          <div class="page-actions wo-page-actions">
+            <button class="btn btn-icon filter-icon-btn" id="statsFilterToggle" type="button" aria-label="Фильтры" title="Фильтры" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="btn-dot" id="statsFilterDot" hidden></span></button>
           </div>
         </div>
-        <div class="stats-mobile-controls mob-only">
-          <div class="segmented" id="periodsMobile">
-            <button data-period="week">Неделя</button><button data-period="month">Месяц</button><button data-period="year">Год</button><button data-period="all" class="active">Всё</button>
+        <div class="filter-panel" id="statsFilterPanel" data-dc-id="filter-panel" hidden>
+          <div class="filter-row stats-filter-row">
+            <div class="filter-group">
+              <span class="filter-label">Режим</span>
+              <div class="segmented mode-switch" data-dc-id="stats-mode">
+                <button type="button" class="active" data-stats-mode="overview">Общая</button>
+                <button type="button" data-stats-mode="day">По дням</button>
+              </div>
+            </div>
+            <div class="filter-group filter-grow" id="statsPeriodGroup">
+              <span class="filter-label">Период</span>
+              <div class="segmented" id="periods" data-dc-id="period-segmented">
+                <button data-period="day">День</button><button data-period="week">Неделя</button><button data-period="month">Месяц</button><button data-period="year">Год</button><button data-period="all" class="active">Всё</button>
+              </div>
+            </div>
+            <div class="filter-group filter-grow" id="statsDayNavGroup" hidden>
+              <span class="filter-label">Дата</span>
+              <div class="day-nav" data-dc-id="day-nav">
+                <button class="btn day-arrow" id="sdPrev" type="button" aria-label="Предыдущий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                <span class="day-date" id="sdDate">—</span>
+                <button class="btn day-arrow" id="sdNext" type="button" aria-label="Следующий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+                <button class="btn today-btn" id="sdToday" type="button">Сегодня</button>
+              </div>
+            </div>
           </div>
         </div>
         <div id="statsOverview">
@@ -275,20 +290,6 @@
           </div>
         </div>
         <div id="statsDay" hidden>
-          <div class="page-head compact-bar stats-day-head mob-only">
-            <div class="segmented mode-switch" data-dc-id="stats-mode">
-              <button type="button" data-stats-mode="overview">Общая</button>
-              <button type="button" class="active" data-stats-mode="day">По дням</button>
-            </div>
-            <div class="page-actions">
-              <div class="day-nav">
-                <button class="btn day-arrow" id="sdPrev" type="button" aria-label="Предыдущий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-                <span class="day-date" id="sdDate">—</span>
-                <button class="btn day-arrow" id="sdNext" type="button" aria-label="Следующий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-                <button class="btn today-btn" id="sdToday" type="button">Сегодня</button>
-              </div>
-            </div>
-          </div>
           <div class="week-strip" id="sdWeekStrip" aria-label="Дни недели"></div>
           <div class="day-head-meta"><b id="sdDateLong">—</b><span>Mi Fitness + Open Gym</span></div>
           <article class="card" id="sdReadiness"></article>
@@ -481,6 +482,6 @@
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
   <script src="/body-geometry.js?v=149" defer></script>
-  <script src="/app.js?v=169" defer></script>
+  <script src="/app.js?v=170" defer></script>
 </body>
 </html>
