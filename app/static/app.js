@@ -2444,11 +2444,13 @@ function renderWorkoutPage(w){
   w._gymExStats=exStats;
 
   // HR legend (exercises on chart)
+  const EX_COLORS=['#f74f9e','#00ceb3','#fe9a00','#b48cff','#9be700','#60a5fa','#fb414a','#ff8c3b'];
+  const exColor=i=>EX_COLORS[i%EX_COLORS.length];
   let hrLegend='';
   if(exStats.length){
     const items=[];
     const tsList=[];
-    exStats.forEach((ex,i)=>{const ts=(ex.setRows||[]).map(r=>r.startSec||r.atSec).filter(Boolean);if(ts.length){const t0=Math.min(...ts);tsList.push(t0);items.push(`<span class="wo-hr-ex-item"><i>${i+1}</i>${esc(ex.name)} <small>${timeFmt(t0)}</small></span>`)}});
+    exStats.forEach((ex,i)=>{const c=exColor(i);const ts=(ex.setRows||[]).map(r=>r.startSec||r.atSec).filter(Boolean);if(ts.length){const t0=Math.min(...ts);tsList.push(t0);items.push(`<span class="wo-hr-ex-item"><i style="color:${c};border-color:${c}66;background:var(--card-inner)">${i+1}</i>${esc(ex.name)} <small>${timeFmt(t0)}</small></span>`)}});
     if(items.length)hrLegend=`<div class="wo-hr-ex-legend" aria-label="Упражнения на графике">${items.join('')}</div>`;
   }
   let zonesBar='',zonesLegend='';
@@ -2486,9 +2488,10 @@ function renderWorkoutPage(w){
         return `<div class="wo-set-row${hr&&hr.bpm===maxBpm&&maxBpm>0?' peak':''}"><span class="wo-set-num">${idx+1}</span><div class="wo-set-load"><b>${s.w!=null?`${bentoNum(Number(s.w),Number(s.w)%1?1:0)} кг`:''}${s.w!=null&&s.r!=null?' × ':''}${s.r!=null?s.r:''}</b><small>${esc(timeBits.join(' · '))}</small></div><div class="wo-set-hr-col"><span class="wo-set-bpm ${zc}">${bpmTxt}</span><i class="wo-hr-meter ${zc}"><b style="width:${bw}%"></b></i>${restVal?`<span class="wo-set-rest">отдых ${restVal}</span>`:''}</div></div>`;
       }).join('')}</div>`:'';
       const fullSec=e.fullSec||0,workSec=e.execSec||e.setsDurSec||0,restSec=e.intraGapSum||0,restAvg=e.intraGapAvg||0;
-      return `<details class="ex-acc"${exIdx===0?' open':''}>
+      const ec=exColor(exIdx);
+      return `<details class="ex-acc">
         <summary>
-          <span class="ex-idx">${exIdx+1}</span>
+          <span class="ex-idx" style="color:${ec};border-color:${ec}66;background:var(--card-inner)">${exIdx+1}</span>
           <div class="ex-body"><b>${esc(e.name)}</b><small>${esc(meta)}</small></div>
           <div class="ex-tail"><b>${fmt(Math.round(e.vol))} кг</b></div>
           <span class="ex-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
