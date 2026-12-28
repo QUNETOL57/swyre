@@ -2438,7 +2438,7 @@ function renderWorkoutPage(w){
 
   const miParts=(w.mi_workouts||[]).length>1?w.mi_workouts.map(m=>`${SPORT_EXACT[m.name]||SPORT_EXACT[m.kind]||m.name} (${duration(m.duration_s)}${m.calories!=null?`, ${Math.round(m.calories)} ккал`:''})`).join(' + '):'';
   const mergeNote=w.merged?(miParts?`Open Gym — основная запись, объединено ${w.mi_workouts.length} зап. Mi Fitness: ${miParts}.`:`Open Gym — основная запись, данные Mi Fitness добавлены. Окно объединения: ±${w.merge_window_minutes??60} мин.`):w.gym?'Тренировка из Open Gym.':'';
-  const badges=[`<span class="badge lime">${isGym?'Open Gym':'Mi Fitness'}</span>`,w.merged?'<span class="badge orange">Mi Fitness</span>':'',`<span class="badge pink">${esc(sportLabel(w))}</span>`].filter(Boolean).join('');
+  const badges=[isGym?'<span class="badge lime">Open Gym</span>':'<span class="badge orange">Mi Fitness</span>',w.merged?'<span class="badge orange">Mi Fitness</span>':''].filter(Boolean).join('');
 
   const gymTiming=w.gym?enrichGymSets(exStats,gym,hrPts,series.steps||[]):{ordered:[],avgGapSec:null,timedCount:0};
   w._gymExStats=exStats;
@@ -2546,19 +2546,19 @@ function renderWorkoutPage(w){
   if(rawRows)extra.push(`<article class="card wo-desk-extra"><div class="card-head"><div><div class="card-title">Дополнительные показатели</div><div class="card-sub">Данные, зафиксированные устройством</div></div></div><div class="wo-raw-grid">${rawRows}</div></article>`);
 
   page.innerHTML=`<div class="wo-page">
-    <div class="page-head compact" data-dc-id="page-head">
+    <div class="page-head compact wo-detail-head" data-dc-id="page-head">
       <div class="page-head-left">
         <button class="crumb-back desk-only" type="button" id="woBackBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>История тренировок</button>
         <div class="eyebrow">${esc(eyebrow)}</div>
         <h1 class="page-title">${esc(workoutTitle(w))}</h1>
         <div class="page-sub">${mins} мин · ${kcal} ккал · ${timeFmt(w.start_ts)}</div>
       </div>
-      <div class="page-actions">${badges}</div>
+      <div class="page-actions wo-detail-badges">${badges}</div>
     </div>
     ${mergeNote?`<div class="card-sub">${esc(mergeNote)}</div>`:''}
     <div class="grid cols-4 wo-kpis">${kpiCards.map(k=>`<div class="kpi"><div class="kpi-top"><span>${esc(k.t)}</span></div><div class="kpi-val">${k.v}${k.u?`<small>${k.u}</small>`:''}</div><div class="kpi-foot"><span class="muted">${esc(k.f||'')}</span></div></div>`).join('')}</div>
     <article class="card" data-dc-id="wo-hr-card">
-      <div class="card-head"><div><div class="card-title">Пульс за тренировку</div><div class="card-sub">Шкала 60–180 уд/мин · зоны ЧСС и упражнения</div></div><span class="badge pink">${mins} мин</span></div>
+      <div class="card-head"><div><div class="card-title">Пульс за тренировку</div><div class="card-sub">Шкала 60–180 уд/мин · зоны ЧСС и упражнения</div></div></div>
       ${(hrPts.length||w.avg_hr)?`<div id="woHrChart" class="bento-chart-host"></div>`:'<div class="empty">Нет данных пульса за период этой тренировки</div>'}
       ${hrLegend}
       ${zonesBar}${zonesLegend}

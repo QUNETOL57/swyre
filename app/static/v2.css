@@ -1592,6 +1592,8 @@ body.mobile #app #view-workout .page-title{font-size:22px}
 
 body.mobile #app #view-workout .page-head.compact{flex-direction:column;align-items:stretch;gap:8px}
 body.mobile #app #view-workout .page-actions{width:100%;justify-content:flex-start}
+#app .wo-detail-head, body.mobile #app .wo-detail-head { flex-direction: row !important; align-items: flex-start !important; justify-content: space-between; gap: 12px; }
+#app .wo-detail-badges, body.mobile #app #view-workout .wo-detail-badges { width: auto !important; flex: none; justify-content: flex-end; gap: 6px; padding-top: 2px; }
 body.mobile #app .kpi-top{font-size:10.5px}
 body.mobile #app .kpi-top>.badge,body.mobile #app .kpi-top>.rec-kpi-tools>.badge{font-size:10.5px;padding:3px 8px}
 
