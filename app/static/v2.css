@@ -1505,7 +1505,7 @@ body.mobile #app .settings-head .eyebrow{display:none}
 body.mobile #app .stats-head.mob-hidden{display:none!important}
 @media(min-width:961px){#app #statsDay{display:none!important}}
 
-body.mobile #mobileTopbar .brand{display:inline-flex!important;align-items:center}
+body.mobile #mobileTopbar .brand{display:inline-flex!important;align-items:center;padding:0}
 #app .dash-kpis .kpi:last-child{grid-column:auto!important}
 #app .settings-hub .list-row .row-tail{max-width:52%;overflow:hidden}
 #app .settings-hub .list-row .row-tail>*{flex:none}
