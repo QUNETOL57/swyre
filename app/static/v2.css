@@ -1259,8 +1259,9 @@ body.mobile #app #statsOverview { gap: 12px; }
 #app .week-day.active { background: var(--accent); color: #000; }
 #app .week-day.active b { color: #000; }
 #app .week-day.future { opacity: .4; }
-#app .day-head-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
-#app .day-head-meta b { color: var(--fg); font-weight: 650; }
+#app #statsDay { display: grid; gap: 12px; align-content: start; min-width: 0; }
+#app .day-head-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 2px 2px; font-size: 11.5px; color: var(--muted); }
+#app .day-head-meta b { font-size: 12.5px; font-weight: 400; color: var(--muted); letter-spacing: normal; }
 
 /* workouts */
 #app .wo-page-head { flex-direction: row !important; align-items: flex-end !important; justify-content: space-between; }
