@@ -2444,8 +2444,6 @@ function renderWorkoutPage(w){
   w._gymExStats=exStats;
 
   // HR legend (exercises on chart)
-  const EX_COLORS=['#f74f9e','#00ceb3','#fe9a00','#b48cff','#9be700','#60a5fa','#fb414a','#ff8c3b'];
-  const exColor=i=>EX_COLORS[i%EX_COLORS.length];
   let hrLegend='';
   if(exStats.length){
     const items=[];
@@ -2691,18 +2689,21 @@ function renderWorkoutSwimChart(w){
     return true;
   });
 }
+const EX_COLORS=['#f74f9e','#00ceb3','#fe9a00','#b48cff','#9be700','#60a5fa','#fb414a','#ff8c3b'];
+const exColor=i=>EX_COLORS[i%EX_COLORS.length];
 function workoutHrMarkers(w,pts){
   const markers=[],bands=[];
   const cat=sportCat(w);
   const exStats=w._gymExStats||[];
   if(exStats.length){
-    exStats.forEach(ex=>{
+    exStats.forEach((ex,exIdx)=>{
       const rows=(ex.setRows||[]).filter(r=>r.atSec);
       if(!rows.length)return;
+      const c=exColor(exIdx);
       const e0=Math.min(...rows.map(r=>r.startSec)),e1=Math.max(...rows.map(r=>r.endSec));
-      bands.push({x0:e0,x1:Math.max(e0+30,e1),color:'rgba(247,79,158,0.06)',kind:ex.name});
+      bands.push({x0:e0,x1:Math.max(e0+30,e1),color:c+'14',kind:ex.name});
       rows.forEach((r,idx)=>{
-        markers.push({x0:r.startSec,x1:Math.max(r.startSec+25,r.endSec),color:cssColor('--pink'),kind:`Подход #${idx+1} · ${ex.name}`});
+        markers.push({x0:r.startSec,x1:Math.max(r.startSec+25,r.endSec),color:c,kind:`Подход #${idx+1} · ${ex.name}`});
       });
     });
     return{markers,bands};
