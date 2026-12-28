@@ -1594,13 +1594,28 @@ async function renderStatsDay(load=true){
   const recNow=state.recDayCache[date],r=recNow?.readiness||null;
   const rd=$('#sdReadiness');
   if(rd){
-    if(!day){rd.innerHTML='<div class="empty">Нет данных за этот день</div>'}
-    else if(!r){rd.innerHTML='<div class="card-head"><div><div class="card-title">Готовность организма</div><div class="card-sub">'+fmtDate(date)+'</div></div></div><div class="empty">Готовим оценку…</div>'}
+    if(!day){rd.innerHTML='<div class="empty">Нет данных о готовности за этот день</div>'}
+    else if(!r){rd.innerHTML=`<div class="card-head"><div><div class="card-title">Готовность организма</div><div class="card-sub">Сводка на ${fmtDate(date)} · Mi Fitness + Open Gym</div></div></div><div class="empty">Готовим оценку готовности…</div>`}
     else{
-      const score=r.score,tone=r.tone||(score>=75?'good':score>=55?'warn':'bad');
-      const bars=[['Вегетатика',r.autonomic,'var(--cyan)'],['Сон и долг',r.sleep,'var(--purple)'],['Баланс нагрузки',r.load,'var(--accent)']].filter(x=>x[1]!=null);
-      rd.innerHTML=`<div class="card-head"><div><div class="card-title">Готовность организма</div><div class="card-sub">${fmtDate(date)} · ${score??'—'} из 100</div></div>${r.label?`<span class="badge ${esc(tone)}">${esc(r.label)}</span>`:''}</div>
-      <div class="readiness-hero">${v2RingHtml(score)}<div class="ready-bars">${bars.map(([n,v,c])=>`<div class="ready-bar-row"><div class="ready-bar-lbl"><span>${n} (${n==='Баланс нагрузки'?30:35}%)</span><b>${Math.round(Number(v))}%</b></div><div class="track"><i style="width:${bentoClamp(Number(v),0,100)}%;background:${c}"></i></div></div>`).join('')}</div></div>`;
+      const score=r.score;
+      const tone=r.tone||(score!=null?(score>=75?'good':score>=55?'warn':'bad'):'');
+      const label=r.label||'—';
+      const bars=[['Вегетатика',r.autonomic,'var(--cyan)'],['Сон и долг',r.sleep,'var(--purple)'],['Баланс нагрузки',r.load,'var(--accent)']].map(([n,v,c])=>({n,v:v==null?null:Number(v),c})).filter(x=>x.v!=null);
+      const advice=score==null?'Недостаточно данных для оценки.':score>=75?'Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться.':score>=55?'Лучше без интенсивных нагрузок, дайте организму окно восстановления.':'Организму нужно восстановление — сегодня лучше без нагрузок.';
+      rd.innerHTML=`
+        <div class="card-head desk-only"><div><div class="card-title">Готовность организма</div><div class="card-sub">Сводка на ${fmtDate(date)} · Mi Fitness + Open Gym</div></div>${tone?`<span class="badge ${esc(tone)}">${esc(label)}</span>`:''}</div>
+        <div class="readiness-hero readiness-detailed desk-only">
+          ${v2RingHtml(score)}
+          <div class="ready-bars">${bars.map(b=>`<div class="ready-bar-row"><div class="ready-bar-lbl"><span>${b.n} (${b.n==='Баланс нагрузки'?30:35}%)</span><b>${Math.round(b.v)}%</b></div><div class="track"><i style="width:${bentoClamp(b.v,0,100)}%;background:${b.c}"></i></div></div>`).join('')}</div>
+        </div>
+        <div class="readiness-simple mob-only">
+          ${v2RingHtml(score)}
+          <div class="readiness-simple-body">
+            <div class="readiness-simple-top"><b>Готовность</b>${tone?`<span class="badge ${esc(tone)}">${esc(label)}</span>`:''}</div>
+            <p class="readiness-simple-note">${esc(advice)}</p>
+            <button type="button" class="readiness-simple-link" data-goto="recovery">Подробнее в Состоянии ›</button>
+          </div>
+        </div>`;
     }
   }
   const kp=$('#sdKpis');
