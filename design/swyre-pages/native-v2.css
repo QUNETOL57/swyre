@@ -353,11 +353,11 @@ body.mobile .m-tb-left { display: flex; align-items: center; gap: 6px; min-width
 body.mobile .m-tb-center { font-size: 15px; font-weight: 650; letter-spacing: -.015em; color: var(--fg); text-align: center; white-space: nowrap; }
 body.mobile .m-tb-right { display: flex; align-items: center; gap: 8px; justify-self: end; }
 body.mobile .m-tb-logo svg { height: 22px; width: auto; display: block; }
-body.mobile .m-back {
+.m-back, body.mobile .m-back {
   display: inline-flex; align-items: center; gap: 2px;
-  color: var(--accent); font-size: 14px; font-weight: 550; margin-left: -4px; white-space: nowrap;
+  color: var(--accent); font-size: 14px; font-weight: 400; margin-left: -4px; white-space: nowrap; background: none; border: 0; padding: 0; cursor: pointer;
 }
-body.mobile .m-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.m-back svg, body.mobile .m-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 body.mobile .m-sync {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 8px; border-radius: var(--r-xs);
@@ -529,8 +529,8 @@ body.compact-360 .day-nav .today-btn { padding: 0 9px; font-size: 11px; }
 .specimen-center { font-size: 14px; font-weight: 650; letter-spacing: -.015em; text-align: center; }
 .specimen-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .specimen-bar .m-tb-logo svg { height: 20px; width: auto; display: block; }
-.specimen-bar .m-back { display: inline-flex; align-items: center; gap: 2px; color: var(--accent); font-size: 13.5px; font-weight: 550; }
-.specimen-bar .m-back svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.specimen-bar .m-back { display: inline-flex; align-items: center; gap: 2px; color: var(--accent); font-size: 13.5px; font-weight: 400; }
+.specimen-bar .m-back svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .specimen-bar .m-sync { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: var(--r-xs); border: 1px solid var(--border-strong); background: var(--card-inner); color: var(--muted); font-size: 10.5px; font-weight: 600; }
 .specimen-bar .m-sync i { width: 5px; height: 5px; border-radius: 50%; background: var(--mint); }
 .specimen-tabbar { display: flex; gap: 2px; border: 1px solid var(--border); border-radius: var(--r-md); background: #080808; padding: 6px 8px; }
