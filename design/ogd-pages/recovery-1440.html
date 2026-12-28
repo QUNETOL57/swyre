@@ -6,6 +6,18 @@
 <title>SWYRE v2 — Native App · Состояние — 1440px</title>
 <link rel="stylesheet" href="native-v2.css">
 <link rel="stylesheet" href="tweaks.css">
+<style>
+[data-dc-id="muscle-card"]{display:grid;gap:14px}
+[data-dc-id="muscle-card"] .muscle-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+[data-dc-id="muscle-card"] .bodymap-box{gap:10px;min-width:0}
+[data-dc-id="muscle-card"] .bodymap{padding:14px 12px}
+[data-dc-id="muscle-card"] .bm-v{max-width:215px;height:280px}
+[data-dc-id="muscle-card"] .muscle-side{gap:14px;min-width:0}
+[data-dc-id="muscle-card"] .muscle-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+[data-dc-id="muscle-card"] .muscle-controls .segmented button{white-space:nowrap}
+[data-dc-id="muscle-card"] .fatigue-desc{font-size:11px;line-height:1.45;color:var(--muted);margin:0}
+@media (max-width: 960px){[data-dc-id="muscle-card"] .muscle-layout{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="desktop">
 <div class="shell"><aside class="sidebar" data-dc-id="sidebar">
@@ -78,7 +90,7 @@
     </div>
   </div>
 </div>
-<div class="grid cols-2">
+<div class="grid rec-single">
   <article class="card" data-dc-id="hints-card">
     <div class="card-head">
       <div><div class="card-title">Научные подсказки на сегодня</div><div class="card-sub">3 вывода по нагрузке, мышцам и сну</div></div>
@@ -102,14 +114,19 @@
       </div>
     </div>
   </article>
-  <article class="card" data-dc-id="muscle-card">
+  
+</div>
+<article class="card muscle-panel" data-dc-id="muscle-card">
     <div class="card-head">
-      <div><div class="card-title">Усталость мышц</div><div class="card-sub">Силовые Open Gym + плавание, сноуборд, бег, теннис</div></div>
-      <div class="rec-head-tools">
+      <div>
+        <div class="card-title">Усталость мышц</div>
+        <div class="card-sub">Только вкладка усталости: силовые Open Gym (RIR / %1ПМ) + плавание, сноуборд, бег и теннис из Mi Fitness</div>
+      </div>
+      <div class="rec-head-tools muscle-controls">
         <div class="segmented" id="muscleSourceFilter" data-dc-id="muscle-source-filter">
-          <button type="button" class="active" data-filter="all">Все</button>
-          <button type="button" data-filter="gym">Зал</button>
-          <button type="button" data-filter="sport">Спорт</button>
+          <button type="button" class="active" data-filter="all">Все тренировки</button>
+          <button type="button" data-filter="gym">Только зал</button>
+          <button type="button" data-filter="sport">Спорт и кардио</button>
         </div>
         <button type="button" class="rec-info-btn" data-dc-id="info-muscle" aria-label="Информационная подсказка"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v6"/><circle cx="12" cy="7.5" r=".7" fill="currentColor" stroke="none"/></svg></button>
       </div>
@@ -122,15 +139,17 @@
           <span>Восстанавливается <i style="background:var(--amber)"></i><i style="background:var(--yellow)"></i></span>
           <span>Готова <i style="background:var(--surface-hover)"></i></span>
         </div>
+        <p class="fatigue-desc">Усталость учитывает время после сессии, полураспад мышц (24 / 30 / 48 ч), активные спуски на сноуборде и интенсивность пульса в плавании.</p>
       </div>
       <div class="muscle-side">
-        <div class="rec-etas-head"><span>Снова готово</span><span>&lt; 25%</span></div>
-        <div class="rec-etas" id="muscleReadyEtas" data-dc-id="muscle-ready-etas"></div>
+        <div>
+          <div class="rec-etas-head"><span>Снова готово</span><span>Порог готовности &lt; 25%</span></div>
+          <div class="rec-etas" id="muscleReadyEtas" data-dc-id="muscle-ready-etas"></div>
+        </div>
         <div class="muscle-inspector" id="muscleInspector" data-dc-id="muscle-inspector"></div>
       </div>
     </div>
   </article>
-</div>
 <div class="grid cols-2">
   <article class="card" data-dc-id="pmc-card">
     <div class="card-head">

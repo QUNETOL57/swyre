@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextNumber": 38,
+  "nextNumber": 42,
   "comments": [
     {
       "id": "c-241b5d899655",
@@ -865,6 +865,101 @@
       "sentAt": 1798467074863,
       "resolvedAt": 1798467233560,
       "resolution": "Уменьшил календарь активности на 390px: ячейки 14px с шагом 3px."
+    },
+    {
+      "id": "c-e4ef78a15426",
+      "number": 38,
+      "body": "убери это из плаванья",
+      "anchor": {
+        "artboardId": "wo-sport-844",
+        "dcId": "wo-metrics-panel",
+        "path": "#workoutPage > div:nth-of-type(1) > div:nth-of-type(6)",
+        "tag": "div",
+        "text": "Показатели за период Детализация активности во время тренировки Активные калории",
+        "html": "<div class=\"panel\" data-dc-id=\"wo-metrics-panel\"><div class=\"panel-head\"><div><h3>Показатели за период</h3><p class=\"muted\">Детализация активности во время тренировки</p></div><div class=\"pills\" id=\"woMetricPills\"><button type=\"button\" data-wmetric=\"calories\" class=\"active\">Активные калории</button></div></div><div class=\"chart-box\"><canvas id=\"woMetricChart\" width=\"1280\" height=\"380\"></canvas><div class=\"chart-guide-v\" style=\"left: 323.106px; top: 12px; height: 174px; display: block;\"></div><div class=\"chart-guide-h\" style=\"left: 42px; top: 81.9688px; width: 734px; display: block;\"></div></div></div>",
+        "rect": {
+          "x": 13,
+          "y": 1460.03125,
+          "width": 818,
+          "height": 296
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467818079,
+      "sentAt": 1798467940541,
+      "resolvedAt": 1798468320424,
+      "resolution": "Убрал панель «Показатели за период» у плавания (ogd-charts.js и страница плавания)."
+    },
+    {
+      "id": "c-b58b20bc61cd",
+      "number": 39,
+      "body": "почему все поехало возьми дизайн из старой версии",
+      "anchor": {
+        "artboardId": "recovery-1440",
+        "dcId": "muscle-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Усталость мышц Силовые Open Gym + плавание, сноуборд, бег, теннис Все Зал Спорт Утомлена Восстанавливается Готова СНОВА ГОТОВО < 25% Квадрицепсы Сноуборд + Зал ~26 ч Завтра 18:30 Широчайшие Плавание +",
+        "html": "<article class=\"card\" data-dc-id=\"muscle-card\">\n    <div class=\"card-head\">\n      <div><div class=\"card-title\">Усталость мышц</div><div class=\"card-sub\">Силовые Open Gym + плавание, сноуборд, бег, теннис</div></div>\n      <div class=\"rec-head-tools\">\n        <div class=\"segmented\" id=\"muscleSourceFilter\" data-dc-id=\"muscle-source-filter\">\n          <button type=\"button\" class=\"active\" data-filter=\"all\">Все</button>\n          <button type=\"button\" data-filter=\"gym\">Зал</button>\n          <button type=\"button\" data-filter=\"sport\">Спорт</button>\n        </div>\n        <button type=\"button\" class=\"rec-info-btn has-rich-tip\" data-dc-id=\"info-muscle\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg><span class=\"rec-tip-pop\"><span class=\"rec-tip\"><span class=\"rec-tip-intro\">Остаточная усталость мышц: силовые Open Gym (RIR/%1ПМ) + плавание, сноуборд, бег, теннис из Mi Fitness; спад экспоненциальный, t½ 24–48 ч.</span><span class=\"rec-tip-section\">Возможные варианты</span><span class=\"rec-tip-list\"><span class=\"r",
+        "rect": {
+          "x": 842,
+          "y": 399.390625,
+          "width": 566,
+          "height": 722.2265625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467864826,
+      "sentAt": 1798467940541,
+      "resolvedAt": 1798468320424,
+      "resolution": "Вернул карточке «Усталость мышц» на recovery-1440 полноширинную компоновку из старой версии: силуэт слева, «Снова готово» и инспектор справа, без съехавшей сетки."
+    },
+    {
+      "id": "c-62d6ffdebf7d",
+      "number": 40,
+      "body": "залупа полная переделывай",
+      "anchor": {
+        "artboardId": "stats-844",
+        "dcId": "steps-chart",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Шаги по дням Цель 10 000 · скользящее среднее 14 дн. ср. 8 940 0 3.5k 7k 10.5k 14k 05 09 13 18 цель 10k ≥ 10k Ср. 14 дн. Цель Сегодня",
+        "html": "<article class=\"card\" data-dc-id=\"steps-chart\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Шаги по дням</div><div class=\"card-sub\">Цель 10 000 · скользящее среднее 14 дн.</div></div><span class=\"badge lime\">ср. 8 940</span></div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 148\" role=\"img\" aria-label=\"Шаги по дням\">\n    <line x1=\"34\" y1=\"128.0\" x2=\"332\" y2=\"128.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"131.0\" text-anchor=\"end\" class=\"b-axis\">0</text>\n    <line x1=\"34\" y1=\"99.0\" x2=\"332\" y2=\"99.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"102.0\" text-anchor=\"end\" class=\"b-axis\">3.5k</text>\n    <line x1=\"34\" y1=\"70.0\" x2=\"332\" y2=\"70.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"73.0\" text-anchor=\"end\" class=\"b-axis\">7k</text>\n    <line x1=\"34\" y1=\"41.0\" x2=\"332\" y2=\"41.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"44.0\" text-anchor=\"end\" class=\"b-axis\">10.5k</text>\n    <line x1=\"34\" y1=\"12.0\" x2=\"332\" y2=\"12.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"15.0\" text-anchor=\"end\" class=\"b-axis\">14k</text>\n    <rect x=\"37.4\" y=\"66.7\" width=\"14.5\" height=\"61.3\" rx=\"2.5\" fill=\"var(--border-strong)\" fill-opacity=\"0.95\"></rect>\n    <text x=\"44.6\" y=\"143\" text-anchor=\"midd",
+        "rect": {
+          "x": 20,
+          "y": 186.109375,
+          "width": 804,
+          "height": 292.640625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467917527,
+      "sentAt": 1798467940541,
+      "resolvedAt": 1798468320424,
+      "resolution": "Переделал статистику на 844: вернул старую полноценную раскладку с графиком шагов на всю ширину и всеми графиками."
+    },
+    {
+      "id": "c-f0b815572f30",
+      "number": 41,
+      "body": "почему из статистики пробали старые графики верин все",
+      "anchor": {
+        "artboardId": "stats-1440",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1)",
+        "tag": "main",
+        "text": "ВАШЕ ЗДОРОВЬЕ Статистика Период: Всё время · 365 дней · 82 тренировки День Неделя Месяц Год Всё время Шаги 89% 8 940ср/день цель 10 000 Тренировки +12% 82 64 ч 20 м Сон −18 мин 7 ч 12 м цель 7,5 ч Вес",
+        "html": "<main class=\"main\">\n<div class=\"page-head \" data-dc-id=\"page-head\">\n  <div class=\"page-head-left\">\n    <div class=\"eyebrow\">Ваше здоровье</div>\n    <h1 class=\"page-title\">Статистика</h1>\n    <div class=\"page-sub\">Период: Всё время · 365 дней · 82 тренировки</div>\n  </div>\n  <div class=\"page-actions\"><div class=\"segmented\" data-dc-id=\"period-segmented\"><button>День</button><button>Неделя</button><button>Месяц</button><button>Год</button><button class=\"active\">Всё время</button></div></div>\n</div>\n<div class=\"grid cols-4\">\n  <div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Шаги</span><span class=\"badge good\">89%</span></div>\n  <div class=\"kpi-val\">8 940<small>ср/день</small></div>\n  <div class=\"kpi-foot\"><span class=\"muted\">цель 10 000</span></div>\n</div>\n  <div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Тренировки</span><span class=\"badge good\">+12%</span></div>\n  <div class=\"kpi-val\">82</div>\n  <div class=\"kpi-foot\"><span class=\"muted\">64 ч 20 м</span></div>\n</div>\n  <div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Сон</span><span class=\"badge warn\">−18 мин</span></div>\n  <div class=\"kpi-val\">7 ч 12 м</div>\n  <div class=\"kpi-foot\"><span",
+        "rect": {
+          "x": 232,
+          "y": 0,
+          "width": 1208,
+          "height": 953.5
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467935648,
+      "sentAt": 1798467940541,
+      "resolvedAt": 1798468320424,
+      "resolution": "Вернул в статистику (1440/844/390/360) все старые графики из прежней версии: профиль недели, сравнение тренировок, пульсовые зоны, сон, пульс, стресс, калории, вес и рекорды; календарь активности перекрашен в акцентный розовый."
     }
   ]
 }

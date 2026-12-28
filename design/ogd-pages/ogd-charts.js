@@ -901,10 +901,10 @@ function renderHeatmap(){
     let alpha=0.08,color=pal.muted;
     if(state.hm==='steps'){
       const s=byDay.get(c.iso)?.steps||0;
-      if(s>0){color=pal.c2;alpha=s>=10000?1:s>=7500?0.72:s>=5000?0.45:0.22}
+      if(s>0){color=pal.c1;alpha=s>=10000?1:s>=7500?0.72:s>=5000?0.48:0.3}
     }else{
       const ws=woByDay.get(c.iso)||[];
-      if(ws.length){const mins=ws.reduce((a,b)=>a+(b.duration_s||0)/60,0);color=pal.c1;alpha=mins>=60?1:mins>=35?0.7:0.42}
+      if(ws.length){const mins=ws.reduce((a,b)=>a+(b.duration_s||0)/60,0);color=pal.c1;alpha=mins>=60?1:mins>=35?0.72:mins>=20?0.48:0.3}
     }
     ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();
     if(ctx.roundRect)ctx.roundRect(x,y,size,size,2);else ctx.rect(x,y,size,size);
@@ -2141,7 +2141,7 @@ function renderWorkoutPage(w){
     ${swimAveragesHtml(w)}
     ${snowboardPanelHtml(w)}
     ${gymHtml}
-    ${availMetrics.length?`<div class="panel" data-dc-id="wo-metrics-panel"><div class="panel-head"><div><h3>Показатели за период</h3><p class="muted">Детализация активности во время тренировки</p></div><div class="pills" id="woMetricPills">${availMetrics.map(k=>`<button type="button" data-wmetric="${k}" class="${k===state.workoutMetricKey?'active':''}">${esc(METRIC_META[k].label)}</button>`).join('')}</div></div><div class="chart-box"><canvas id="woMetricChart"></canvas></div></div>`:''}
+    ${availMetrics.length&&sportCat(w)!=='swimming'?`<div class="panel" data-dc-id="wo-metrics-panel"><div class="panel-head"><div><h3>Показатели за период</h3><p class="muted">Детализация активности во время тренировки</p></div><div class="pills" id="woMetricPills">${availMetrics.map(k=>`<button type="button" data-wmetric="${k}" class="${k===state.workoutMetricKey?'active':''}">${esc(METRIC_META[k].label)}</button>`).join('')}</div></div><div class="chart-box"><canvas id="woMetricChart"></canvas></div></div>`:''}
     ${gauges.length?`<div class="panel" data-dc-id="wo-gauges-panel"><div class="panel-head"><div><h3>Тренировочный эффект и форма</h3><p class="muted">Физиологические оценки занятия</p></div></div><div class="wo-gauges">${gauges.join('')}</div></div>`:''}
     ${splitsHtml}
     ${rawRows?`<div class="panel" data-dc-id="wo-raw-panel"><div class="panel-head"><div><h3>Дополнительные показатели</h3><p class="muted">Данные, зафиксированные устройством</p></div></div><div class="wo-raw-grid">${rawRows}</div></div>`:''}
