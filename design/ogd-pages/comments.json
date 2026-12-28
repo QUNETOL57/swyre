@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextNumber": 31,
+  "nextNumber": 34,
   "comments": [
     {
       "id": "c-241b5d899655",
@@ -697,6 +697,78 @@
       "sentAt": 1797949357997,
       "resolvedAt": 1797949511764,
       "resolution": "Заменил голубой/бирюзовый цвет зелёных подсказок на настоящий зелёный (#22c55e), сохранив жёлтые и красные уровни."
+    },
+    {
+      "id": "c-731f3f70697c",
+      "number": 31,
+      "body": "Тут выглядит странно и дублирует кнопку, которая находится ниже, надо переделать.",
+      "anchor": {
+        "artboardId": "wo-gym-360",
+        "dcId": "mobile-topbar",
+        "path": "#app > section:nth-of-type(1) > header:nth-of-type(1)",
+        "tag": "header",
+        "text": "Тренировки",
+        "html": "<header class=\"topbar\" data-dc-id=\"mobile-topbar\">\n        <div class=\"topbar-head\">\n          <button type=\"button\" class=\"tb-back-btn\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"></path></svg><span>Тренировки</span></button>\n          <div class=\"topbar-title\"><span class=\"breadcrumb\">ЗДОРОВЬЕ</span><h1>Тренировка</h1></div>\n        </div>\n      </header>",
+        "rect": {
+          "x": 13,
+          "y": 0,
+          "width": 323,
+          "height": 56
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798187423793,
+      "sentAt": 1798187485505,
+      "resolvedAt": 1798187565456,
+      "resolution": "Убрал дублирующую кнопку возврата «Тренировки» / «Настройки» из мобильной шапки — вернул логотип swyre, оставив единственную кнопку «← Назад» внутри страницы."
+    },
+    {
+      "id": "c-19531896dc0d",
+      "number": 32,
+      "body": "Тут не мэчится с интерфейсом. Давай подумаем над видом, как будет выглядеть эта плаща справа.",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "mobile-topbar",
+        "path": "#app > section:nth-of-type(1) > header:nth-of-type(1)",
+        "tag": "header",
+        "text": "84 В форме",
+        "html": "<header class=\"topbar\" data-dc-id=\"mobile-topbar\">\n        <div class=\"topbar-head\">\n          <a class=\"topbar-brand\" href=\"#\" aria-label=\"SWYRE dashboard — обзор\">\n            <span class=\"brand-logo\">\n              <span class=\"logo-line\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-8 -6 462 112\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#f74f9e\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 52L29 29C47 11 57 43 76 16\"></path><path d=\"M10 72L32 50C51 31 60 67 81 37L88 27\"></path><path d=\"M25 83L38 70C55 53 66 88 85 60L95 45\"></path></g><g fill=\"#d4d4d4\" transform=\"translate(118.3331 72.967) scale(1.13)\"><path transform=\"translate(0 0)\" d=\"M 27.2 1.2 C 22.03 1.2 17.77 0.45 14.43 -1.06 C 11.09 -2.57 8.6 -4.63 6.94 -7.25 C 5.29 -9.88 4.35 -12.85 4.13 -16.18 L 17.3 -16.18 C 17.5 -14.86 17.95 -13.64 18.66 -12.55 C 19.37 -11.45 20.41 -10.58 21.8 -9.92 C 23.19 -9.26 24.93 -8.93 27.03 -8.93 C 28.82 -8.93 30.34 -9.19 31.61 -9.71 C 32.88 -10.22 33.84 -10.95 34.49 -11.89 C 35.14 -12.82 35.46 -13.9 35.46 -15.13 C 35.46 -16.74 35.05 -18 34.23 -18.93 C 33.42 -19.85 32.23 -20.57 30.67 -21.09 C 29.11 -21.61 27.17 -22 24.84 -22.27 C 21.76 -22.74 19 -23.35 16",
+        "rect": {
+          "x": 13,
+          "y": 0,
+          "width": 353,
+          "height": 56
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798187461565,
+      "sentAt": 1798187485505,
+      "resolvedAt": 1798187565456,
+      "resolution": "Переделал плашку готовности справа в стиле остальных бейджей SWYRE: border-radius 6px, фон --surface-raised, тонкая рамка по тону, точка статуса + «84 В форме» (такой же стиль применён к чипу синка)."
+    },
+    {
+      "id": "c-e139706fc8a6",
+      "number": 33,
+      "body": "Непонятные выпадающие список здесь. Если это фильтр, давай сделаем их, как они реализованы в тренировках.",
+      "anchor": {
+        "artboardId": "stats-390",
+        "dcId": "mobile-topbar",
+        "path": "#app > section:nth-of-type(1) > header:nth-of-type(1)",
+        "tag": "header",
+        "text": "Всё ▾",
+        "html": "<header class=\"topbar\" data-dc-id=\"mobile-topbar\">\n        <div class=\"topbar-head\">\n          <a class=\"topbar-brand\" href=\"#\" aria-label=\"SWYRE dashboard — обзор\">\n            <span class=\"brand-logo\">\n              <span class=\"logo-line\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-8 -6 462 112\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#f74f9e\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 52L29 29C47 11 57 43 76 16\"></path><path d=\"M10 72L32 50C51 31 60 67 81 37L88 27\"></path><path d=\"M25 83L38 70C55 53 66 88 85 60L95 45\"></path></g><g fill=\"#d4d4d4\" transform=\"translate(118.3331 72.967) scale(1.13)\"><path transform=\"translate(0 0)\" d=\"M 27.2 1.2 C 22.03 1.2 17.77 0.45 14.43 -1.06 C 11.09 -2.57 8.6 -4.63 6.94 -7.25 C 5.29 -9.88 4.35 -12.85 4.13 -16.18 L 17.3 -16.18 C 17.5 -14.86 17.95 -13.64 18.66 -12.55 C 19.37 -11.45 20.41 -10.58 21.8 -9.92 C 23.19 -9.26 24.93 -8.93 27.03 -8.93 C 28.82 -8.93 30.34 -9.19 31.61 -9.71 C 32.88 -10.22 33.84 -10.95 34.49 -11.89 C 35.14 -12.82 35.46 -13.9 35.46 -15.13 C 35.46 -16.74 35.05 -18 34.23 -18.93 C 33.42 -19.85 32.23 -20.57 30.67 -21.09 C 29.11 -21.61 27.17 -22 24.84 -22.27 C 21.76 -22.74 19 -23.35 16",
+        "rect": {
+          "x": 13,
+          "y": 0,
+          "width": 364,
+          "height": 56
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798187484738,
+      "sentAt": 1798187485505,
+      "resolvedAt": 1798187565456,
+      "resolution": "Заменил непонятный пилл «Всё ▾» на такую же иконку фильтра, как в «Тренировках» (.tb-icon-btn), которая раскрывает/скрывает панель периодов #periods на мобилке."
     }
   ]
 }

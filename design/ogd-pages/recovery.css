@@ -76,7 +76,6 @@ h3 { font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
 .breadcrumb { display: block; margin-bottom: 2px; }
 .top-actions { display: flex; align-items: center; gap: 10px; }
 .tz-tag { color: var(--muted); font-size: 11px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; }
-#logoutMobile { display: none; }
 
 /* Toolbar */
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: var(--dc-gap); flex-wrap: wrap; }
@@ -325,11 +324,15 @@ h3 { font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
   .nav-item.active { border: 0; padding: 6px 4px; }
   .nav-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .nav-short { display: none; }
-  .main-area { margin-left: 0; padding: 0 14px 86px; }
-  .topbar { height: 56px; margin-bottom: 14px; }
-  .topbar-brand { display: inline-flex; }
-  .topbar-title, .tz-tag { display: none; }
-  #logoutMobile { display: inline-flex; }
+  .main-area { margin-left: 0; padding: 0 14px calc(86px + env(safe-area-inset-bottom)); }
+  .topbar { height: auto; min-height: 56px; margin-bottom: 14px; padding: calc(8px + env(safe-area-inset-top)) 0 8px; flex-wrap: nowrap; justify-content: space-between; }
+  .topbar-head { width: 100%; justify-content: space-between; gap: 12px; }
+  .topbar-brand { display: inline-flex; flex: none; }
+  .topbar-title { display: none; }
+  .tb-actions { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+  .tb-sync-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface-raised); color: var(--muted); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
+  .tb-sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); flex: none; }
+  .tz-tag { display: none; }
   .top-grid, .charts-grid, .settings-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {

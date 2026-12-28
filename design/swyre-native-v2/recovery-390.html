@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWYRE v2 — Native App · Состояние — 390px</title>
+<link rel="stylesheet" href="native-v2.css">
+<link rel="stylesheet" href="tweaks.css">
+</head>
+<body class="mobile">
+<div class="shell">
+<div class="m-status" data-dc-id="mobile-status"><span>9:41</span><span>5G · 86%</span></div>
+<header class="m-topbar" data-dc-id="mobile-topbar">
+  <div class="m-tb-left"></div>
+  <div class="m-tb-center"></div>
+  <div class="m-tb-right"><span class="avatar">Q</span></div>
+</header>
+<main class="main">
+
+<div class="page-head " data-dc-id="page-head">
+  <div class="page-head-left">
+    <div class="eyebrow">Здоровье</div>
+    <h1 class="page-title">Состояние</h1>
+    <div class="page-sub">18 декабря · графики за 30 дней</div>
+  </div>
+  <div class="page-actions"><div class="day-nav" data-dc-id="day-nav">
+  <button class="btn" type="button" aria-label="Предыдущий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <span class="day-date">18 дек</span>
+  <button class="btn" type="button" aria-label="Следующий день"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="btn today-btn" type="button">Сегодня</button>
+</div></div>
+</div>
+<article class="card" data-dc-id="readiness-card">
+  <div class="card-head">
+    <div><div class="card-title">Готовность организма</div><div class="card-sub">Модель Buchheit + Kitamura + PMC</div></div>
+    <span class="badge good dot">В форме</span>
+  </div>
+  <div class="readiness-hero">
+    <div class="ring" data-dc-id="readiness-ring">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#1d1d1d" stroke-width="7"/><circle cx="50" cy="50" r="42" fill="none" stroke="#58e2cf" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="42.22" transform="rotate(-90 50 50)"/></svg>
+  <div class="ring-val"><b>84</b><small>/ 100</small></div>
+</div>
+    <div class="ready-bars">
+      <div class="ready-bar-row"><div class="ready-bar-lbl"><span>Вегетатика (35%)</span><b>88%</b></div><div class="track"><i style="width:88%;background:var(--good-fg)"></i></div></div>
+      <div class="ready-bar-row"><div class="ready-bar-lbl"><span>Сон и долг (35%)</span><b>76%</b></div><div class="track"><i style="width:76%;background:var(--accent)"></i></div></div>
+      <div class="ready-bar-row"><div class="ready-bar-lbl"><span>Баланс нагрузки (30%)</span><b>89%</b></div><div class="track"><i style="width:89%;background:var(--cyan)"></i></div></div>
+    </div>
+  </div>
+</article>
+<div class="grid cols-4">
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>ACWR</span><span>EWMA 7/28</span></div>
+  <div class="kpi-val">1.12</div>
+  <div class="kpi-foot"><span class="muted">коридор 0.8–1.3</span><span class="badge good">оптимум</span></div>
+</div>
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Долг сна</span><span>сегодня</span></div>
+  <div class="kpi-val">−52<small>мин</small></div>
+  <div class="kpi-foot"><span class="muted">~3 ночи к норме</span><span class="badge warn">Kitamura</span></div>
+</div>
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Ночной провал</span><span>RHR 54</span></div>
+  <div class="kpi-val">15.2<small>%</small></div>
+  <div class="kpi-foot"><span class="muted">норма 10–20%</span><span class="badge good">норма</span></div>
+</div>
+  <div class="kpi" data-dc-id="kpi">
+  <div class="kpi-top"><span>Форма TSB</span><span>Banister</span></div>
+  <div class="kpi-val">+6</div>
+  <div class="kpi-foot"><span class="muted">CTL 49 · ATL 43</span><span class="badge good">оптимально</span></div>
+</div>
+</div>
+<article class="card" data-dc-id="hints-card">
+  <div class="card-head"><div><div class="card-title">Подсказки на сегодня</div><div class="card-sub">3 вывода по нагрузке и сну</div></div><span class="badge pink">3</span></div>
+  <div class="hint-list">
+    <div class="hint-row"><div class="hint-ico cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div><div class="hint-body"><b>Системное окно для силовой</b><p>TSB +6 · ACWR 1.12. Нагрузка сбалансирована, RHR в коридоре (−0.3 SD). Можно планировать интенсивную сессию.</p></div></div>
+    <div class="hint-row"><div class="hint-ico amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c3-3 6-1 8 1l4 1c2 .5 3 2 3 4 0 3-3 5-7 5-3 0-5-1-7-3-1.5-1.5-2-5-1-8Z"/><path d="M8 8c1-1 3-1 4 0"/></svg></div><div class="hint-body"><b>Ноги и широчайшие в восстановлении</b><p>Квадрицепсы 64% · широчайшие 44%. После сноуборда и плавания лучше выбрать грудь, руки или Z2.</p></div></div>
+  </div>
+</article>
+
+</main>
+</div>
+<nav class="m-tabbar" data-dc-id="mobile-tabbar"><a class="tab" href="#" data-dc-id="tab-dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Обзор</span></a><a class="tab active" href="#" data-dc-id="tab-recovery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z"/><path d="M8 12h2l1.5-2.5L13 14l1.5-2H16"/></svg><span>Состояние</span></a><a class="tab" href="#" data-dc-id="tab-workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Тренировки</span></a><a class="tab" href="#" data-dc-id="tab-statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg><span>Статистика</span></a><a class="tab" href="#" data-dc-id="tab-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Ещё</span></a></nav>
+</body>
+</html>
