@@ -3702,7 +3702,7 @@ function renderRecovery(){
     const tone=r.tone||(r.score>=75?'good':r.score>=55?'warn':'bad');
     rc.innerHTML=`<div class="card-head">
         <div><div class="card-title">Готовность организма</div><div class="card-sub">Модель Buchheit + Kitamura + PMC · 3 критерия</div></div>
-        <div class="rec-head-tools">${r.label?`<span class="badge ${esc(tone)}">${esc(r.label)}${r.score!=null?` · ${Math.round(r.score)} / 100`:''}</span>`:''}${recInfoBtn('readiness')}</div>
+        <div class="rec-head-tools">${r.label?`<span class="badge ${esc(tone)}">${esc(r.label)}</span>`:''}${recInfoBtn('readiness')}</div>
       </div>
       <div class="readiness-hero">${v2RingHtml(r.score)}
         <div class="ready-bars">
