@@ -1,0 +1,538 @@
+{
+  "version": 1,
+  "title": "SWYRE — Страницы и разрешения (Desktop + 3 положения телефона)",
+  "kind": "prototype",
+  "description": "Все экраны SWYRE dashboard в 4 разрешениях: Desktop 1440px и 3 положения телефона (Landscape 844px, Portrait 390px, Compact 360px). Основные экраны обновлены до SWYRE v2 (Native App): мобильная контекстная шапка, Обзор без переключателя дней, Статистика «Общая / По дням», вложенные экраны настроек.",
+  "artboards": [
+    {
+      "id": "auth-1440",
+      "title": "Вход — Desktop 1440px",
+      "file": "auth-1440.html",
+      "width": 1440,
+      "height": 760,
+      "group": "01 · Вход и регистрация",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "auth-844",
+      "title": "Вход — Phone Landscape 844px",
+      "file": "auth-844.html",
+      "width": 844,
+      "height": 540,
+      "group": "01 · Вход и регистрация",
+      "x": 1520,
+      "y": 0
+    },
+    {
+      "id": "auth-390",
+      "title": "Регистрация (Invite) — Phone 390px",
+      "file": "auth-390.html",
+      "width": 390,
+      "height": 780,
+      "group": "01 · Вход и регистрация",
+      "x": 2444,
+      "y": 0
+    },
+    {
+      "id": "auth-360",
+      "title": "Вход — Phone Compact 360px",
+      "file": "auth-360.html",
+      "width": 360,
+      "height": 740,
+      "group": "01 · Вход и регистрация",
+      "x": 2914,
+      "y": 0
+    },
+    {
+      "id": "dash-1440",
+      "title": "Обзор — Desktop 1440px",
+      "file": "dash-1440.html",
+      "width": 1440,
+      "height": 991,
+      "group": "02 · Обзор (Сводка дня)",
+      "x": 0,
+      "y": 860
+    },
+    {
+      "id": "dash-844",
+      "title": "Обзор — Phone Landscape 844px",
+      "file": "dash-844.html",
+      "width": 844,
+      "height": 1209,
+      "group": "02 · Обзор (Сводка дня)",
+      "x": 1520,
+      "y": 860
+    },
+    {
+      "id": "dash-390",
+      "title": "Обзор — Phone 390px",
+      "file": "dash-390.html",
+      "width": 390,
+      "height": 1114,
+      "group": "02 · Обзор (Сводка дня)",
+      "x": 2444,
+      "y": 860
+    },
+    {
+      "id": "dash-360",
+      "title": "Обзор — Phone Compact 360px",
+      "file": "dash-360.html",
+      "width": 360,
+      "height": 1130,
+      "group": "02 · Обзор (Сводка дня)",
+      "x": 2914,
+      "y": 860
+    },
+    {
+      "id": "stats-1440",
+      "title": "Статистика — Desktop 1440px",
+      "file": "stats-1440.html",
+      "width": 1440,
+      "height": 2638,
+      "group": "03 · Статистика",
+      "x": 0,
+      "y": 2149
+    },
+    {
+      "id": "stats-844",
+      "title": "Статистика — Phone Landscape 844px",
+      "file": "stats-844.html",
+      "width": 844,
+      "height": 3866,
+      "group": "03 · Статистика",
+      "x": 1520,
+      "y": 2149
+    },
+    {
+      "id": "stats-390",
+      "title": "Статистика — Phone 390px",
+      "file": "stats-390.html",
+      "width": 390,
+      "height": 4126,
+      "group": "03 · Статистика",
+      "x": 2444,
+      "y": 2149
+    },
+    {
+      "id": "stats-360",
+      "title": "Статистика — Phone Compact 360px",
+      "file": "stats-360.html",
+      "width": 360,
+      "height": 4243,
+      "group": "03 · Статистика",
+      "x": 2914,
+      "y": 2149
+    },
+    {
+      "id": "workouts-1440",
+      "title": "Тренировки — Desktop 1440px",
+      "file": "workouts-1440.html",
+      "width": 1440,
+      "height": 848,
+      "group": "04 · Тренировки",
+      "x": 0,
+      "y": 6472
+    },
+    {
+      "id": "workouts-844",
+      "title": "Тренировки — Phone Landscape 844px",
+      "file": "workouts-844.html",
+      "width": 844,
+      "height": 800,
+      "group": "04 · Тренировки",
+      "x": 1520,
+      "y": 6472
+    },
+    {
+      "id": "workouts-390",
+      "title": "Тренировки — Phone 390px",
+      "file": "workouts-390.html",
+      "width": 390,
+      "height": 846,
+      "group": "04 · Тренировки",
+      "x": 2444,
+      "y": 6472
+    },
+    {
+      "id": "workouts-360",
+      "title": "Тренировки — Phone Compact 360px",
+      "file": "workouts-360.html",
+      "width": 360,
+      "height": 835,
+      "group": "04 · Тренировки",
+      "x": 2914,
+      "y": 6472
+    },
+    {
+      "id": "wo-gym-1440",
+      "title": "Силовая — Desktop 1440px",
+      "file": "wo-gym-1440.html",
+      "width": 1440,
+      "height": 1593,
+      "group": "05 · Детали тренировки (Силовая)",
+      "x": 0,
+      "y": 7400
+    },
+    {
+      "id": "wo-gym-844",
+      "title": "Силовая — Phone Landscape 844px",
+      "file": "wo-gym-844.html",
+      "width": 844,
+      "height": 2089,
+      "group": "05 · Детали тренировки (Силовая)",
+      "x": 1520,
+      "y": 7400
+    },
+    {
+      "id": "wo-gym-390",
+      "title": "Силовая — Phone 390px",
+      "file": "wo-gym-390.html",
+      "width": 390,
+      "height": 1880,
+      "group": "05 · Детали тренировки (Силовая)",
+      "x": 2444,
+      "y": 7400
+    },
+    {
+      "id": "wo-gym-360",
+      "title": "Силовая — Phone Compact 360px",
+      "file": "wo-gym-360.html",
+      "width": 360,
+      "height": 1838,
+      "group": "05 · Детали тренировки (Силовая)",
+      "x": 2914,
+      "y": 7400
+    },
+    {
+      "id": "wo-sport-1440",
+      "title": "Плавание и Сноуборд — Desktop 1440px",
+      "file": "wo-sport-1440.html",
+      "width": 1440,
+      "height": 3279,
+      "group": "06 · Детали тренировки (Плавание и Сноуборд)",
+      "x": 0,
+      "y": 9569
+    },
+    {
+      "id": "wo-sport-844",
+      "title": "Плавание — Phone Landscape 844px",
+      "file": "wo-sport-844.html",
+      "width": 844,
+      "height": 2089,
+      "group": "06 · Детали тренировки (Плавание и Сноуборд)",
+      "x": 1520,
+      "y": 9569
+    },
+    {
+      "id": "wo-sport-390",
+      "title": "Плавание — Phone 390px",
+      "file": "wo-sport-390.html",
+      "width": 390,
+      "height": 2674,
+      "group": "06 · Детали тренировки (Плавание и Сноуборд)",
+      "x": 2444,
+      "y": 9569
+    },
+    {
+      "id": "wo-sport-360",
+      "title": "Сноуборд — Phone Compact 360px",
+      "file": "wo-sport-360.html",
+      "width": 360,
+      "height": 2440,
+      "group": "06 · Детали тренировки (Плавание и Сноуборд)",
+      "x": 2914,
+      "y": 9569
+    },
+    {
+      "id": "compare-1440",
+      "title": "Сравнение — Desktop 1440px",
+      "file": "compare-1440.html",
+      "width": 1440,
+      "height": 820,
+      "group": "07 · Сравнение",
+      "x": 0,
+      "y": 12928
+    },
+    {
+      "id": "compare-844",
+      "title": "Сравнение — Phone Landscape 844px",
+      "file": "compare-844.html",
+      "width": 844,
+      "height": 1080,
+      "group": "07 · Сравнение",
+      "x": 1520,
+      "y": 12928
+    },
+    {
+      "id": "compare-390",
+      "title": "Сравнение — Phone 390px",
+      "file": "compare-390.html",
+      "width": 390,
+      "height": 1340,
+      "group": "07 · Сравнение",
+      "x": 2444,
+      "y": 12928
+    },
+    {
+      "id": "compare-360",
+      "title": "Сравнение — Phone Compact 360px",
+      "file": "compare-360.html",
+      "width": 360,
+      "height": 1380,
+      "group": "07 · Сравнение",
+      "x": 2914,
+      "y": 12928
+    },
+    {
+      "id": "settings-1440",
+      "title": "Настройки — Desktop 1440px",
+      "file": "settings-1440.html",
+      "width": 1440,
+      "height": 683,
+      "group": "08 · Настройки",
+      "x": 0,
+      "y": 14388
+    },
+    {
+      "id": "settings-844",
+      "title": "Настройки — Phone Landscape 844px",
+      "file": "settings-844.html",
+      "width": 844,
+      "height": 718,
+      "group": "08 · Настройки",
+      "x": 1520,
+      "y": 14388
+    },
+    {
+      "id": "settings-390",
+      "title": "Настройки — Phone 390px",
+      "file": "settings-390.html",
+      "width": 390,
+      "height": 741,
+      "group": "08 · Настройки",
+      "x": 2444,
+      "y": 14388
+    },
+    {
+      "id": "settings-360",
+      "title": "Настройки — Phone Compact 360px",
+      "file": "settings-360.html",
+      "width": 360,
+      "height": 736,
+      "group": "08 · Настройки",
+      "x": 2914,
+      "y": 14388
+    },
+    {
+      "id": "settings-integrations-1440",
+      "title": "Настройки — Интеграции — Desktop 1440px",
+      "file": "settings-integrations-1440.html",
+      "width": 1440,
+      "height": 1400,
+      "group": "08.1 · Настройки — разделы",
+      "x": 3373,
+      "y": 14304
+    },
+    {
+      "id": "settings-workouts-1440",
+      "title": "Настройки — Тренировки — Desktop 1440px",
+      "file": "settings-workouts-1440.html",
+      "width": 1440,
+      "height": 950,
+      "group": "08.1 · Настройки — разделы",
+      "x": 4874,
+      "y": 15209
+    },
+    {
+      "id": "settings-goals-1440",
+      "title": "Настройки — Цели — Desktop 1440px",
+      "file": "settings-goals-1440.html",
+      "width": 1440,
+      "height": 1050,
+      "group": "08.1 · Настройки — разделы",
+      "x": 6394,
+      "y": 15209
+    },
+    {
+      "id": "settings-profile-1440",
+      "title": "Настройки — Профиль и расчёты — Desktop 1440px",
+      "file": "settings-profile-1440.html",
+      "width": 1440,
+      "height": 1250,
+      "group": "08.1 · Настройки — разделы",
+      "x": 7914,
+      "y": 15209
+    },
+    {
+      "id": "settings-region-1440",
+      "title": "Настройки — Регион и время — Desktop 1440px",
+      "file": "settings-region-1440.html",
+      "width": 1440,
+      "height": 850,
+      "group": "08.1 · Настройки — разделы",
+      "x": 9434,
+      "y": 15209
+    },
+    {
+      "id": "settings-access-1440",
+      "title": "Настройки — Доступ — Desktop 1440px",
+      "file": "settings-access-1440.html",
+      "width": 1440,
+      "height": 800,
+      "group": "08.1 · Настройки — разделы",
+      "x": 10954,
+      "y": 15209
+    },
+    {
+      "id": "recovery-1440",
+      "title": "Состояние и нагрузка — Desktop 1440px",
+      "file": "recovery-1440.html",
+      "width": 1440,
+      "height": 2339,
+      "group": "09 · Состояние и нагрузка",
+      "x": 0,
+      "y": 16689
+    },
+    {
+      "id": "recovery-844",
+      "title": "Состояние и нагрузка — Phone Landscape 844px",
+      "file": "recovery-844.html",
+      "width": 844,
+      "height": 2959,
+      "group": "09 · Состояние и нагрузка",
+      "x": 1520,
+      "y": 16689
+    },
+    {
+      "id": "recovery-390",
+      "title": "Состояние и нагрузка — Phone 390px",
+      "file": "recovery-390.html",
+      "width": 390,
+      "height": 3578,
+      "group": "09 · Состояние и нагрузка",
+      "x": 2444,
+      "y": 16689
+    },
+    {
+      "id": "recovery-360",
+      "title": "Состояние и нагрузка — Phone Compact 360px",
+      "file": "recovery-360.html",
+      "width": 360,
+      "height": 3615,
+      "group": "09 · Состояние и нагрузка",
+      "x": 2914,
+      "y": 16689
+    },
+    {
+      "id": "stats-day-844",
+      "title": "Статистика — По дням — Phone Landscape 844px",
+      "file": "stats-day-844.html",
+      "width": 844,
+      "height": 1070,
+      "group": "03.1 · Статистика — По дням",
+      "x": 1520,
+      "y": 20384
+    },
+    {
+      "id": "stats-day-390",
+      "title": "Статистика — По дням — Phone 390px",
+      "file": "stats-day-390.html",
+      "width": 390,
+      "height": 1127,
+      "group": "03.1 · Статистика — По дням",
+      "x": 2444,
+      "y": 20384
+    },
+    {
+      "id": "stats-day-360",
+      "title": "Статистика — По дням — Phone 360px",
+      "file": "stats-day-360.html",
+      "width": 360,
+      "height": 1101,
+      "group": "03.1 · Статистика — По дням",
+      "x": 2914,
+      "y": 20384
+    }
+  ],
+  "tweaks": [
+    {
+      "id": "bg",
+      "label": "Фон (Background)",
+      "var": "--background",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "id": "card",
+      "label": "Карточка (Card)",
+      "var": "--card",
+      "type": "color",
+      "default": "#0e0e0e"
+    },
+    {
+      "id": "border",
+      "label": "Граница (Border)",
+      "var": "--border",
+      "type": "color",
+      "default": "#191919"
+    },
+    {
+      "id": "accent",
+      "label": "Основной акцент (Pink)",
+      "var": "--pink",
+      "type": "color",
+      "default": "#f74f9e"
+    },
+    {
+      "id": "steps",
+      "label": "Рост / Шаги (--b-steps)",
+      "var": "--b-steps",
+      "type": "color",
+      "default": "#8be63f"
+    },
+    {
+      "id": "green",
+      "label": "Тепловая / Зона 2 (Teal)",
+      "var": "--cyan",
+      "type": "color",
+      "default": "#00ceb3"
+    },
+    {
+      "id": "amber",
+      "label": "Калории / Нагрузка (Amber)",
+      "var": "--amber",
+      "type": "color",
+      "default": "#fe9a00"
+    },
+    {
+      "id": "purple",
+      "label": "Сон / Стресс (Purple)",
+      "var": "--purple",
+      "type": "color",
+      "default": "#b48cff"
+    },
+    {
+      "id": "radius",
+      "label": "Скругление карточек",
+      "var": "--dc-radius",
+      "type": "range",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "id": "gap",
+      "label": "Отступы сетки",
+      "var": "--dc-gap",
+      "type": "range",
+      "min": 6,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    }
+  ]
+}

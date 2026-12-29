@@ -1,9 +1,7 @@
 {
   "version": 1,
   "agents": {
-    "ogd-pages": "thr_tpeus8qbza",
-    "ogd-catalog": "thr_tpeus8qbza",
-    "recovery-page": "thr_zvejvzjewk",
-    "ogd-menu-variants": "thr_25ndpdzu9k"
+    "swyre-pages": "thr_tpeus8qbza",
+    "swyre-ui": "thr_p8z87ksdvc"
   }
 }

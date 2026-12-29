@@ -1,0 +1,1204 @@
+{
+  "version": 1,
+  "nextNumber": 54,
+  "comments": [
+    {
+      "id": "c-241b5d899655",
+      "number": 1,
+      "body": "давай заменим на акцентный цвет приложения",
+      "anchor": {
+        "artboardId": "auth-390",
+        "dcId": "auth-logo",
+        "path": "#auth > section:nth-of-type(1) > h1:nth-of-type(1)",
+        "tag": "h1",
+        "text": "openGym dashboard",
+        "html": "<h1 class=\"auth-logo\" aria-label=\"openGym dashboard\" data-dc-id=\"auth-logo\">\n        <span class=\"logo-line\">\n          <svg viewBox=\"80 169 352 174\" aria-hidden=\"true\"><path d=\"M80 242h352v28H80zM80 199h36v114H80zM131 169h47v174h-47zM334 169h47v174h-47zM396 199h36v114h-36z\"></path></svg>\n          <span class=\"logo-word\">open<span>Gym</span></span>\n        </span>\n        <span class=\"logo-caption\">dashboard</span>\n      </h1>",
+        "rect": {
+          "x": 37,
+          "y": 190.2265625,
+          "width": 316,
+          "height": 43.8125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797584840650,
+      "sentAt": 1797585133420,
+      "resolvedAt": 1797585168428,
+      "resolution": "Перевели иконку, акцентную часть слова «Gym» и подпись «dashboard» в .logo-line/.logo-word/.auth-logo на акцентный цвет приложения var(--blue)."
+    },
+    {
+      "id": "c-3a24f3a725c8",
+      "number": 2,
+      "body": "исправь отображение \"Уже есть аккаунт\"",
+      "anchor": {
+        "artboardId": "auth-390",
+        "dcId": "auth-card",
+        "path": "#auth > section:nth-of-type(1)",
+        "tag": "section",
+        "text": "openGym dashboard Имя пользователя Пароль Повторите пароль Создать аккаунт Уже есть аккаунт? Войти",
+        "html": "<section class=\"auth-card\" data-dc-id=\"auth-card\">\n      <h1 class=\"auth-logo\" aria-label=\"openGym dashboard\" data-dc-id=\"auth-logo\">\n        <span class=\"logo-line\">\n          <svg viewBox=\"80 169 352 174\" aria-hidden=\"true\"><path d=\"M80 242h352v28H80zM80 199h36v114H80zM131 169h47v174h-47zM334 169h47v174h-47zM396 199h36v114h-36z\"></path></svg>\n          <span class=\"logo-word\">open<span>Gym</span></span>\n        </span>\n        <span class=\"logo-caption\">dashboard</span>\n      </h1>\n      <form id=\"authForm\" data-dc-id=\"auth-form\">\n        <label>Имя пользователя<input name=\"username\" value=\"qunetol\" autocomplete=\"username\" required=\"\" minlength=\"2\" maxlength=\"40\"></label>\n        <label>Пароль<input name=\"password\" type=\"password\" value=\"••••••••••••\" autocomplete=\"new-password\" required=\"\" minlength=\"12\"></label>\n        <label id=\"confirmField\">Повторите пароль<input name=\"confirm\" type=\"password\" value=\"••••••••••••\" autocomplete=\"new-password\" minlength=\"12\"></label>\n        <button class=\"btn primary full\" type=\"submit\" id=\"authSubmit\" data-dc-id=\"auth-submit\">Создать аккаунт</button>\n      </form>\n      <p id=\"authSwitch\" class=\"tiny muted\">Уже есть аккаунт? <a href=\"#\">Вой",
+        "rect": {
+          "x": 16,
+          "y": 163.2265625,
+          "width": 358,
+          "height": 453.5390625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797584858833,
+      "sentAt": 1797585133420,
+      "resolvedAt": 1797585168428,
+      "resolution": "Отцентрировали блок «Уже есть аккаунт? Войти» (.auth-card .tiny) и оформили ссылку в цвет var(--blue) без стандартного синего подчёркивания."
+    },
+    {
+      "id": "c-6e502e8f5628",
+      "number": 3,
+      "body": "на маленьких экранах вылезает за пределы надо оптимизировать",
+      "anchor": {
+        "artboardId": "dash-360",
+        "dcId": "bento-stat-calories",
+        "path": "#bentoStatCalories",
+        "tag": "div",
+        "text": "Калории ↑ 24% 645ккал 129% от цели",
+        "html": "<div class=\"panel bento-stat\" id=\"bentoStatCalories\" data-dc-id=\"bento-stat-calories\"><div class=\"bento-stat-top\"><span class=\"bento-stat-label\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22c4 0 6.5-2.6 6.5-6.2 0-4.6-4.4-6.1-4.4-10.3-2.6 1.4-4 3.4-4 5.6 0 1.4.5 2.3.5 3.1 0 1-.7 1.8-1.6 1.8-1 0-1.7-.8-1.7-2C5.9 16.4 8 22 12 22Z\"></path></svg>Калории</span><span class=\"bento-delta good\">↑ 24%</span></div>\n      <div class=\"bento-stat-value\">645<small>ккал</small></div>\n      <div class=\"bento-stat-spark\"><span class=\"bento-stat-goal\"><b>129%</b> от цели</span><svg class=\"bento-spark\" viewBox=\"0 0 88 27\" width=\"88\" height=\"27\" aria-hidden=\"true\"><line x1=\"3\" y1=\"17.03932584269663\" x2=\"85\" y2=\"17.03932584269663\" stroke=\"#5c5c5c\" stroke-width=\"1\" stroke-dasharray=\"2 3\"></line><path d=\"M3.0,5.2 Q16.7,3.0 23.5,10.8 Q30.3,18.5 37.2,16.7 Q44.0,14.9 50.8,19.4 Q57.7,24.0 64.5,22.8 Q71.3,21.6 78.2,15.1 L85.0,8.5\" fill=\"none\" stroke=\"var(--b-calories)\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path><circle cx=\"85\" cy=\"8.485955056179776\" r=\"2.4\" fill=\"var(--b-calories)\"></circle></",
+        "rect": {
+          "x": 181.5,
+          "y": 551.5390625,
+          "width": 154.5,
+          "height": 124.4140625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797585105091,
+      "sentAt": 1797585133420,
+      "resolvedAt": 1797585168428,
+      "resolution": "Оптимизировали карточки .bento-stat для узких экранов (≤520px): добавили min-width: 0, перенос заголовка и вертикальное размещение спарклайна (width: 100%) под текстом цели."
+    },
+    {
+      "id": "c-8a672bb56e92",
+      "number": 4,
+      "body": "мне не нравится как это выглядит, давай на маленьких экранах уберем \"от цели\" оставим только процент и график",
+      "anchor": {
+        "artboardId": "dash-360",
+        "dcId": "bento-stat-steps",
+        "path": "#bentoStatSteps",
+        "tag": "div",
+        "text": "Шаги ↑ 26% 11 420 114% от цели",
+        "html": "<div class=\"panel bento-stat\" id=\"bentoStatSteps\" data-dc-id=\"bento-stat-steps\"><div class=\"bento-stat-top\"><span class=\"bento-stat-label\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 20c-1.6 0-2.6-1.2-2.6-2.7V9.3C5.4 7.5 6.5 6 8.6 6c2.1 0 3.2 1.5 3.2 3.3v8c0 1.5-1 2.7-2.6 2.7Zm8-8c-1.6 0-2.6-1.2-2.6-2.7V4.7C13.4 2.9 14.5 2 16.6 2c2.1 0 3.2 1.5 3.2 3.3v6c0 1.5-1 2.7-2.6 2.7Z\"></path></svg>Шаги</span><span class=\"bento-delta good\">↑ 26%</span></div>\n      <div class=\"bento-stat-value\">11&nbsp;420</div>\n      <div class=\"bento-stat-spark\"><span class=\"bento-stat-goal\"><b>114%</b> от цели</span><svg class=\"bento-spark\" viewBox=\"0 0 88 27\" width=\"88\" height=\"27\" aria-hidden=\"true\"><line x1=\"3\" y1=\"12.190981432360743\" x2=\"85\" y2=\"12.190981432360743\" stroke=\"#5c5c5c\" stroke-width=\"1\" stroke-dasharray=\"2 3\"></line><path d=\"M3.0,5.2 Q16.7,3.0 23.5,10.8 Q30.3,18.5 37.2,16.7 Q44.0,14.8 50.8,19.4 Q57.7,24.0 64.5,22.8 Q71.3,21.6 78.2,14.3 L85.0,6.9\" fill=\"none\" stroke=\"var(--b-steps)\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path><circle cx=\"85\" cy=\"6.917771883289127\" r=\"2.4\" fill=",
+        "rect": {
+          "x": 13,
+          "y": 551.5390625,
+          "width": 154.5,
+          "height": 128.765625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797585344380,
+      "sentAt": 1797585657165,
+      "resolvedAt": 1797585691859,
+      "resolution": "На экранах ≤520px скрыли подпись «от цели» (.bento-goal-suffix), оставив только процент рядом со спарклайном в одну строку без переполнения."
+    },
+    {
+      "id": "c-19f3fc8d2266",
+      "number": 5,
+      "body": "давай сделаем все фазы сна разновидностью фиалетового, как это делалось в одной из версий которые откатикли",
+      "anchor": {
+        "artboardId": "dash-360",
+        "dcId": "bento-sleep",
+        "path": "#view-dashboard > div:nth-of-type(2) > article:nth-of-type(3)",
+        "tag": "article",
+        "text": "Сон Фазы, режим и стабильность за неделю 103% цели 7 ч 42 м ↑ 12 мин к цели 7ч 30м Глубокий 1ч 36м 21% REM 1ч 48м 23% Лёгкий 4ч 18м 56% Отбой 22:58 Подъём 07:24 Баланс сна −1ч 27м Стабильность ±0 мин ",
+        "html": "<article class=\"panel bento-sleep\" data-dc-id=\"bento-sleep\">\n            <div class=\"panel-head bento-card-head\">\n              <div><h3>Сон</h3><p class=\"muted\">Фазы, режим и стабильность за неделю</p></div>\n              <span class=\"bento-badge good\" id=\"bentoSleepBadge\">103% цели</span>\n            </div>\n            <div class=\"bento-sleep-hero\"><b id=\"bentoSleepValue\">7<small> ч </small>42<small> м</small></b><div class=\"bento-sleep-delta\" id=\"bentoSleepDelta\"><span class=\"bento-delta good\">↑ 12 мин</span><div class=\"tiny muted\" style=\"margin-top:3px\">к цели 7ч 30м</div></div></div>\n            <div class=\"bento-sleep-stages\"><div class=\"bento-zone-bar\" id=\"bentoSleepStages\"><i style=\"width:20.78%;background:var(--b-deep)\"></i><i style=\"width:23.38%;background:var(--b-rem)\"></i><i style=\"width:55.84%;background:var(--b-light)\"></i></div><div class=\"bento-stage-legend\" id=\"bentoSleepLegend\"><div><i style=\"background:var(--b-deep)\"></i>Глубокий<b>1ч 36м</b><small>21%</small></div><div><i style=\"background:var(--b-rem)\"></i>REM<b>1ч 48м</b><small>23%</small></div><div><i style=\"background:var(--b-light)\"></i>Лёгкий<b>4ч 18м</b><small>56%</small></div></div></div>\n            <di",
+        "rect": {
+          "x": 13,
+          "y": 1409.921875,
+          "width": 323,
+          "height": 428.609375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797585412693,
+      "sentAt": 1797585657165,
+      "resolvedAt": 1797585691859,
+      "resolution": "Перевели все три фазы сна в оттенки фиолетового как в коммите b07e039: --b-deep: var(--purple), --b-rem: #7c5fd3, --b-light: #625885."
+    },
+    {
+      "id": "c-96b26538d596",
+      "number": 6,
+      "body": "мне не нравится перено уд/мин давай переделаем",
+      "anchor": {
+        "artboardId": "dash-360",
+        "dcId": "bento-stat-rhr",
+        "path": "#bentoStatRhr",
+        "tag": "div",
+        "text": "Пульс покоя ↓ 2 уд/мин 55уд/мин 7 дней 57",
+        "html": "<div class=\"panel bento-stat\" id=\"bentoStatRhr\" data-dc-id=\"bento-stat-rhr\"><div class=\"bento-stat-top\"><span class=\"bento-stat-label\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z\"></path></svg>Пульс покоя</span><span class=\"bento-delta good\">↓ 2 уд/мин</span></div>\n      <div class=\"bento-stat-value\">55<small>уд/мин</small></div>\n      <div class=\"bento-stat-spark\"><span class=\"bento-stat-goal\">7 дней 57</span><svg class=\"bento-spark\" viewBox=\"0 0 88 27\" width=\"88\" height=\"27\" aria-hidden=\"true\"><path d=\"M3.0,15.6 Q16.7,3.0 23.5,7.2 Q30.3,11.4 37.2,15.6 Q44.0,19.8 50.8,21.9 Q57.7,24.0 64.5,13.5 Q71.3,3.0 78.2,13.5 L85.0,24.0\" fill=\"none\" stroke=\"var(--b-rhr)\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path><circle cx=\"85\" cy=\"24\" r=\"2.4\" fill=\"var(--b-rhr)\"></circle></svg></div>\n      <span class=\"bento-mini-track\"><i style=\"width:100%;background:var(--b-rhr)\"></i></span></div>",
+        "rect": {
+          "x": 181.5,
+          "y": 694.3046875,
+          "width": 154.5,
+          "height": 146.984375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797585616945,
+      "sentAt": 1797585657165,
+      "resolvedAt": 1797585691859,
+      "resolution": "Убрали перенос в .bento-stat-rhr на ≤520px: скрыли дублирующуюся единицу уд/мин в дельте (.bento-delta-unit), задали white-space: nowrap для значения и компактный однострочный заголовок."
+    },
+    {
+      "id": "c-0efafb833bb7",
+      "number": 7,
+      "body": "куда пропала линия на графике? и так же поменяй цвет на крассный",
+      "anchor": {
+        "artboardId": "dash-360",
+        "dcId": "bento-stat-rhr",
+        "path": "#bentoStatRhr",
+        "tag": "div",
+        "text": "Пульс покоя ↓ 2 55уд/мин 57",
+        "html": "<div class=\"panel bento-stat\" id=\"bentoStatRhr\" data-dc-id=\"bento-stat-rhr\"><div class=\"bento-stat-top\"><span class=\"bento-stat-label\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z\"></path></svg>Пульс покоя</span><span class=\"bento-delta good\">↓ 2<span class=\"bento-delta-unit\"> уд/мин</span></span></div>\n      <div class=\"bento-stat-value\">55<small>уд/мин</small></div>\n      <div class=\"bento-stat-spark\"><span class=\"bento-stat-goal\"><span class=\"bento-goal-suffix\">7 дней </span><b>57</b></span><svg class=\"bento-spark\" viewBox=\"0 0 88 27\" width=\"88\" height=\"27\" aria-hidden=\"true\"><path d=\"M3.0,15.6 Q16.7,3.0 23.5,7.2 Q30.3,11.4 37.2,15.6 Q44.0,19.8 50.8,21.9 Q57.7,24.0 64.5,13.5 Q71.3,3.0 78.2,13.5 L85.0,24.0\" fill=\"none\" stroke=\"var(--b-rhr)\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path><circle cx=\"85\" cy=\"24\" r=\"2.4\" fill=\"var(--b-rhr)\"></circle></svg></div>\n      <span class=\"bento-mini-track\"><i style=\"width:100%;background:var(--b-rhr)\"></i></span></div>",
+        "rect": {
+          "x": 181.5,
+          "y": 676.8046875,
+          "width": 154.5,
+          "height": 111.265625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797585801257,
+      "sentAt": 1797585986273,
+      "resolvedAt": 1797586044503,
+      "resolution": "Зафиксировали ширину спарклайна на ≤520px (flex: none; width: 74px; height: 24px), чтобы WebKit не схлопывал SVG, и перевели --b-rhr на красный var(--red)."
+    },
+    {
+      "id": "c-3173c8cf8fe3",
+      "number": 8,
+      "body": "что то тут все поехало, прижми к верху, так же не добавляй таблицу с упражнениями, пускай будет все идентично инфе из mi fitness, так же используй для mi fitness и  open gym теги что есть в тренировках",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "bento-workouts",
+        "path": "#view-dashboard > div:nth-of-type(2) > article:nth-of-type(8)",
+        "tag": "article",
+        "text": "Тренировки за день 2 тренировки · 112 мин · 802 ккал · 1,50 км · нагрузка 156 TL Open Gym + Mi Fitness Плавание в бассейне 08:30–09:18 · 48 мин · Плавание в бассейне Открыть → Дистанция 1500 м Темп 1'",
+        "html": "<article class=\"panel bento-workouts\" data-dc-id=\"bento-workouts\">\n            <div class=\"panel-head bento-card-head\">\n              <div><h3>Тренировки за день</h3><p class=\"muted\" id=\"bentoWoCaption\">2 тренировки · 112 мин · 802 ккал · 1,50 км · нагрузка 156 TL</p></div>\n              <span class=\"bento-badge pink\" id=\"bentoWoBadge\">Open Gym + Mi Fitness</span>\n            </div>\n            <div class=\"bento-wo-grid\" id=\"bentoWoGrid\"><div class=\"bento-wo-block primary\">\n    <div class=\"bento-wo-head\"><span class=\"bento-wo-icon cat-swimming\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"6.5\" r=\"2\"></circle><path d=\"M4.5 13.5l4.5-3 4 2.5 3.5-2.8 3.5 1.8\"></path><path d=\"M3 17.2c1.5 1.1 3 1.1 4.5 0s3-1.1 4.5 0 3 1.1 4.5 0 3-1.1 4.5 0\"></path><path d=\"M3 20.4c1.5 1.1 3 1.1 4.5 0s3-1.1 4.5 0 3 1.1 4.5 0 3-1.1 4.5 0\"></path></svg></span><div class=\"bento-wo-head-text\"><h4>Плавание в бассейне</h4><p>08:30–09:18 · 48 мин · Плавание в бассейне</p></div><button type=\"button\" class=\"bento-wo-open\" data-id=\"2041\">Открыть →</button></div>\n    <div class=\"bento-wo-metrics\"><div class=\"bento-wo-metric\"><span>Дистанция</span><b>1500<small> м</small></b></div><div class=\"bento",
+        "rect": {
+          "x": 264,
+          "y": 1940.3828125,
+          "width": 1136.9921875,
+          "height": 585.390625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797585980316,
+      "sentAt": 1797585986273,
+      "resolvedAt": 1797586044503,
+      "resolution": "Прижали карточки тренировок вверх (align-items: start / align-content: start), убрали таблицу упражнений .bento-wo-ex и заменили текстовую подпись на теги .source-tags (Open Gym / Mi Fitness)."
+    },
+    {
+      "id": "c-6d367dc3bc19",
+      "number": 9,
+      "body": "Смотри сейчас блоки разные по размеру по горизонтали такого быть не должно, они должны быть одинаковые.",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "bento-workouts",
+        "path": "#view-dashboard > div:nth-of-type(2) > article:nth-of-type(8)",
+        "tag": "article",
+        "text": "Тренировки за день 2 тренировки · 112 мин · 802 ккал · 1,50 км · нагрузка 156 TL Open Gym Mi Fitness Плавание в бассейне 08:30–09:18 · 48 мин · Плавание в бассейне Открыть → Дистанция 1500 м Темп 1'55",
+        "html": "<article class=\"panel bento-workouts\" data-dc-id=\"bento-workouts\">\n            <div class=\"panel-head bento-card-head\">\n              <div><h3>Тренировки за день</h3><p class=\"muted\" id=\"bentoWoCaption\">2 тренировки · 112 мин · 802 ккал · 1,50 км · нагрузка 156 TL</p></div>\n              <div class=\"source-tags\" id=\"bentoWoBadge\"><span class=\"gym-tag\">Open Gym</span><span class=\"gym-tag miband\">Mi Fitness</span></div>\n            </div>\n            <div class=\"bento-wo-grid\" id=\"bentoWoGrid\"><div class=\"bento-wo-block primary\">\n    <div class=\"bento-wo-head\"><span class=\"bento-wo-icon cat-swimming\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"6.5\" r=\"2\"></circle><path d=\"M4.5 13.5l4.5-3 4 2.5 3.5-2.8 3.5 1.8\"></path><path d=\"M3 17.2c1.5 1.1 3 1.1 4.5 0s3-1.1 4.5 0 3 1.1 4.5 0 3-1.1 4.5 0\"></path><path d=\"M3 20.4c1.5 1.1 3 1.1 4.5 0s3-1.1 4.5 0 3 1.1 4.5 0 3-1.1 4.5 0\"></path></svg></span><div class=\"bento-wo-head-text\"><h4>Плавание в бассейне</h4><p>08:30–09:18 · 48 мин · Плавание в бассейне</p></div><button type=\"button\" class=\"bento-wo-open\" data-id=\"2041\">Открыть →</button></div>\n    <div class=\"bento-wo-metrics\"><div class=\"bento-wo-metric\"><span>Дистанция</s",
+        "rect": {
+          "x": 264,
+          "y": 1937.7421875,
+          "width": 1136.9921875,
+          "height": 481.390625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797586183272,
+      "sentAt": 1797586423765,
+      "resolvedAt": 1797586463372,
+      "resolution": "Заменили сетку .bento-wo-grid с 1.2fr 1fr на repeat(2, minmax(0, 1fr)), чтобы обе карточки тренировок за день были строго равной ширины."
+    },
+    {
+      "id": "c-090a7a79c87b",
+      "number": 10,
+      "body": "Тут все еще не вижу пунктировной линии на графике пульса куда-то она пропала. На остальных графиках типа шаги калорий сонтирная линия есть.",
+      "anchor": {
+        "artboardId": "dash-360",
+        "dcId": "bento-stat-rhr",
+        "path": "#bentoStatRhr",
+        "tag": "div",
+        "text": "Пульс покоя ↓ 2 55уд/мин 57",
+        "html": "<div class=\"panel bento-stat\" id=\"bentoStatRhr\" data-dc-id=\"bento-stat-rhr\"><div class=\"bento-stat-top\"><span class=\"bento-stat-label\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z\"></path></svg>Пульс покоя</span><span class=\"bento-delta good\">↓ 2<span class=\"bento-delta-unit\"> уд/мин</span></span></div>\n      <div class=\"bento-stat-value\">55<small>уд/мин</small></div>\n      <div class=\"bento-stat-spark\"><span class=\"bento-stat-goal\"><span class=\"bento-goal-suffix\">7 дней </span><b>57</b></span><svg class=\"bento-spark\" viewBox=\"0 0 88 27\" width=\"88\" height=\"27\" aria-hidden=\"true\"><path d=\"M3.0,15.6 Q16.7,3.0 23.5,7.2 Q30.3,11.4 37.2,15.6 Q44.0,19.8 50.8,21.9 Q57.7,24.0 64.5,13.5 Q71.3,3.0 78.2,13.5 L85.0,24.0\" fill=\"none\" stroke=\"var(--b-rhr)\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path><circle cx=\"85\" cy=\"24\" r=\"2.4\" fill=\"var(--b-rhr)\"></circle></svg></div>\n      <span class=\"bento-mini-track\"><i style=\"width:100%;background:var(--b-rhr)\"></i></span></div>",
+        "rect": {
+          "x": 181.5,
+          "y": 676.8046875,
+          "width": 154.5,
+          "height": 111.265625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797586257056,
+      "sentAt": 1797586423765,
+      "resolvedAt": 1797586463372,
+      "resolution": "Передали 7-дневное среднее RHR как базовый ориентир (goal) в bentoSparkline(), чтобы на графике пульса покоя рисовалась та же пунктирная линия, что и в шагах/калориях/сне."
+    },
+    {
+      "id": "c-7934c890b864",
+      "number": 11,
+      "body": "Не понял, что за розовая линия сегодня взялась убери ее, пускай у нас будет типа линия обозначающая цель и все",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "bento-week",
+        "path": "#view-dashboard > div:nth-of-type(2) > article:nth-of-type(5)",
+        "tag": "article",
+        "text": "Шаги: текущая неделя Дневные значения, цель и среднее предыдущей недели цель ниже цели сегодня прошлая неделя 0к 4к 8к 11к 15к 10к пт сб вс пн вт ср чт Лучший день сб, 12 475 шагов Среднее за неделю 9",
+        "html": "<article class=\"panel bento-week\" data-dc-id=\"bento-week\">\n            <div class=\"panel-head bento-card-head\">\n              <div><h3>Шаги: текущая неделя</h3><p class=\"muted\">Дневные значения, цель и среднее предыдущей недели</p></div>\n              <div class=\"bento-chart-legend\"><span><i style=\"background:var(--b-steps)\"></i>цель</span><span><i style=\"background:#4a4a4a\"></i>ниже цели</span><span><i style=\"background:var(--pink)\"></i>сегодня</span><span><i style=\"background:#262626\"></i>прошлая неделя</span></div>\n            </div>\n            <div class=\"bento-chart-host\" id=\"bentoWeekChart\" data-dc-id=\"bento-week-chart\"><svg class=\"bento-chart-svg\" viewBox=\"0 0 614 208\" width=\"614\" height=\"208\" role=\"img\"><line x1=\"38\" y1=\"184\" x2=\"602\" y2=\"184\" class=\"b-grid\"></line><text x=\"31\" y=\"187.5\" text-anchor=\"end\" class=\"b-axis\">0к</text><line x1=\"38\" y1=\"142\" x2=\"602\" y2=\"142\" class=\"b-grid\"></line><text x=\"31\" y=\"145.5\" text-anchor=\"end\" class=\"b-axis\">4к</text><line x1=\"38\" y1=\"100\" x2=\"602\" y2=\"100\" class=\"b-grid\"></line><text x=\"31\" y=\"103.5\" text-anchor=\"end\" class=\"b-axis\">8к</text><line x1=\"38\" y1=\"58\" x2=\"602\" y2=\"58\" class=\"b-grid\"></line><text x=\"31\" y=\"61.5\" text-anchor",
+        "rect": {
+          "x": 264,
+          "y": 1060.8515625,
+          "width": 657.4140625,
+          "height": 466.390625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797586333626,
+      "sentAt": 1797586423765,
+      "resolvedAt": 1797586463372,
+      "resolution": "Убрали розовую пунктирную линию среднего прошлой недели (.b-avg) из renderBentoWeek(), оставив только линию цели (.b-goal)."
+    },
+    {
+      "id": "c-56e45703f0bd",
+      "number": 12,
+      "body": "Почему тренировка выбирается в дизайн Канвасе как цельная страница? Я хочу, чтобы можно было выбрать каждый элемент конкретный исправь это .",
+      "anchor": {
+        "artboardId": "wo-sport-1440",
+        "dcId": "workout-swim-detail",
+        "path": "#workoutPage",
+        "tag": "div",
+        "text": "← Назад к тренировкам Mi Fitness ТРЕНИРОВКА MI FITNESS Плавание в бассейне 17 дек. 2026 г. 08:30 — 09:18 0 ч 48 мин Вольный Данные импортированы из Mi Fitness. Длительность 0 ч 48 мин 08:30 — 09:18 Ак",
+        "html": "<div id=\"workoutPage\" data-dc-id=\"workout-swim-detail\"><div class=\"wo-page\">\n    <div class=\"wo-top-nav\">\n      <button class=\"btn outline wo-back\" type=\"button\" id=\"woBackBtn\">← Назад к тренировкам</button>\n      <div class=\"source-tags\"><span class=\"gym-tag miband\">Mi Fitness</span></div>\n    </div>\n    <div class=\"panel wo-hero\">\n      <div class=\"wo-hero-top\">\n        <div class=\"wo-hero-main\">\n          <div class=\"wo-hero-icon cat-swimming\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"6.5\" r=\"2\"></circle><path d=\"M4.5 13.5l4.5-3 4 2.5 3.5-2.8 3.5 1.8\"></path><path d=\"M3 17.2c1.5 1.1 3 1.1 4.5 0s3-1.1 4.5 0 3 1.1 4.5 0 3-1.1 4.5 0\"></path><path d=\"M3 20.4c1.5 1.1 3 1.1 4.5 0s3-1.1 4.5 0 3 1.1 4.5 0 3-1.1 4.5 0\"></path></svg></div>\n          <div>\n            <div class=\"eyebrow\">ТРЕНИРОВКА MI FITNESS</div>\n            <h2 class=\"wo-hero-title\">Плавание в бассейне</h2>\n            <div class=\"wo-hero-meta\"><span>17 дек. 2026 г.</span><span>08:30 — 09:18</span><span>0 ч 48 мин</span><span>Вольный</span></div>\n          </div>\n        </div>\n      </div>\n      <div class=\"wo-hero-note\">Данные импортированы из Mi Fitness.</div>\n    </div>\n    <div class=\"wo-kpis",
+        "rect": {
+          "x": 264,
+          "y": 28,
+          "width": 1137,
+          "height": 2245.4765625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797586420256,
+      "sentAt": 1797586423765,
+      "resolvedAt": 1797586463372,
+      "resolution": "Добавили индивидуальные атрибуты data-dc-id на все блоки, KPI-карточки, графики, панели сравнения, упражнения и сплиты внутри #workoutPage (включая префикс snow- для второй тренировки)."
+    },
+    {
+      "id": "c-c20dda30553a",
+      "number": 13,
+      "body": "Карточка выглядит ебано сверху какой-то большой отстуйк по кнопка открыть должна быть сверху на уровне плавания в бассейне, то есть выголовка и строка, которая идет ниже со временем, должна быть под заголовком. Сейчас кнопк открыть как будто разделяет заголовок и текст снизу",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "bento-wo-card-2041",
+        "path": "#bentoWoGrid > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Плавание в бассейне 08:30–09:18 · 48 мин · Плавание в бассейне Открыть → Дистанция 1500 м Темп 1'55\"/100м Средний пульс 138 уд/мин Максимум 164 уд/мин Калории 390 ккал Нагрузка 72 TL Пульсовые зоны 48",
+        "html": "<div class=\"bento-wo-block primary\" data-dc-id=\"bento-wo-card-2041\">\n    <div class=\"bento-wo-head\"><span class=\"bento-wo-icon cat-swimming\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"6.5\" r=\"2\"></circle><path d=\"M4.5 13.5l4.5-3 4 2.5 3.5-2.8 3.5 1.8\"></path><path d=\"M3 17.2c1.5 1.1 3 1.1 4.5 0s3-1.1 4.5 0 3 1.1 4.5 0 3-1.1 4.5 0\"></path><path d=\"M3 20.4c1.5 1.1 3 1.1 4.5 0s3-1.1 4.5 0 3 1.1 4.5 0 3-1.1 4.5 0\"></path></svg></span><div class=\"bento-wo-head-text\"><h4>Плавание в бассейне</h4><p>08:30–09:18 · 48 мин · Плавание в бассейне</p></div><button type=\"button\" class=\"bento-wo-open\" data-id=\"2041\">Открыть →</button></div>\n    <div class=\"bento-wo-metrics\"><div class=\"bento-wo-metric\"><span>Дистанция</span><b>1500<small> м</small></b></div><div class=\"bento-wo-metric\"><span>Темп</span><b>1'55\"/100м</b></div><div class=\"bento-wo-metric\"><span>Средний пульс</span><b>138<small> уд/мин</small></b></div><div class=\"bento-wo-metric\"><span>Максимум</span><b>164<small> уд/мин</small></b></div><div class=\"bento-wo-metric\"><span>Калории</span><b>390<small> ккал</small></b></div><div class=\"bento-wo-metric\"><span>Нагрузка</span><b>72<small> TL</small></b></div></div>\n  ",
+        "rect": {
+          "x": 289,
+          "y": 2019.3828125,
+          "width": 536.4921875,
+          "height": 313.890625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797586532630,
+      "sentAt": 1797586634270,
+      "resolvedAt": 1797586698324,
+      "resolution": "Обнулили дефолтный margin у h4 и перевели .bento-wo-head на 3-колоночную сетку (иконка, заголовок + кнопка «Открыть →» строго на одной верхней строке, время/спорт — под заголовком)."
+    },
+    {
+      "id": "c-7246c954ffc6",
+      "number": 14,
+      "body": "Что оставалось активностью по дням, почему она так сузилась? Сделая, чтобы она выглядела как на остальных экранах.",
+      "anchor": {
+        "artboardId": "workouts-1440",
+        "dcId": "workouts-heatmap",
+        "path": "#woHeatPanel",
+        "tag": "div",
+        "text": "Активность по дням 34 тренировок за год · нажмите на день, чтобы отфильтровать",
+        "html": "<div class=\"panel\" id=\"woHeatPanel\" data-dc-id=\"workouts-heatmap\">\n          <div class=\"panel-head\"><div><h3>Активность по дням</h3><p class=\"muted\" id=\"woHeatSub\">34 тренировок за год · нажмите на день, чтобы отфильтровать</p></div></div>\n          <div class=\"heatmap-wrap wo-heatmap-wrap\"><canvas id=\"workoutHeatmapChart\" style=\"height: 63px; width: 316px;\" width=\"632\" height=\"380\"></canvas></div>\n        </div>",
+        "rect": {
+          "x": 264,
+          "y": 198.5,
+          "width": 1148,
+          "height": 181
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797586593305,
+      "sentAt": 1797586634270,
+      "resolvedAt": 1797586698324,
+      "resolution": "Устранили сжатие #workoutHeatmapChart на 1440px: добавили ResizeObserver и load-перерисовку, фоллбэк ширины от viewport и минимальный размер клетки 14px на десктопе."
+    },
+    {
+      "id": "c-3a99a9412fd2",
+      "number": 15,
+      "body": "графики на полной страницы выглядят странно перерисуй что бы былолучше",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "bento-stat-calories",
+        "path": "#bentoStatCalories",
+        "tag": "div",
+        "text": "Калории ↑ 24% 645ккал 129% от цели",
+        "html": "<div class=\"panel bento-stat\" id=\"bentoStatCalories\" data-dc-id=\"bento-stat-calories\"><div class=\"bento-stat-top\"><span class=\"bento-stat-label\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22c4 0 6.5-2.6 6.5-6.2 0-4.6-4.4-6.1-4.4-10.3-2.6 1.4-4 3.4-4 5.6 0 1.4.5 2.3.5 3.1 0 1-.7 1.8-1.6 1.8-1 0-1.7-.8-1.7-2C5.9 16.4 8 22 12 22Z\"></path></svg>Калории</span><span class=\"bento-delta good\">↑ 24%</span></div>\n      <div class=\"bento-stat-value\">645<small>ккал</small></div>\n      <div class=\"bento-stat-spark\"><span class=\"bento-stat-goal\"><b>129%</b><span class=\"bento-goal-suffix\"> от цели</span></span><svg class=\"bento-spark\" viewBox=\"0 0 88 27\" width=\"88\" height=\"27\" aria-hidden=\"true\"><line x1=\"3\" y1=\"17.03932584269663\" x2=\"85\" y2=\"17.03932584269663\" stroke=\"#5c5c5c\" stroke-width=\"1\" stroke-dasharray=\"2 3\"></line><path d=\"M3.0,5.2 Q16.7,3.0 23.5,10.8 Q30.3,18.5 37.2,16.7 Q44.0,14.9 50.8,19.4 Q57.7,24.0 64.5,22.8 Q71.3,21.6 78.2,15.1 L85.0,8.5\" fill=\"none\" stroke=\"var(--b-calories)\" stroke-width=\"1.7\" stroke-linecap=\"round\"></path><circle cx=\"85\" cy=\"8.485955056179776\" r=\"2.",
+        "rect": {
+          "x": 839.4921875,
+          "y": 101.5,
+          "width": 177.8359375,
+          "height": 256.765625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797587463026,
+      "sentAt": 1797587467485,
+      "resolvedAt": 1797587522851,
+      "resolution": "Устранили обрезку спарклайнов на 1440px (width: 74px; padding: 15px в .bento-stat), разделили 7-дневные кривые по разным паттернам, добавили мягкую заливку под линией и сгладили кривую суточного пульса."
+    },
+    {
+      "id": "c-97ac2db98a8e",
+      "number": 16,
+      "body": "сделай что бы по умолчание не была выбранна какая то мыщца показывалась общая инфа",
+      "anchor": {
+        "artboardId": "recovery-1440",
+        "dcId": "muscle-fatigue-card",
+        "path": "#app > section:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(2)",
+        "tag": "section",
+        "text": "Усталость мышц Только вкладка усталости: силовые Open Gym (RIR / %1ПМ) + плавание, сноуборд, бег и теннис из Mi Fitness Все тренировки Только зал Спорт и кардио Утомлена Восстанавливается Готова Устал",
+        "html": "<section class=\"panel muscle-panel\" data-dc-id=\"muscle-fatigue-card\">\n          <div class=\"panel-head\">\n            <div>\n              <h3>Усталость мышц</h3>\n              <p>Только вкладка усталости: силовые Open Gym (RIR / %1ПМ) + плавание, сноуборд, бег и теннис из Mi Fitness</p>\n            </div>\n            <div class=\"muscle-controls\">\n              <div class=\"pills\" id=\"muscleSourceFilter\" data-dc-id=\"muscle-source-filter\">\n                <button type=\"button\" class=\"active\" data-filter=\"all\">Все тренировки</button>\n                <button type=\"button\" data-filter=\"gym\">Только зал</button>\n                <button type=\"button\" data-filter=\"sport\">Спорт и кардио</button>\n              </div>\n              <button type=\"button\" class=\"rec-info-btn\" data-dc-id=\"info-muscle\" data-tip=\"Остаточная усталость мышц рассчитывается по силовым тренировкам Open Gym (RIR и %1ПМ) и несиловым нагрузкам Mi Fitness: плавание, сноуборд, бег, теннис. Усталость спадает экспоненциально с периодом полураспада 24–48 ч: &lt;25% — мышца готова, 25–50% — восстанавливается, &gt;50% — утомлена. Пол анатомического силуэта берётся из Настроек → Физиология и модель нагрузки.\" aria-label=\"Информацион",
+        "rect": {
+          "x": 264,
+          "y": 685.71875,
+          "width": 1133,
+          "height": 731.75
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797856405645,
+      "sentAt": 1797856470373,
+      "resolvedAt": 1797856545971,
+      "resolution": "Убрал предвыбранную мышцу: по умолчанию силуэт и список без выделения, в инспекторе показывается общая сводка по усталости (сколько утомлено/восстанавливается/готово и топ нагруженных мышц); мышца выбирается кликом и снимается повторным кликом."
+    },
+    {
+      "id": "c-67654ef163e2",
+      "number": 17,
+      "body": "исправь отображение",
+      "anchor": {
+        "artboardId": "recovery-1440",
+        "dcId": "kpi-acwr",
+        "path": "#app > section:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "ACWR (EWMA 7/28) Оптимум 1.12 Коридор 0.8–1.3 · скачок выше 1.5",
+        "html": "<div class=\"kpi-tile\" data-dc-id=\"kpi-acwr\">\n              <div class=\"kpi-tile-top\"><span>ACWR (EWMA 7/28)</span><span class=\"rec-kpi-tools\"><span class=\"badge good\">Оптимум</span><button type=\"button\" class=\"rec-info-btn\" data-dc-id=\"info-acwr\" data-tip=\"ACWR (EWMA 7/28) — отношение острой нагрузки за последние 7 дней к хронической за 28 дней со сглаживанием. Коридор 0.8–1.3 считается оптимальным: выше 1.5 — резкий скачок и риск перегрузки (Gabbett), ниже 0.8 — нагрузка недостаточна для поддержания формы.\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg></button></span></div>\n              <div class=\"kpi-tile-val\">1.12</div>\n              <div class=\"kpi-corridor\">\n                <div class=\"kpi-corridor-ok\" style=\"left:30%;width:35%\"></div>\n                <span class=\"kpi-corridor-pin\" style=\"left:52%\"></span>\n              </div>\n              <div class=\"kpi-tile-note\">Коридор 0.8–1.3 · скачок выше 1.5</div>\n            </div>",
+        "rect": {
+          "x": 663.0703125,
+          "y": 174,
+          "width": 160.421875,
+          "height": 242.359375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797856424024,
+      "sentAt": 1797856470373,
+      "resolvedAt": 1797856545971,
+      "resolution": "Исправил отображение плитки ACWR: инфо-кнопка вынесена из потока, заголовок и бейдж статуса перестроены в чистую вертикальную колонку без наложения и обрезки."
+    },
+    {
+      "id": "c-344bc237a4f4",
+      "number": 18,
+      "body": "подсказка всегда должна быть сверху справа карточки",
+      "anchor": {
+        "artboardId": "recovery-1440",
+        "dcId": "info-hints",
+        "path": "#app > section:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
+        "tag": "button",
+        "text": "",
+        "html": "<button type=\"button\" class=\"rec-info-btn\" data-dc-id=\"info-hints\" data-tip=\"Рекомендации собираются по научным порогам: вегетатика (Buchheit, 2014), скачок нагрузки ACWR (Gabbett), монотонность (Foster, 1998), долг сна (Kitamura, 2016) и остаточная усталость мышц. Красные строки — повод снизить нагрузку, жёлтые — предупреждение, зелёные — всё в пределах нормы.\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg></button>",
+        "rect": {
+          "x": 1112.125,
+          "y": 252.75,
+          "width": 24,
+          "height": 24
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797856451400,
+      "sentAt": 1797856470373,
+      "resolvedAt": 1797856545971,
+      "resolution": "Инфо-кнопка на всех карточках «Состояния» теперь абсолютно позиционирована в правом верхнем углу карточки, с отступом контента, чтобы не перекрывать заголовки и легенды."
+    },
+    {
+      "id": "c-581beffce152",
+      "number": 19,
+      "body": "Растении здесь пункты настроек, чтобы они занимали все пространство, сейчас они прожаты клево, мокрают так не круто.",
+      "anchor": {
+        "artboardId": "settings-1440",
+        "dcId": "view-settings",
+        "path": "#view-settings",
+        "tag": "section",
+        "text": "НАСТРОЙКИ Настройки Выберите раздел настроек Интеграции Mi Fitness, Open Gym и импорт архива → Тренировки Объединение записей Open Gym и Mi Fitness → Цели Дневные и недельные цели по активности и сну ",
+        "html": "<section class=\"view\" id=\"view-settings\" data-dc-id=\"view-settings\">\n        <div class=\"wo-page settings-page\">\n\n          <div class=\"wo-top-nav\" id=\"settingsTopNav\" hidden=\"\">\n\n            <button class=\"btn outline wo-back settings-back\" id=\"settingsBack\" type=\"button\" hidden=\"\">← Назад к настройкам</button>\n\n          </div>\n\n          <div class=\"panel wo-hero settings-hero\">\n\n            <div class=\"wo-hero-top\">\n\n              <div class=\"wo-hero-main\">\n\n                <div class=\"wo-hero-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path id=\"settingsHeroIconPath\" d=\"M4 6h5M13 6h7M4 12h11M19 12h1M4 18h3M11 18h9\"></path></svg></div>\n\n                <div>\n\n                  <div class=\"eyebrow\">НАСТРОЙКИ</div>\n\n                  <h2 class=\"wo-hero-title\" id=\"settingsTitle\">Настройки</h2>\n\n                  <div class=\"wo-hero-meta\"><span id=\"settingsSub\">Выберите раздел настроек</span></div>\n\n                </div>\n\n              </div>\n\n            </div>\n\n          </div>\n        <div id=\"settingsHub\" class=\"settings-hub\" data-dc-id=\"settings-categories\">\n      <button type=\"button\" class=\"settings-category\" data-settings-cat=\"integrations\" data-dc-id=\"settings-cat-i",
+        "rect": {
+          "x": 264,
+          "y": 28,
+          "width": 1148,
+          "height": 379.4609375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797858736382,
+      "sentAt": 1797858812105,
+      "resolvedAt": 1797858841930,
+      "resolution": "Растянул плитки разделов настроек на всю доступную ширину контента: убрал ограничение max-width у сетки категорий, карточки занимают всё пространство в две колонки."
+    },
+    {
+      "id": "c-139de04884a0",
+      "number": 20,
+      "body": "Сделать, чтобы эти плашки были на весь экран, сейчас они занимают часть экрана",
+      "anchor": {
+        "artboardId": "settings-integrations-1440",
+        "dcId": "settings-xiaomi",
+        "path": "#settingsDetail > div:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Mi Fitness (Xiaomi) Шаги, сон, пульс, стресс, SpO₂, калории и тренировки. Данные можно получать из облака Xiaomi или загрузить ZIP-архивом. Автообновление: раз в час · последние 14 дн. Аккаунт подключ",
+        "html": "<div class=\"panel\" data-dc-id=\"settings-xiaomi\">\n          <h3>Mi Fitness (Xiaomi)</h3>\n          <p class=\"muted\">Шаги, сон, пульс, стресс, SpO₂, калории и тренировки. Данные можно получать из облака Xiaomi или загрузить ZIP-архивом.</p>\n          <p class=\"tiny muted\" id=\"xiaomiSchedule\">Автообновление: раз в час · последние 14 дн.</p>\n          <div id=\"xiaomiConnected\">\n            <div class=\"gym-state\">\n              <div class=\"gym-connected\"><span class=\"gym-dot\"></span>Аккаунт подключён</div>\n              <p class=\"tiny muted\">Регион: <span id=\"xiaomiRegion\">ru</span></p>\n              <p class=\"tiny muted\">Последняя синхронизация: <span id=\"xiaomiLastSync\">17.12, 21:05</span></p>\n              <p class=\"tiny muted\">Загружено: <span id=\"xiaomiCounts\">365 показ. · 34 трен.</span></p>\n            </div>\n            <div class=\"xiaomi-window\">\n              <div class=\"xiaomi-window-head\"><span>Глубина синхронизации</span><b id=\"xiaomiWindowBadge\">14 дн.</b></div>\n              <div class=\"pills xiaomi-days-pills\" id=\"xiaomiDaysPills\">\n                <button type=\"button\" data-days=\"3\">3 дн</button>\n                <button type=\"button\" data-days=\"7\">7 дн</button>\n         ",
+        "rect": {
+          "x": 264,
+          "y": 211.1796875,
+          "width": 860,
+          "height": 365
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797858764387,
+      "sentAt": 1797858812105,
+      "resolvedAt": 1797858841930,
+      "resolution": "Сделал панели внутри разделов настроек на всю ширину экрана: убрал ограничение max-width у settings-detail и растянул карточки Mi Fitness, Open Gym и импорта на весь контент."
+    },
+    {
+      "id": "c-528b3a1542b1",
+      "number": 21,
+      "body": "Прижме эту надпись к низу экрана, чтобы она всегда отображалась в самом низу, но не перекрывала элементы, то есть если идет скрол, она просто должна быть самым низу. Это чистый футер.",
+      "anchor": {
+        "artboardId": "settings-workouts-1440",
+        "dcId": "app-footer",
+        "path": "#app > section:nth-of-type(1) > footer:nth-of-type(1)",
+        "tag": "footer",
+        "text": "openGym dashboard Ваши данные изолированы и доступны только вашему аккаунту.",
+        "html": "<footer data-dc-id=\"app-footer\">openGym dashboard <span>Ваши данные изолированы и доступны только вашему аккаунту.</span></footer>",
+        "rect": {
+          "x": 264,
+          "y": 462.6796875,
+          "width": 1148,
+          "height": 39
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797858809153,
+      "sentAt": 1797858812105,
+      "resolvedAt": 1797858841930,
+      "resolution": "Прижал футер к низу: main-area стал flex-колонкой с min-height: 100vh и margin-top: auto у футера — он всегда внизу экрана или контента и не перекрывает элементы при скролле."
+    },
+    {
+      "id": "c-1501a020fbc7",
+      "number": 22,
+      "body": "Заменить здесь стрелки вправо на галку или стрелку без хвоста как это называется.",
+      "anchor": {
+        "artboardId": "settings-1440",
+        "dcId": "settings-cat-workouts",
+        "path": "#settingsHub > button:nth-of-type(2)",
+        "tag": "button",
+        "text": "Тренировки Объединение записей Open Gym и Mi Fitness →",
+        "html": "<button type=\"button\" class=\"settings-category\" data-settings-cat=\"workouts\" data-dc-id=\"settings-cat-workouts\">\n        <span class=\"settings-category-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11\"></path></svg></span>\n        <span class=\"settings-category-text\"><b>Тренировки</b><small>Объединение записей Open Gym и Mi Fitness</small></span>\n        <span class=\"settings-category-arrow\" aria-hidden=\"true\">→</span>\n      </button>",
+        "rect": {
+          "x": 845,
+          "y": 160.1796875,
+          "width": 567,
+          "height": 74.09375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797858931249,
+      "sentAt": 1797859029298,
+      "resolvedAt": 1797859124858,
+      "resolution": "Заменил стрелки → у плиток разделов настроек на компактный шеврон (стрелку без хвоста) в виде SVG."
+    },
+    {
+      "id": "c-44a10b505530",
+      "number": 23,
+      "body": "Этот импорт данных относится к Сяоме, пуская они будут в одной плашке.",
+      "anchor": {
+        "artboardId": "settings-integrations-1440",
+        "dcId": "settings-import",
+        "path": "#settingsDetail > div:nth-of-type(1) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "Импорт данных Загрузите ZIP-архив и введите пароль от него. Пароль используется только для чтения архива и не сохраняется. Загрузить архив История импортов Скрыть НАЧАЛО ФАЙЛ СТАТУС ПРОГРЕСС 17.12, 19",
+        "html": "<div class=\"panel\" data-dc-id=\"settings-import\">\n          <h3>Импорт данных</h3>\n              <p class=\"muted\">Загрузите ZIP-архив и введите пароль от него. Пароль используется только для чтения архива и не сохраняется.</p>\n              <div class=\"actions\"><button class=\"btn primary\" id=\"importOpen2\" type=\"button\">Загрузить архив</button></div>\n              <div id=\"importStatus\" class=\"import-status-inline\">\n                <div class=\"import-status-head\"><b>История импортов</b><button class=\"text-btn\" type=\"button\" id=\"importStatusClose\">Скрыть</button></div>\n                <div class=\"import-table-wrap\"><table class=\"import-table\"><thead><tr><th>Начало</th><th>Файл</th><th>Статус</th><th>Прогресс</th></tr></thead><tbody id=\"importRows\">\n                  <tr><td>17.12, 19:40</td><td class=\"import-file\">mi_fitness_20261217.zip</td><td><span class=\"import-state ok\">Готово · 365 показ. / 34 трен.</span></td><td><div class=\"import-progress done\"><div class=\"import-progress-track\"><div class=\"import-progress-bar\" style=\"width:100%\"></div></div></div></td></tr>\n                  <tr><td>10.12, 14:12</td><td class=\"import-file\">mi_fitness_backup.zip</td><td><span class=\"import-st",
+        "rect": {
+          "x": 264,
+          "y": 905.1796875,
+          "width": 1148,
+          "height": 310.1875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797858960675,
+      "sentAt": 1797859029298,
+      "resolvedAt": 1797859124858,
+      "resolution": "Перенёс импорт данных внутрь плашки Mi Fitness (Xiaomi) отдельным блоком «Импорт через файл»; отдельная плашка импорта убрана."
+    },
+    {
+      "id": "c-dffebe694998",
+      "number": 24,
+      "body": "Почему здесь прижаток вверху? Сделай по центру как везде",
+      "anchor": {
+        "artboardId": "auth-844",
+        "dcId": "auth-page",
+        "path": "#auth",
+        "tag": "main",
+        "text": "openGym dashboard Имя пользователя Пароль Войти",
+        "html": "<main id=\"auth\" class=\"auth-wrap\" data-dc-id=\"auth-page\">\n    <section class=\"auth-card\" data-dc-id=\"auth-card\">\n      <h1 class=\"auth-logo\" aria-label=\"openGym dashboard\" data-dc-id=\"auth-logo\">\n        <span class=\"logo-line\">\n          <svg viewBox=\"80 169 352 174\" aria-hidden=\"true\"><path d=\"M80 242h352v28H80zM80 199h36v114H80zM131 169h47v174h-47zM334 169h47v174h-47zM396 199h36v114h-36z\"></path></svg>\n          <span class=\"logo-word\">open<span>Gym</span></span>\n        </span>\n        <span class=\"logo-caption\">dashboard</span>\n      </h1>\n      <form id=\"authForm\" data-dc-id=\"auth-form\">\n        <label>Имя пользователя<input name=\"username\" value=\"qunetol\" autocomplete=\"username\" required=\"\" minlength=\"2\" maxlength=\"40\"></label>\n        <label>Пароль<input name=\"password\" type=\"password\" value=\"••••••••••••\" autocomplete=\"current-password\" required=\"\" minlength=\"12\"></label>\n        <label id=\"confirmField\" hidden=\"\">Повторите пароль<input name=\"confirm\" type=\"password\" value=\"••••••••••••\" autocomplete=\"new-password\" minlength=\"12\" disabled=\"\"></label>\n        <button class=\"btn primary full\" type=\"submit\" id=\"authSubmit\" data-dc-id=\"auth-submit\">Войти</button>\n      </form>",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 540
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797858998479,
+      "sentAt": 1797859029298,
+      "resolvedAt": 1797859124858,
+      "resolution": "Убрал правило, прижимавшее карточку входа к верху в низком landscape-окне; теперь на 844px страница входа центрируется по вертикали и горизонтали, как на остальных разрешениях."
+    },
+    {
+      "id": "c-fd21bc9df3c6",
+      "number": 25,
+      "body": "сейчас не везде на макетаз правильно отрисовано меню, тут правильно, давай продумаем варианты как меню сократить предложи варианты как его исправить",
+      "anchor": {
+        "artboardId": "recovery-390",
+        "dcId": "sidebar",
+        "path": "#app > aside:nth-of-type(1)",
+        "tag": "aside",
+        "text": "Обзор Состояние Статистика Тренировки Сравнение Настройки",
+        "html": "<aside class=\"sidebar\" data-dc-id=\"sidebar\">\n      <a class=\"brand\" href=\"#\" aria-label=\"openGym dashboard\" data-dc-id=\"brand-logo\">\n        <span class=\"brand-logo\">\n          <span class=\"logo-line\">\n            <svg viewBox=\"80 169 352 174\" aria-hidden=\"true\"><path d=\"M80 242h352v28H80zM80 199h36v114H80zM131 169h47v174h-47zM334 169h47v174h-47zM396 199h36v114h-36z\"></path></svg>\n            <span class=\"logo-word\">open<span>Gym</span></span>\n          </span>\n          <span class=\"logo-caption\">dashboard</span>\n        </span>\n      </a>\n      <div class=\"side-label\">РАЗДЕЛЫ</div>\n      <nav class=\"nav\" data-dc-id=\"main-nav\">\n        <a class=\"nav-item\" href=\"#\" data-dc-id=\"nav-dashboard\"><span class=\"nav-icon\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" rx=\"1.5\"></rect><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" rx=\"1.5\"></rect><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" rx=\"1.5\"></rect><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" rx=\"1.5\"></rect></svg></span>Обзор</a>\n        <a class=\"nav-item active\" href=\"#\" data-dc-id=\"nav-recovery\"><span class=\"nav-icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 1",
+        "rect": {
+          "x": 0,
+          "y": 5104,
+          "width": 375,
+          "height": 60
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797936026896,
+      "sentAt": 1797936029066,
+      "resolvedAt": 1797938988009,
+      "resolution": "Реализован выбранный вариант 2: на мобильных (≤960px) в нижнем меню остаются Обзор, Состояние, Статистика, Тренировки и «Ещё»; Сравнение, Настройки и Профиль перенесены в шторку «Ещё». На десктопе сохранено полное меню из 6 пунктов. Также обновлён интерфейс приложения."
+    },
+    {
+      "id": "c-3e1429c42e20",
+      "number": 26,
+      "body": "Хочу, чтобы при клике на день здесь переключался дашборд на нужный день.",
+      "anchor": {
+        "artboardId": "dash-844",
+        "dcId": "bento-sleep-week",
+        "path": "#bentoSleepWeek",
+        "tag": "div",
+        "text": "",
+        "html": "<div class=\"bento-sleep-week\" id=\"bentoSleepWeek\" data-dc-id=\"bento-sleep-week\"><span class=\" \" title=\"11.12.26 · 6ч 51м\"><i style=\"height:25.5%\"></i></span><span class=\" \" title=\"12.12.26 · 6ч 32м\"><i style=\"height:16%\"></i></span><span class=\" \" title=\"13.12.26 · 6ч 42м\"><i style=\"height:21%\"></i></span><span class=\" goal\" title=\"14.12.26 · 7ч 34м\"><i style=\"height:47%\"></i></span><span class=\" \" title=\"15.12.26 · 7ч 05м\"><i style=\"height:32.5%\"></i></span><span class=\" goal\" title=\"16.12.26 · 8ч 00м\"><i style=\"height:60%\"></i></span><span class=\"today goal\" title=\"17.12.26 · 7ч 42м\"><i style=\"height:51%\"></i></span></div>",
+        "rect": {
+          "x": 28,
+          "y": 1617.40625,
+          "width": 777,
+          "height": 44
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797949253961,
+      "sentAt": 1797949357997,
+      "resolvedAt": 1797949511764,
+      "resolution": "Неделя сна в дашборде теперь кликабельна: клик или Enter/Space по дню переключает выбранную дату и перерисовывает сводку дня; добавлены hover/focus-состояния и подсказка «нажмите, чтобы открыть день»."
+    },
+    {
+      "id": "c-0c3874a5ca08",
+      "number": 27,
+      "body": "Тут то же самое по клику на день идет переключение на другой день",
+      "anchor": {
+        "artboardId": "dash-844",
+        "dcId": "bento-week-chart",
+        "path": "#bentoWeekChart",
+        "tag": "div",
+        "text": "0к 4к 7к 11к 15к 10к пт сб вс пн вт ср чт",
+        "html": "<div class=\"bento-chart-host\" id=\"bentoWeekChart\" data-dc-id=\"bento-week-chart\"><svg class=\"bento-chart-svg\" viewBox=\"0 0 777 208\" width=\"777\" height=\"208\" role=\"img\"><line x1=\"38\" y1=\"184\" x2=\"765\" y2=\"184\" class=\"b-grid\"></line><text x=\"31\" y=\"187.5\" text-anchor=\"end\" class=\"b-axis\">0к</text><line x1=\"38\" y1=\"142\" x2=\"765\" y2=\"142\" class=\"b-grid\"></line><text x=\"31\" y=\"145.5\" text-anchor=\"end\" class=\"b-axis\">4к</text><line x1=\"38\" y1=\"100\" x2=\"765\" y2=\"100\" class=\"b-grid\"></line><text x=\"31\" y=\"103.5\" text-anchor=\"end\" class=\"b-axis\">7к</text><line x1=\"38\" y1=\"58\" x2=\"765\" y2=\"58\" class=\"b-grid\"></line><text x=\"31\" y=\"61.5\" text-anchor=\"end\" class=\"b-axis\">11к</text><line x1=\"38\" y1=\"16\" x2=\"765\" y2=\"16\" class=\"b-grid\"></line><text x=\"31\" y=\"19.5\" text-anchor=\"end\" class=\"b-axis\">15к</text><line x1=\"38\" y1=\"71.6674957875311\" x2=\"765\" y2=\"71.6674957875311\" class=\"b-goal\"></line><text x=\"763\" y=\"66.6674957875311\" text-anchor=\"end\" class=\"b-goal-label\">10к</text><rect x=\"75.88857142857142\" y=\"31.27272727272728\" width=\"12.48\" height=\"152.72727272727272\" rx=\"3\" fill=\"#262626\"></rect><rect x=\"91.48857142857143\" y=\"52.3575383134077\" width=\"12.48\" height=\"131.6424616865923\" rx=\"4\" fill=\"",
+        "rect": {
+          "x": 28,
+          "y": 2143.0859375,
+          "width": 777,
+          "height": 208
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797949267194,
+      "sentAt": 1797949357997,
+      "resolvedAt": 1797949511764,
+      "resolution": "Столбцы графика шагов за неделю теперь кликабельны и с клавиатуры: клик по дню переключает дашборд на этот день и обновляет подпись, карточки и графики."
+    },
+    {
+      "id": "c-954529f3af11",
+      "number": 28,
+      "body": "Здесь подсказки хочу видеть варианты готовности, которые бывают в форме восстановления и остальные, которые есть также нужно сделать с остальными подсказками и пускай там будут все возможные варианты, указанные, которые бывают",
+      "anchor": {
+        "artboardId": "recovery-1440",
+        "dcId": "readiness-hero",
+        "path": "#app > section:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "ИНДЕКС СОСТОЯНИЯ Готовность организма В форме 84 / 100 Модель: Buchheit + Kitamura + PMC Вегетатика (35%) 88% RHR 54 (z −0.3) · Ночной провал 15.2% · Стресс 28 Сон и долг (35%) 76% 7ч 05м сегодня · До",
+        "html": "<article class=\"panel readiness-card\" data-dc-id=\"readiness-hero\">\n            <div class=\"panel-head\">\n              <div>\n                <span class=\"eyebrow\">ИНДЕКС СОСТОЯНИЯ</span>\n                <h3 style=\"margin-top:4px\">Готовность организма</h3>\n              </div>\n              <div class=\"rec-head-tools\"><span class=\"badge good\">В форме</span><button type=\"button\" class=\"rec-info-btn\" data-dc-id=\"info-readiness\" data-tip=\"Готовность организма — интегральный индекс 0–100. На 35% из вегетатики (утренний RHR, ночной провал ЧСС, стресс, SpO₂), на 35% из сна (длительность к норме OSD, накопленный долг, регулярность) и на 30% из баланса нагрузки (ACWR, TSB, монотонность). 75+ — в форме, 55–74 — умеренно, ниже 55 — восстановление.\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg></button></div>\n            </div>\n            <div class=\"readiness-score-row\">\n              <div class=\"readiness-big\"><b>84</b><span>/ 100</span></div>\n              <span class=\"tiny\">Модель: Buchheit + Kitamura + PMC<",
+        "rect": {
+          "x": 264,
+          "y": 174,
+          "width": 598.53125,
+          "height": 335
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797949327135,
+      "sentAt": 1797949357997,
+      "resolvedAt": 1797950770725,
+      "resolution": "Подсказки переделаны в богатые тултипы: каждый возможный вариант показан отдельной квадратной плашкой с цветным контуром/текстом, диапазоном и пояснением — для готовности («В форме», «Умеренно», «Восстановление», «Нет данных») и всех остальных метрик."
+    },
+    {
+      "id": "c-732141f08c6a",
+      "number": 29,
+      "body": "Сделай зеленой подсказки не голубым, а зеленым, потому что сейчас они именно голубы есть голубые, желтые и красные, пускай будет зеленые желтые красные.",
+      "anchor": {
+        "artboardId": "recovery-1440",
+        "dcId": "coach-insights",
+        "path": "#app > section:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "РЕКОМЕНДАЦИИ Научные подсказки на сегодня 3 вывода Системное окно для силовой TSB +6 · ACWR 1.12 Сердечно-сосудистая нагрузка сбалансирована, RHR в базовом коридоре (−0.3 SD). Можно планировать интенс",
+        "html": "<article class=\"panel hints-card\" data-dc-id=\"coach-insights\">\n            <div class=\"panel-head\">\n              <div>\n                <span class=\"eyebrow\">РЕКОМЕНДАЦИИ</span>\n                <h3 style=\"margin-top:4px\">Научные подсказки на сегодня</h3>\n              </div>\n              <div class=\"rec-head-tools\"><span class=\"badge info\">3 вывода</span><button type=\"button\" class=\"rec-info-btn\" data-dc-id=\"info-hints\" data-tip=\"Рекомендации собираются по научным порогам: вегетатика (Buchheit, 2014), скачок нагрузки ACWR (Gabbett), монотонность (Foster, 1998), долг сна (Kitamura, 2016) и остаточная усталость мышц. Красные строки — повод снизить нагрузку, жёлтые — предупреждение, зелёные — всё в пределах нормы.\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg></button></div>\n            </div>\n            <div class=\"hint-list\">\n              <div class=\"hint-row\">\n                <div class=\"hint-top\"><span>Системное окно для силовой</span><span class=\"hint-tag\">TSB +6 · ACWR 1.12</span></div>\n       ",
+        "rect": {
+          "x": 264,
+          "y": 523,
+          "width": 1132.9921875,
+          "height": 310.515625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1797949349015,
+      "sentAt": 1797949357997,
+      "resolvedAt": 1797949511764,
+      "resolution": "Заменил голубой/бирюзовый цвет зелёных подсказок на настоящий зелёный (#22c55e), сохранив жёлтые и красные уровни."
+    },
+    {
+      "id": "c-731f3f70697c",
+      "number": 31,
+      "body": "Тут выглядит странно и дублирует кнопку, которая находится ниже, надо переделать.",
+      "anchor": {
+        "artboardId": "wo-gym-360",
+        "dcId": "mobile-topbar",
+        "path": "#app > section:nth-of-type(1) > header:nth-of-type(1)",
+        "tag": "header",
+        "text": "Тренировки",
+        "html": "<header class=\"topbar\" data-dc-id=\"mobile-topbar\">\n        <div class=\"topbar-head\">\n          <button type=\"button\" class=\"tb-back-btn\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"></path></svg><span>Тренировки</span></button>\n          <div class=\"topbar-title\"><span class=\"breadcrumb\">ЗДОРОВЬЕ</span><h1>Тренировка</h1></div>\n        </div>\n      </header>",
+        "rect": {
+          "x": 13,
+          "y": 0,
+          "width": 323,
+          "height": 56
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798187423793,
+      "sentAt": 1798187485505,
+      "resolvedAt": 1798187565456,
+      "resolution": "Убрал дублирующую кнопку возврата «Тренировки» / «Настройки» из мобильной шапки — вернул логотип swyre, оставив единственную кнопку «← Назад» внутри страницы."
+    },
+    {
+      "id": "c-19531896dc0d",
+      "number": 32,
+      "body": "Тут не мэчится с интерфейсом. Давай подумаем над видом, как будет выглядеть эта плаща справа.",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "mobile-topbar",
+        "path": "#app > section:nth-of-type(1) > header:nth-of-type(1)",
+        "tag": "header",
+        "text": "84 В форме",
+        "html": "<header class=\"topbar\" data-dc-id=\"mobile-topbar\">\n        <div class=\"topbar-head\">\n          <a class=\"topbar-brand\" href=\"#\" aria-label=\"SWYRE dashboard — обзор\">\n            <span class=\"brand-logo\">\n              <span class=\"logo-line\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-8 -6 462 112\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#f74f9e\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 52L29 29C47 11 57 43 76 16\"></path><path d=\"M10 72L32 50C51 31 60 67 81 37L88 27\"></path><path d=\"M25 83L38 70C55 53 66 88 85 60L95 45\"></path></g><g fill=\"#d4d4d4\" transform=\"translate(118.3331 72.967) scale(1.13)\"><path transform=\"translate(0 0)\" d=\"M 27.2 1.2 C 22.03 1.2 17.77 0.45 14.43 -1.06 C 11.09 -2.57 8.6 -4.63 6.94 -7.25 C 5.29 -9.88 4.35 -12.85 4.13 -16.18 L 17.3 -16.18 C 17.5 -14.86 17.95 -13.64 18.66 -12.55 C 19.37 -11.45 20.41 -10.58 21.8 -9.92 C 23.19 -9.26 24.93 -8.93 27.03 -8.93 C 28.82 -8.93 30.34 -9.19 31.61 -9.71 C 32.88 -10.22 33.84 -10.95 34.49 -11.89 C 35.14 -12.82 35.46 -13.9 35.46 -15.13 C 35.46 -16.74 35.05 -18 34.23 -18.93 C 33.42 -19.85 32.23 -20.57 30.67 -21.09 C 29.11 -21.61 27.17 -22 24.84 -22.27 C 21.76 -22.74 19 -23.35 16",
+        "rect": {
+          "x": 13,
+          "y": 0,
+          "width": 353,
+          "height": 56
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798187461565,
+      "sentAt": 1798187485505,
+      "resolvedAt": 1798187565456,
+      "resolution": "Переделал плашку готовности справа в стиле остальных бейджей SWYRE: border-radius 6px, фон --surface-raised, тонкая рамка по тону, точка статуса + «84 В форме» (такой же стиль применён к чипу синка)."
+    },
+    {
+      "id": "c-e139706fc8a6",
+      "number": 33,
+      "body": "Непонятные выпадающие список здесь. Если это фильтр, давай сделаем их, как они реализованы в тренировках.",
+      "anchor": {
+        "artboardId": "stats-390",
+        "dcId": "mobile-topbar",
+        "path": "#app > section:nth-of-type(1) > header:nth-of-type(1)",
+        "tag": "header",
+        "text": "Всё ▾",
+        "html": "<header class=\"topbar\" data-dc-id=\"mobile-topbar\">\n        <div class=\"topbar-head\">\n          <a class=\"topbar-brand\" href=\"#\" aria-label=\"SWYRE dashboard — обзор\">\n            <span class=\"brand-logo\">\n              <span class=\"logo-line\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-8 -6 462 112\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#f74f9e\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 52L29 29C47 11 57 43 76 16\"></path><path d=\"M10 72L32 50C51 31 60 67 81 37L88 27\"></path><path d=\"M25 83L38 70C55 53 66 88 85 60L95 45\"></path></g><g fill=\"#d4d4d4\" transform=\"translate(118.3331 72.967) scale(1.13)\"><path transform=\"translate(0 0)\" d=\"M 27.2 1.2 C 22.03 1.2 17.77 0.45 14.43 -1.06 C 11.09 -2.57 8.6 -4.63 6.94 -7.25 C 5.29 -9.88 4.35 -12.85 4.13 -16.18 L 17.3 -16.18 C 17.5 -14.86 17.95 -13.64 18.66 -12.55 C 19.37 -11.45 20.41 -10.58 21.8 -9.92 C 23.19 -9.26 24.93 -8.93 27.03 -8.93 C 28.82 -8.93 30.34 -9.19 31.61 -9.71 C 32.88 -10.22 33.84 -10.95 34.49 -11.89 C 35.14 -12.82 35.46 -13.9 35.46 -15.13 C 35.46 -16.74 35.05 -18 34.23 -18.93 C 33.42 -19.85 32.23 -20.57 30.67 -21.09 C 29.11 -21.61 27.17 -22 24.84 -22.27 C 21.76 -22.74 19 -23.35 16",
+        "rect": {
+          "x": 13,
+          "y": 0,
+          "width": 364,
+          "height": 56
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798187484738,
+      "sentAt": 1798187485505,
+      "resolvedAt": 1798187565456,
+      "resolution": "Заменил непонятный пилл «Всё ▾» на такую же иконку фильтра, как в «Тренировках» (.tb-icon-btn), которая раскрывает/скрывает панель периодов #periods на мобилке."
+    },
+    {
+      "id": "c-b1f6f0c1fa9a",
+      "number": 34,
+      "body": "замени на акцентный цвет",
+      "anchor": {
+        "artboardId": "stats-1440",
+        "dcId": "activity-heatmap",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Календарь за 12 месяцев Активность по дням Шаги Тренировки меньше больше",
+        "html": "<article class=\"card\" data-dc-id=\"activity-heatmap\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Календарь за 12 месяцев</div><div class=\"card-sub\">Активность по дням</div></div><div class=\"segmented\"><button class=\"active\">Шаги</button><button>Тренировки</button></div></div>\n    <div class=\"heat-grid\" style=\"grid-template-columns:repeat(24,minmax(0,1fr))\"><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l4\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i clas",
+        "rect": {
+          "x": 945.953125,
+          "y": 232.5859375,
+          "width": 462.0390625,
+          "height": 281.8828125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467020194,
+      "sentAt": 1798467074863,
+      "resolvedAt": 1798467233560,
+      "resolution": "Перевёл календарь активности на акцентный розовый цвет (heat-grid accent)."
+    },
+    {
+      "id": "c-3ee3ff4b6c03",
+      "number": 35,
+      "body": "сделай меньше на таком экране",
+      "anchor": {
+        "artboardId": "stats-844",
+        "dcId": "steps-chart",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Шаги по дням Цель 10 000 · скользящее среднее 14 дн. ср. 8 940 0 3.5k 7k 10.5k 14k 05 09 13 18 цель 10k ≥ 10k Ср. 14 дн. Цель Сегодня",
+        "html": "<article class=\"card\" data-dc-id=\"steps-chart\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Шаги по дням</div><div class=\"card-sub\">Цель 10 000 · скользящее среднее 14 дн.</div></div><span class=\"badge lime\">ср. 8 940</span></div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 148\" role=\"img\" aria-label=\"Шаги по дням\">\n    <line x1=\"34\" y1=\"128.0\" x2=\"332\" y2=\"128.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"131.0\" text-anchor=\"end\" class=\"b-axis\">0</text>\n    <line x1=\"34\" y1=\"99.0\" x2=\"332\" y2=\"99.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"102.0\" text-anchor=\"end\" class=\"b-axis\">3.5k</text>\n    <line x1=\"34\" y1=\"70.0\" x2=\"332\" y2=\"70.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"73.0\" text-anchor=\"end\" class=\"b-axis\">7k</text>\n    <line x1=\"34\" y1=\"41.0\" x2=\"332\" y2=\"41.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"44.0\" text-anchor=\"end\" class=\"b-axis\">10.5k</text>\n    <line x1=\"34\" y1=\"12.0\" x2=\"332\" y2=\"12.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"15.0\" text-anchor=\"end\" class=\"b-axis\">14k</text>\n    <rect x=\"37.4\" y=\"66.7\" width=\"14.5\" height=\"61.3\" rx=\"2.5\" fill=\"var(--border-strong)\" fill-opacity=\"0.95\"></rect>\n    <text x=\"44.6\" y=\"143\" text-anchor=\"midd",
+        "rect": {
+          "x": 20,
+          "y": 204.234375,
+          "width": 804,
+          "height": 439.5546875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467057527,
+      "sentAt": 1798467074863,
+      "resolvedAt": 1798467233560,
+      "resolution": "Ограничил высоту графика шагов на 844px: SVG 340×148 уменьшен до height 140px и центрирован."
+    },
+    {
+      "id": "c-62b64b1a3e26",
+      "number": 36,
+      "body": "сделай меньше на таком экране",
+      "anchor": {
+        "artboardId": "stats-844",
+        "dcId": "activity-heatmap",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Календарь активности Последние 12 недель 12 недель меньше больше Нажмите на день для сводки По дням ›",
+        "html": "<article class=\"card\" data-dc-id=\"activity-heatmap\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Календарь активности</div><div class=\"card-sub\">Последние 12 недель</div></div><span class=\"badge\">12 недель</span></div>\n  <div class=\"heat-grid\" style=\"grid-template-columns:repeat(12,minmax(0,1fr))\"><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l4\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l1\"></i><i class=\"l1\"></i><i class=\"\"></i",
+        "rect": {
+          "x": 20,
+          "y": 653.7890625,
+          "width": 804,
+          "height": 646.5859375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467063975,
+      "sentAt": 1798467074863,
+      "resolvedAt": 1798467233560,
+      "resolution": "Уменьшил календарь активности на 844px: ячейки 18px с компактной сеткой 12 колонок."
+    },
+    {
+      "id": "c-a50e3a0bb27d",
+      "number": 37,
+      "body": "сделай меньше",
+      "anchor": {
+        "artboardId": "stats-390",
+        "dcId": "activity-heatmap",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Календарь активности Последние 12 недель 12 недель меньше больше Нажмите на день для сводки По дням ›",
+        "html": "<article class=\"card\" data-dc-id=\"activity-heatmap\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Календарь активности</div><div class=\"card-sub\">Последние 12 недель</div></div><span class=\"badge\">12 недель</span></div>\n  <div class=\"heat-grid\" style=\"grid-template-columns:repeat(12,minmax(0,1fr))\"><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l4\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l1\"></i><i class=\"\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l2\"></i><i class=\"l2\"></i><i class=\"l1\"></i><i class=\"l2\"></i><i class=\"l3\"></i><i class=\"l4\"></i><i class=\"l1\"></i><i class=\"l1\"></i><i class=\"\"></i",
+        "rect": {
+          "x": 14,
+          "y": 655.3515625,
+          "width": 362,
+          "height": 351.9609375
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467071619,
+      "sentAt": 1798467074863,
+      "resolvedAt": 1798467233560,
+      "resolution": "Уменьшил календарь активности на 390px: ячейки 14px с шагом 3px."
+    },
+    {
+      "id": "c-e4ef78a15426",
+      "number": 38,
+      "body": "убери это из плаванья",
+      "anchor": {
+        "artboardId": "wo-sport-844",
+        "dcId": "wo-metrics-panel",
+        "path": "#workoutPage > div:nth-of-type(1) > div:nth-of-type(6)",
+        "tag": "div",
+        "text": "Показатели за период Детализация активности во время тренировки Активные калории",
+        "html": "<div class=\"panel\" data-dc-id=\"wo-metrics-panel\"><div class=\"panel-head\"><div><h3>Показатели за период</h3><p class=\"muted\">Детализация активности во время тренировки</p></div><div class=\"pills\" id=\"woMetricPills\"><button type=\"button\" data-wmetric=\"calories\" class=\"active\">Активные калории</button></div></div><div class=\"chart-box\"><canvas id=\"woMetricChart\" width=\"1280\" height=\"380\"></canvas><div class=\"chart-guide-v\" style=\"left: 323.106px; top: 12px; height: 174px; display: block;\"></div><div class=\"chart-guide-h\" style=\"left: 42px; top: 81.9688px; width: 734px; display: block;\"></div></div></div>",
+        "rect": {
+          "x": 13,
+          "y": 1460.03125,
+          "width": 818,
+          "height": 296
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467818079,
+      "sentAt": 1798467940541,
+      "resolvedAt": 1798468320424,
+      "resolution": "Убрал панель «Показатели за период» у плавания (swyre-charts.js и страница плавания)."
+    },
+    {
+      "id": "c-b58b20bc61cd",
+      "number": 39,
+      "body": "почему все поехало возьми дизайн из старой версии",
+      "anchor": {
+        "artboardId": "recovery-1440",
+        "dcId": "muscle-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Усталость мышц Силовые Open Gym + плавание, сноуборд, бег, теннис Все Зал Спорт Утомлена Восстанавливается Готова СНОВА ГОТОВО < 25% Квадрицепсы Сноуборд + Зал ~26 ч Завтра 18:30 Широчайшие Плавание +",
+        "html": "<article class=\"card\" data-dc-id=\"muscle-card\">\n    <div class=\"card-head\">\n      <div><div class=\"card-title\">Усталость мышц</div><div class=\"card-sub\">Силовые Open Gym + плавание, сноуборд, бег, теннис</div></div>\n      <div class=\"rec-head-tools\">\n        <div class=\"segmented\" id=\"muscleSourceFilter\" data-dc-id=\"muscle-source-filter\">\n          <button type=\"button\" class=\"active\" data-filter=\"all\">Все</button>\n          <button type=\"button\" data-filter=\"gym\">Зал</button>\n          <button type=\"button\" data-filter=\"sport\">Спорт</button>\n        </div>\n        <button type=\"button\" class=\"rec-info-btn has-rich-tip\" data-dc-id=\"info-muscle\" aria-label=\"Информационная подсказка\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 10.5v6\"></path><circle cx=\"12\" cy=\"7.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"></circle></svg><span class=\"rec-tip-pop\"><span class=\"rec-tip\"><span class=\"rec-tip-intro\">Остаточная усталость мышц: силовые Open Gym (RIR/%1ПМ) + плавание, сноуборд, бег, теннис из Mi Fitness; спад экспоненциальный, t½ 24–48 ч.</span><span class=\"rec-tip-section\">Возможные варианты</span><span class=\"rec-tip-list\"><span class=\"r",
+        "rect": {
+          "x": 842,
+          "y": 399.390625,
+          "width": 566,
+          "height": 722.2265625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467864826,
+      "sentAt": 1798467940541,
+      "resolvedAt": 1798468320424,
+      "resolution": "Вернул карточке «Усталость мышц» на recovery-1440 полноширинную компоновку из старой версии: силуэт слева, «Снова готово» и инспектор справа, без съехавшей сетки."
+    },
+    {
+      "id": "c-62d6ffdebf7d",
+      "number": 40,
+      "body": "залупа полная переделывай",
+      "anchor": {
+        "artboardId": "stats-844",
+        "dcId": "steps-chart",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Шаги по дням Цель 10 000 · скользящее среднее 14 дн. ср. 8 940 0 3.5k 7k 10.5k 14k 05 09 13 18 цель 10k ≥ 10k Ср. 14 дн. Цель Сегодня",
+        "html": "<article class=\"card\" data-dc-id=\"steps-chart\">\n  <div class=\"card-head\"><div><div class=\"card-title\">Шаги по дням</div><div class=\"card-sub\">Цель 10 000 · скользящее среднее 14 дн.</div></div><span class=\"badge lime\">ср. 8 940</span></div>\n  <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 148\" role=\"img\" aria-label=\"Шаги по дням\">\n    <line x1=\"34\" y1=\"128.0\" x2=\"332\" y2=\"128.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"131.0\" text-anchor=\"end\" class=\"b-axis\">0</text>\n    <line x1=\"34\" y1=\"99.0\" x2=\"332\" y2=\"99.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"102.0\" text-anchor=\"end\" class=\"b-axis\">3.5k</text>\n    <line x1=\"34\" y1=\"70.0\" x2=\"332\" y2=\"70.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"73.0\" text-anchor=\"end\" class=\"b-axis\">7k</text>\n    <line x1=\"34\" y1=\"41.0\" x2=\"332\" y2=\"41.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"44.0\" text-anchor=\"end\" class=\"b-axis\">10.5k</text>\n    <line x1=\"34\" y1=\"12.0\" x2=\"332\" y2=\"12.0\" class=\"b-grid\"></line>\n    <text x=\"28\" y=\"15.0\" text-anchor=\"end\" class=\"b-axis\">14k</text>\n    <rect x=\"37.4\" y=\"66.7\" width=\"14.5\" height=\"61.3\" rx=\"2.5\" fill=\"var(--border-strong)\" fill-opacity=\"0.95\"></rect>\n    <text x=\"44.6\" y=\"143\" text-anchor=\"midd",
+        "rect": {
+          "x": 20,
+          "y": 186.109375,
+          "width": 804,
+          "height": 292.640625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467917527,
+      "sentAt": 1798467940541,
+      "resolvedAt": 1798468320424,
+      "resolution": "Переделал статистику на 844: вернул старую полноценную раскладку с графиком шагов на всю ширину и всеми графиками."
+    },
+    {
+      "id": "c-f0b815572f30",
+      "number": 41,
+      "body": "почему из статистики пробали старые графики верин все",
+      "anchor": {
+        "artboardId": "stats-1440",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1)",
+        "tag": "main",
+        "text": "ВАШЕ ЗДОРОВЬЕ Статистика Период: Всё время · 365 дней · 82 тренировки День Неделя Месяц Год Всё время Шаги 89% 8 940ср/день цель 10 000 Тренировки +12% 82 64 ч 20 м Сон −18 мин 7 ч 12 м цель 7,5 ч Вес",
+        "html": "<main class=\"main\">\n<div class=\"page-head \" data-dc-id=\"page-head\">\n  <div class=\"page-head-left\">\n    <div class=\"eyebrow\">Ваше здоровье</div>\n    <h1 class=\"page-title\">Статистика</h1>\n    <div class=\"page-sub\">Период: Всё время · 365 дней · 82 тренировки</div>\n  </div>\n  <div class=\"page-actions\"><div class=\"segmented\" data-dc-id=\"period-segmented\"><button>День</button><button>Неделя</button><button>Месяц</button><button>Год</button><button class=\"active\">Всё время</button></div></div>\n</div>\n<div class=\"grid cols-4\">\n  <div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Шаги</span><span class=\"badge good\">89%</span></div>\n  <div class=\"kpi-val\">8 940<small>ср/день</small></div>\n  <div class=\"kpi-foot\"><span class=\"muted\">цель 10 000</span></div>\n</div>\n  <div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Тренировки</span><span class=\"badge good\">+12%</span></div>\n  <div class=\"kpi-val\">82</div>\n  <div class=\"kpi-foot\"><span class=\"muted\">64 ч 20 м</span></div>\n</div>\n  <div class=\"kpi\" data-dc-id=\"kpi\">\n  <div class=\"kpi-top\"><span>Сон</span><span class=\"badge warn\">−18 мин</span></div>\n  <div class=\"kpi-val\">7 ч 12 м</div>\n  <div class=\"kpi-foot\"><span",
+        "rect": {
+          "x": 232,
+          "y": 0,
+          "width": 1208,
+          "height": 953.5
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798467935648,
+      "sentAt": 1798467940541,
+      "resolvedAt": 1798468320424,
+      "resolution": "Вернул в статистику (1440/844/390/360) все старые графики из прежней версии: профиль недели, сравнение тренировок, пульсовые зоны, сон, пульс, стресс, калории, вес и рекорды; календарь активности перекрашен в акцентный розовый."
+    },
+    {
+      "id": "c-50239fc73f42",
+      "number": 42,
+      "body": "не делай мизерным делай как в тренировках с прокруткой",
+      "anchor": {
+        "artboardId": "stats-390",
+        "dcId": "activity-heatmap",
+        "path": "#view-statistics > div:nth-of-type(4) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "Календарь за 12 месяцев Активность по дням Шаги Тренировки",
+        "html": "<div class=\"panel\" data-dc-id=\"activity-heatmap\">\n            <div class=\"panel-head\"><div><h3>Календарь за 12 месяцев</h3><p class=\"muted\">Активность по дням</p></div><div class=\"pills\" id=\"hmPills\"><button data-hm=\"steps\" class=\"active\">Шаги</button><button data-hm=\"workouts\">Тренировки</button></div></div>\n            <div class=\"heatmap-wrap\"><canvas id=\"heatmapChart\" style=\"height:126px\" width=\"676\" height=\"252\"></canvas></div>\n          </div>",
+        "rect": {
+          "x": 13,
+          "y": 748.703125,
+          "width": 364,
+          "height": 210
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798468370626,
+      "sentAt": 1798468422388,
+      "resolvedAt": 1798468498798,
+      "resolution": "Календарь активности на stats-390 теперь с крупными ячейками 14px и горизонтальной прокруткой как в разделе «Тренировки», с автопрокруткой к последним месяцам."
+    },
+    {
+      "id": "c-814fe4aa5403",
+      "number": 44,
+      "body": "выглядит стремно перекомпануй что бы выглядел норм",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "readiness-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "84 / 100 Готовность В форме Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться. Подробнее в Состоянии ›",
+        "html": "<article class=\"card\" data-dc-id=\"readiness-card\">\n  <div class=\"readiness-simple\">\n    <div class=\"ring\" data-dc-id=\"readiness-ring\">\n      <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"var(--track-bg)\" stroke-width=\"7\"></circle><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#f74f9e\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"263.89\" stroke-dashoffset=\"42.22\" transform=\"rotate(-90 50 50)\"></circle></svg>\n      <div class=\"ring-val\"><b>84</b><small>/ 100</small></div>\n    </div>\n    <div class=\"readiness-simple-body\">\n      <div class=\"readiness-simple-top\"><b>Готовность</b><span class=\"badge good\">В форме</span></div>\n      <p class=\"readiness-simple-note\">Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться.</p>\n      <a class=\"readiness-simple-link\" href=\"recovery-1440.html\">Подробнее в Состоянии ›</a>\n    </div>\n  </div>\n</article>",
+        "rect": {
+          "x": 264,
+          "y": 110.21875,
+          "width": 669.953125,
+          "height": 259.7890625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537473204,
+      "sentAt": 1798537508899,
+      "resolvedAt": 1798537579431,
+      "resolution": "Перекомпоновал карточку готовности на dash-1440 под десктоп: заголовок и бейдж в card-head, кольцо увеличено до 108px, текст совета и ссылка «Подробнее в Состоянии ›» выровнены рядом."
+    },
+    {
+      "id": "c-7cdecb6fa4d2",
+      "number": 45,
+      "body": "убери",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "day-nav",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "18 дек 2026 Сегодня",
+        "html": "<div class=\"day-nav\" data-dc-id=\"day-nav\">\n  <button class=\"btn\" type=\"button\" aria-label=\"Предыдущий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 18l-6-6 6-6\"></path></svg></button>\n  <span class=\"day-date\">18 дек 2026</span>\n  <button class=\"btn\" type=\"button\" aria-label=\"Следующий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 18l6-6-6-6\"></path></svg></button>\n  <button class=\"btn today-btn\" type=\"button\">Сегодня</button>\n</div>",
+        "rect": {
+          "x": 1135.0234375,
+          "y": 52.21875,
+          "width": 272.9765625,
+          "height": 38
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537478542,
+      "sentAt": 1798537508899,
+      "resolvedAt": 1798537579431,
+      "resolution": "Убрал блок day-nav из шапки dash-1440.html."
+    },
+    {
+      "id": "c-783ff4cfb747",
+      "number": 46,
+      "body": "сделай строку как на меньших размеров",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "page-head",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "ЗДОРОВЬЕ Обзор Пятница, 18 декабря · Mi Fitness + Open Gym 18 дек 2026 Сегодня",
+        "html": "<div class=\"page-head \" data-dc-id=\"page-head\">\n  <div class=\"page-head-left\">\n    <div class=\"eyebrow\">Здоровье</div>\n    <h1 class=\"page-title\">Обзор</h1>\n    <div class=\"page-sub\">Пятница, 18 декабря · Mi Fitness + Open Gym</div>\n  </div>\n  <div class=\"page-actions\"><div class=\"day-nav\" data-dc-id=\"day-nav\">\n  <button class=\"btn\" type=\"button\" aria-label=\"Предыдущий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 18l-6-6 6-6\"></path></svg></button>\n  <span class=\"day-date\">18 дек 2026</span>\n  <button class=\"btn\" type=\"button\" aria-label=\"Следующий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 18l6-6-6-6\"></path></svg></button>\n  <button class=\"btn today-btn\" type=\"button\">Сегодня</button>\n</div></div>\n</div>",
+        "rect": {
+          "x": 264,
+          "y": 24,
+          "width": 1144,
+          "height": 70.21875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537499598,
+      "sentAt": 1798537508899,
+      "resolvedAt": 1798537579431,
+      "resolution": "Заменил десктопную шапку page-head на компактную строку home-meta с датой слева и статусом синхронизации справа, как на маленьких экранах."
+    },
+    {
+      "id": "c-63b456a3fb53",
+      "number": 48,
+      "body": "сделай на весь экран",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "coach-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Фокус дня Подсказка по готовности 84 Окно для силовой тренировки TSB +6 · ACWR 1.12. Можно планировать интенсивную сессию. Долг сна −52 мин Добавьте +25–30 мин ко сну сегодня вечером.",
+        "html": "<article class=\"card\" data-dc-id=\"coach-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Фокус дня</div><div class=\"card-sub\">Подсказка по готовности</div></div><span class=\"badge good dot\">84</span></div>\n    <div class=\"hint-list\">\n      <div class=\"hint-row\"><div class=\"hint-ico cyan\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7l1-8Z\"></path></svg></div><div class=\"hint-body\"><b>Окно для силовой тренировки</b><p>TSB +6 · ACWR 1.12. Можно планировать интенсивную сессию.</p></div></div>\n      <div class=\"hint-row\"><div class=\"hint-ico amber\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z\"></path></svg></div><div class=\"hint-body\"><b>Долг сна −52 мин</b><p>Добавьте +25–30 мин ко сну сегодня вечером.</p></div></div>\n    </div>\n  </article>",
+        "rect": {
+          "x": 14,
+          "y": 1066.8828125,
+          "width": 167.5,
+          "height": 354.390625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537926401,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Растянул карточку «Фокус дня» на всю ширину экрана (grid-template-columns: 1fr для .dash-bottom на мобильных)."
+    },
+    {
+      "id": "c-38abd9eac307",
+      "number": 49,
+      "body": "тут тоже на весь экран",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "week-goals-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Шаги: текущая неделя Дневные значения и цель 10 000 4 / 7 дней 0 5k 10k Пн Вт Ср Чт Пт Сб Вс",
+        "html": "<article class=\"card\" data-dc-id=\"week-goals-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Шаги: текущая неделя</div><div class=\"card-sub\">Дневные значения и цель 10 000</div></div><span class=\"badge lime\">4 / 7 дней</span></div>\n    <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 108\" role=\"img\" aria-label=\"Шаги за неделю\">\n      <line x1=\"28\" y1=\"86.0\" x2=\"332\" y2=\"86.0\" class=\"b-grid\"></line>\n      <text x=\"23\" y=\"89.0\" text-anchor=\"end\" class=\"b-axis\">0</text>\n      <line x1=\"28\" y1=\"51.0\" x2=\"332\" y2=\"51.0\" class=\"b-grid\"></line>\n      <text x=\"23\" y=\"54.0\" text-anchor=\"end\" class=\"b-axis\">5k</text>\n      <line x1=\"28\" y1=\"16.0\" x2=\"332\" y2=\"16.0\" class=\"b-grid\"></line>\n      <text x=\"23\" y=\"19.0\" text-anchor=\"end\" class=\"b-axis\">10k</text>\n      <rect x=\"40.0\" y=\"34.2\" width=\"20\" height=\"51.8\" rx=\"3\" fill=\"var(--border-strong)\"></rect>\n      <text x=\"50.0\" y=\"102\" text-anchor=\"middle\" class=\"b-axis\">Пн</text>\n      <rect x=\"83.4\" y=\"11.8\" width=\"20\" height=\"74.2\" rx=\"3\" fill=\"var(--cyan)\" fill-opacity=\".82\"></rect>\n      <text x=\"93.4\" y=\"102\" text-anchor=\"middle\" class=\"b-axis\">Вт</text>\n      <rect x=\"126.9\" y=\"37.0\" width=\"20\" height=\"49.0\" rx=\"3\" fill=\"var(",
+        "rect": {
+          "x": 193.5,
+          "y": 1066.8828125,
+          "width": 167.5,
+          "height": 354.390625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537941197,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Растянул карточку «Шаги: текущая неделя» на всю ширину экрана (grid-template-columns: 1fr для .dash-bottom на мобильных)."
+    },
+    {
+      "id": "c-87c704c21795",
+      "number": 50,
+      "body": "и эту на весь экран",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "today-workouts-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(3)",
+        "tag": "article",
+        "text": "Тренировки за день 18 декабря · 2 сессии Open Gym Mi Fitness Силовая: грудь и трицепс 19:05 · 62 мин · 486 ккал · Open Gym Плавание в бассейне 08:10 · 45 мин · 1 650 м · Mi Fitness",
+        "html": "<article class=\"card\" data-dc-id=\"today-workouts-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Тренировки за день</div><div class=\"card-sub\">18 декабря · 2 сессии</div></div><div class=\"row\"><span class=\"badge lime\">Open Gym</span><span class=\"badge orange\">Mi Fitness</span></div></div>\n    <div class=\"hint-list\">\n      <div class=\"hint-row\"><div class=\"hint-ico pink\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11\"></path></svg></div><div class=\"hint-body\"><b>Силовая: грудь и трицепс</b><p>19:05 · 62 мин · 486 ккал · Open Gym</p></div></div>\n      <div class=\"hint-row\"><div class=\"hint-ico cyan\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z\"></path><path d=\"M8 12h2l1.5-2.5L13 14l1.5-2H16\"></path></svg></div><div class=\"hint-body\"><b>Плавание в бассейне</b><p>08:10 · 45 мин · 1 650 м · Mi Fitness</p></div></div>\n    </div>\n  </article>",
+        "rect": {
+          "x": 14,
+          "y": 1433.2734375,
+          "width": 167.5,
+          "height": 207.6875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537948657,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Растянул карточку «Тренировки за день» на всю ширину экрана (grid-template-columns: 1fr для .dash-bottom на мобильных)."
+    },
+    {
+      "id": "c-a078987fc173",
+      "number": 51,
+      "body": "сделай каждый витжет на всю длину",
+      "anchor": {
+        "artboardId": "dash-844",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "Фокус дня Подсказка по готовности 84 Окно для силовой тренировки TSB +6 · ACWR 1.12. Можно планировать интенсивную сессию. Долг сна −52 мин Добавьте +25–30 мин ко сну сегодня вечером. Шаги: текущая не",
+        "html": "<div class=\"grid cols-3 dash-bottom\">\n  <article class=\"card\" data-dc-id=\"coach-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Фокус дня</div><div class=\"card-sub\">Подсказка по готовности</div></div><span class=\"badge good dot\">84</span></div>\n    <div class=\"hint-list\">\n      <div class=\"hint-row\"><div class=\"hint-ico cyan\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7l1-8Z\"></path></svg></div><div class=\"hint-body\"><b>Окно для силовой тренировки</b><p>TSB +6 · ACWR 1.12. Можно планировать интенсивную сессию.</p></div></div>\n      <div class=\"hint-row\"><div class=\"hint-ico amber\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z\"></path></svg></div><div class=\"hint-body\"><b>Долг сна −52 мин</b><p>Добавьте +25–30 мин ко сну сегодня вечером.</p></div></div>\n    </div>\n  </article>\n  <article class=\"card\" data-dc-id=\"week-goals-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Шаги: текущая неделя</div><div class=\"card-sub\">Дневные значения и цель 10 000</div></div><span class=\"badge lime\">4 / 7 дней</span></div>\n    <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 108\" rol",
+        "rect": {
+          "x": 20,
+          "y": 1151.8203125,
+          "width": 789,
+          "height": 238.53125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537976539,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Сделал все нижние виджеты .dash-bottom на dash-844 на всю ширину (grid-template-columns: 1fr)."
+    },
+    {
+      "id": "c-6207638d305b",
+      "number": 52,
+      "body": "измени фильтры на те что для маленьких экранов",
+      "anchor": {
+        "artboardId": "stats-1440",
+        "dcId": "stats-periods",
+        "path": "#periods",
+        "tag": "div",
+        "text": "Неделя Месяц Год Всё",
+        "html": "<div class=\"pills\" id=\"periods\" data-dc-id=\"stats-periods\"><button data-period=\"week\">Неделя</button><button data-period=\"month\">Месяц</button><button data-period=\"year\" class=\"active\">Год</button><button data-period=\"all\">Всё</button></div>",
+        "rect": {
+          "x": 1182.890625,
+          "y": 39,
+          "width": 218.109375,
+          "height": 36.5
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798538009853,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Заменил полосу .pills в stats-1440.html на кнопку-иконку фильтра с точкой и панель .filter-panel с «Режим» и «Период» (Неделя, Месяц, Год, Всё) как на маленьких экранах."
+    },
+    {
+      "id": "c-60419443d5eb",
+      "number": 53,
+      "body": "где зеленый кружок у синхронизации",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "page-head",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "пятница, 18 декабря Синхр. 12 мин назад",
+        "html": "<div class=\"home-meta\" data-dc-id=\"page-head\">\n  <span class=\"home-meta-date\">пятница, 18 декабря</span>\n  <span class=\"home-meta-sync\"><span class=\"sync-dot\" aria-hidden=\"true\"></span>Синхр. 12 мин назад</span>\n</div>",
+        "rect": {
+          "x": 264,
+          "y": 24,
+          "width": 1144,
+          "height": 18.125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798538037635,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Убрал префикс body.mobile у .sync-dot в native-v2.css, чтобы зелёный кружок синхронизации отображался и на десктопе."
+    }
+  ]
+}
