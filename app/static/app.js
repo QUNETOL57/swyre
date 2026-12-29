@@ -2947,7 +2947,8 @@ const SETTINGS_CATS={
   opengym:['Open Gym','Личный токен и синхронизация тренировок','M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11'],
   workouts:['Тренировки','Объединение записей Open Gym и Mi Fitness','M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11'],
   goals:['Цели','Дневные и недельные цели по активности и сну','M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z'],
-  profile:['Профиль и расчёты','Физиология, пол, норма сна и модель нагрузки','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0'],
+  calculations:['Расчёты','Физиология, пол, норма сна и модель нагрузки','M4 6h16M4 12h16M4 18h16'],
+  profile:['Профиль','Личный профиль и управление аккаунтом','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0'],
   region:['Регион и время','Часовой пояс для отображения и разбивки по дням','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18'],
   access:['Доступ','Приглашения для новых пользователей','M16 19v-1.5a4.5 4.5 0 0 0-9 0V19M11.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM19 8v6M16 11h6']
 };
@@ -2959,6 +2960,7 @@ function updateSettingsHub(){
   const gv=$('#hubGoalsValue');if(gv)gv.textContent=g.steps?`${fmt(g.steps)} шагов`:'—';
   const mv=$('#hubMergeValue');if(mv)mv.textContent=`${state.user?.merge_window_minutes??60} мин`;
   const pv=$('#hubProfileValue');if(pv)pv.textContent=ph.age?`${ph.age} лет${ph.sex==='female'?' · Ж':' · М'}`:(ph.sex?`Пол · ${ph.sex==='female'?'Ж':'М'}`:'—');
+  const pn=$('#hubProfileName');if(pn&&state.user?.username)pn.textContent=state.user.username;
   const rv=$('#hubRegionValue');if(rv)rv.textContent=shortTz(state.user?.timezone||'Europe/Moscow');
 }
 function setSettingsCategory(cat,opts={}){

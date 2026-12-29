@@ -1645,6 +1645,7 @@ body.mobile #app .grid.rec-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr)
 body.mobile #app #view-settings.settings-cat-xiaomi .settings-head,
 body.mobile #app #view-settings.settings-cat-opengym .settings-head,
 body.mobile #app #view-settings.settings-cat-goals .settings-head,
+body.mobile #app #view-settings.settings-cat-calculations .settings-head,
 body.mobile #app #view-settings.settings-cat-workouts .settings-head,
 body.mobile #app #view-settings.settings-cat-profile .settings-head,
 body.mobile #app #view-settings.settings-cat-region .settings-head,

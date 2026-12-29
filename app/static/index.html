@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/swyre-icon.svg?v=153">
   <link rel="stylesheet" href="/styles.css?v=153">
   <link rel="stylesheet" href="/extras.css?v=158">
-  <link rel="stylesheet" href="/v2.css?v=40">
+  <link rel="stylesheet" href="/v2.css?v=41">
 </head>
 <body>
 <main id="auth" class="auth-wrap" hidden>
@@ -362,23 +362,28 @@
         <svg hidden aria-hidden="true"><path id="settingsHeroIconPath" d="M4 6h5M13 6h7M4 12h11M19 12h1M4 18h3M11 18h9"/></svg>
         <div id="settingsHub" class="settings-hub">
           <div class="settings-col">
+            <div class="list-group">
+              <button type="button" class="list-row" data-settings-cat="profile"><span class="row-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="row-body"><b id="hubProfileName">Профиль</b><small>Личный профиль и выход</small></span><span class="row-tail"><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            </div>
+          </div>
+          <div class="settings-col">
             <div class="group-label">Данные и интеграции</div>
             <div class="list-group">
               <button type="button" class="list-row" data-settings-cat="xiaomi"><span class="row-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M4 12h1M19 12h1"/></svg></span><span class="row-body"><b>Mi Fitness</b><small>Шаги, сон, пульс, стресс</small></span><span class="row-tail"><small class="muted" id="hubXiaomiSync"></small><span class="badge good" id="hubXiaomiBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
               <button type="button" class="list-row" data-settings-cat="opengym"><span class="row-icon lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span><span class="row-body"><b>Open Gym</b><small>Тренировки Open Gym</small></span><span class="row-tail"><small class="muted" id="hubGymSync"></small><span class="badge" id="hubGymBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
-            </div>
-          </div>
-          <div class="settings-col">
-            <div class="group-label">Цели и тренировки</div>
-            <div class="list-group">
-              <button type="button" class="list-row" data-settings-cat="goals"><span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="row-body"><b>Цели</b><small>Шаги, калории, сон</small></span><span class="row-tail"><span id="hubGoalsValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
               <button type="button" class="list-row" data-settings-cat="workouts"><span class="row-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"/></svg></span><span class="row-body"><b>Объединение тренировок</b><small>Open Gym + Mi Fitness</small></span><span class="row-tail"><span id="hubMergeValue">60 мин</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
             </div>
           </div>
           <div class="settings-col">
-            <div class="group-label">Профиль</div>
+            <div class="group-label">Цели и расчёты</div>
             <div class="list-group">
-              <button type="button" class="list-row" data-settings-cat="profile"><span class="row-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="row-body"><b>Профиль и расчёты</b><small>Физиология, пол, сон</small></span><span class="row-tail"><span id="hubProfileValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+              <button type="button" class="list-row" data-settings-cat="goals"><span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="row-body"><b>Цели</b><small>Шаги, калории, сон</small></span><span class="row-tail"><span id="hubGoalsValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+              <button type="button" class="list-row" data-settings-cat="calculations"><span class="row-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span><span class="row-body"><b>Расчёты</b><small>Физиология, пол, сон</small></span><span class="row-tail"><span id="hubProfileValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            </div>
+          </div>
+          <div class="settings-col">
+            <div class="group-label">Система</div>
+            <div class="list-group">
               <button type="button" class="list-row" data-settings-cat="region"><span class="row-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="row-body"><b>Регион и время</b><small>Часовой пояс</small></span><span class="row-tail"><span id="hubRegionValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
               <button type="button" class="list-row" data-settings-cat="access" id="settingsAccessCategory" hidden><span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="row-body"><b>Доступ</b><small>Приглашения</small></span><span class="row-tail"><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
             </div>
@@ -480,8 +485,10 @@
           </form>
         </div>
     </div>
-    <div class="settings-detail-panel" data-settings-panel="profile" hidden>
+    <div class="settings-detail-panel" data-settings-panel="calculations" hidden>
         <div class="panel"><h3>Физиология и модель нагрузки</h3><p class="muted">Параметры для Banister TRIMP, HRmax (Tanaka), долга сна (Kitamura) и усталости мышц.</p><form id="physiologyForm"><div class="goals-fields"><label>Возраст (лет)<input name="age" type="number" min="12" max="100" step="1" placeholder="Напр. 29"></label><label>Пол (для TRIMP и силуэта)<select name="sex"><option value="male">Мужской (k=1.92, y=0.64)</option><option value="female">Женский (k=1.67, y=0.86)</option></select></label><label>Вес тела, кг (запасной)<input name="weight_kg" type="number" min="30" max="300" step="0.1" placeholder="Из Mi Fitness"></label><label>Рост, см<input name="height_cm" type="number" min="100" max="240" step="1" placeholder="Опционально"></label><label>Норма сна (OSD), ч<input name="sleep_need_hours" type="number" min="4" max="12" step="0.25" placeholder="7.5"></label><label>HRmax, уд/мин<input name="hr_max" type="number" min="110" max="230" step="1" placeholder="Авто (Tanaka)"></label></div><label>Уровень подготовки<select name="training_level"><option value="beginner">Начальный (восстановление длиннее)</option><option value="intermediate">Средний (24 / 30 / 48 ч)</option><option value="advanced">Продвинутый (ускоренная адаптация)</option></select></label><div class="consent" style="padding:8px 0"><div style="padding-right:10px"><b style="font-size:12px">Учитывать несиловые тренировки в усталости мышц</b><p class="tiny muted">Плавание, сноуборд, бег, велосипед, теннис и скакалка из Mi Fitness</p></div><label class="switch"><input name="include_sport_fatigue" type="checkbox" checked><span></span></label></div><p class="tiny muted">Пол влияет на лактатную кривую Banister (TRIMP) и на анатомический силуэт в разделе «Состояние» → «Усталость мышц».</p><p class="tiny muted" id="physioDerived"></p><div class="actions"><button class="btn primary" type="submit">Сохранить профиль</button></div></form></div>
+    </div>
+    <div class="settings-detail-panel" data-settings-panel="profile" hidden>
         <div class="panel account-panel">
           <h3>Аккаунт</h3>
           <div class="account-row">
@@ -509,6 +516,6 @@
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
   <script src="/body-geometry.js?v=149" defer></script>
-  <script src="/app.js?v=189" defer></script>
+  <script src="/app.js?v=190" defer></script>
 </body>
 </html>
