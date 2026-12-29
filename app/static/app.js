@@ -2946,7 +2946,8 @@ const SETTINGS_CATS={
 function shortTz(tz){const map={'Europe/Kaliningrad':'Калининград','Europe/Moscow':'Москва','Europe/Samara':'Самара','Asia/Yekaterinburg':'Екатеринбург','Asia/Omsk':'Омск','Asia/Novosibirsk':'Новосибирск','Asia/Krasnoyarsk':'Красноярск','Asia/Irkutsk':'Иркутск','Asia/Yakutsk':'Якутск','Asia/Vladivostok':'Владивосток','Asia/Magadan':'Магадан','Asia/Kamchatka':'Камчатка','UTC':'UTC','Europe/Berlin':'Берлин','Europe/London':'Лондон','Asia/Almaty':'Алматы','Asia/Tbilisi':'Тбилиси','Asia/Dubai':'Дубай','America/New_York':'Нью-Йорк'};return map[tz]||(tz||'').split('/').pop()||'Москва'}
 function updateSettingsHub(){
   const g=state.user?.goals||{},ph=state.user?.physiology||{},x=state.xiaomi||{};
-  const xb=$('#hubXiaomiBadge');if(xb){xb.textContent=x.connected?'Подключено':'Не подключено';xb.className='badge dot '+(x.connected?'good':'')}
+  const xb=$('#hubXiaomiBadge');if(xb){xb.textContent=x.connected?'Подключено':'Не подключено';xb.className='badge '+(x.connected?'good':'')}
+  const xs=$('#hubXiaomiSync');if(xs){xs.textContent=x.connected&&x.last_sync_at?`${syncAgoShort(x.last_sync_at)} назад`:''}
   const gv=$('#hubGoalsValue');if(gv)gv.textContent=g.steps?`${fmt(g.steps)} шагов`:'—';
   const mv=$('#hubMergeValue');if(mv)mv.textContent=`${state.user?.merge_window_minutes??60} мин`;
   const pv=$('#hubProfileValue');if(pv)pv.textContent=ph.age?`${ph.age} лет${ph.sex==='female'?' · Ж':' · М'}`:(ph.sex?`Пол · ${ph.sex==='female'?'Ж':'М'}`:'—');
@@ -3100,7 +3101,7 @@ function submitImport(e){
   xhr.addEventListener('error',()=>{local.status='error';local.error='Связь с сервером прервана';renderImports();notice('Связь прервана. Проверяем статус импорта…',true);setTimeout(()=>loadImports(true),2500)});
   xhr.send(form);
 }
-async function loadGymStatus(){try{const s=await api('/api/opengym/status'),connected=s.connected;const hb=$('#hubGymBadge');if(hb){hb.textContent=connected?`${fmt(s.workouts||0)} трен.`:'Не подключён';hb.className='badge '+(connected?'cyan':'')}const gymSchedule=$('#gymSchedule');if(gymSchedule&&s.interval_hours!=null)gymSchedule.textContent=s.auto_sync===false?'Автообновление отключено':`Автообновление: ${syncEvery(s.interval_hours)} · вся история по токену`;$('#gymState').hidden=!connected;$('#gymActions').hidden=!connected;$('#gymForm').hidden=connected;if(connected){$('#gymServer').textContent=s.base_url||'';$('#gymWorkouts').textContent=fmt(s.workouts);$('#gymForm [name=base_url]').value=s.base_url||'';$('#gymForm [name=token]').value=''}else{$('#gymConnect').textContent='Подключить'}}catch(err){notice(err.message,true)}}
+async function loadGymStatus(){try{const s=await api('/api/opengym/status'),connected=s.connected;const hb=$('#hubGymBadge');if(hb){hb.textContent=connected?'Подключено':'Не подключено';hb.className='badge '+(connected?'good':'')}const hs=$('#hubGymSync');if(hs){hs.textContent=connected&&s.last_sync_at?`${syncAgoShort(s.last_sync_at)} назад`:''}const gymSchedule=$('#gymSchedule');if(gymSchedule&&s.interval_hours!=null)gymSchedule.textContent=s.auto_sync===false?'Автообновление отключено':`Автообновление: ${syncEvery(s.interval_hours)} · вся история по токену`;$('#gymState').hidden=!connected;$('#gymActions').hidden=!connected;$('#gymForm').hidden=connected;if(connected){$('#gymServer').textContent=s.base_url||'';$('#gymWorkouts').textContent=fmt(s.workouts);$('#gymForm [name=base_url]').value=s.base_url||'';$('#gymForm [name=token]').value=''}else{$('#gymConnect').textContent='Подключить'}}catch(err){notice(err.message,true)}}
 function xiaomiMoment(value){return value?new Intl.DateTimeFormat('ru-RU',{timeZone:userTz(),day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(value)):'—'}
 function syncEvery(hours){const n=Math.max(1,Math.round(Number(hours)||1));if(n<24)return n===1?'раз в час':`раз в ${n} ч`;const d=Math.round(n/24);return d===1?'раз в сутки':`раз в ${d} сут`}
 function stopXiaomiPoll(){if(state.xiaomiPoll)clearInterval(state.xiaomiPoll);state.xiaomiPoll=null}
@@ -3112,7 +3113,8 @@ function updateHomeMetaSync(){
   hmSync.textContent=x.syncing?'Синхронизация…':(x.connected?`Синхр. ${syncAgoShort(x.last_sync_at)} назад`:'Mi Fitness не подключён');
 }
 function renderXiaomi(s){
-  const hxb=$('#hubXiaomiBadge');if(hxb){hxb.textContent=s.connected?'Подключено':'Не подключено';hxb.className='badge dot '+(s.connected?'good':'')}
+  const hxb=$('#hubXiaomiBadge');if(hxb){hxb.textContent=s.connected?'Подключено':'Не подключено';hxb.className='badge '+(s.connected?'good':'')}
+  const hxs=$('#hubXiaomiSync');if(hxs){hxs.textContent=s.connected&&s.last_sync_at?`${syncAgoShort(s.last_sync_at)} назад`:''}
   state.xiaomi=s;
   updateHomeMetaSync();
   const connected=!!s.connected,login=s.login;

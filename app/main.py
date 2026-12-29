@@ -158,6 +158,7 @@ class GymConnection(BaseModelDB):
     user_id = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     token_cipher = mapped_column(Text, nullable=False)
     base_url = mapped_column(String(255), nullable=False)
+    last_sync_at = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class GymWorkout(BaseModelDB):
@@ -332,6 +333,7 @@ def startup():
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS goal_weekly_intensity_minutes INTEGER NOT NULL DEFAULT 210"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS goal_weekly_workouts INTEGER NOT NULL DEFAULT 4"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS goal_weight_kg DOUBLE PRECISION"))
+        conn.execute(text("ALTER TABLE gym_connections ADD COLUMN IF NOT EXISTS last_sync_at TIMESTAMPTZ"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS age INTEGER"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS sex VARCHAR(12) NOT NULL DEFAULT 'male'"))
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS height_cm DOUBLE PRECISION"))
@@ -1275,7 +1277,7 @@ def connect_gym(body: GymInput, user: User = Depends(current_user), db: Session 
 def gym_status(user: User = Depends(current_user), db: Session = Depends(get_db)):
     connection = db.get(GymConnection, user.id)
     count = db.scalar(select(func.count(GymWorkout.id)).where(GymWorkout.user_id == user.id)) or 0
-    return {"connected": bool(connection), "base_url": connection.base_url if connection else None, "workouts": count, "interval_hours": _sync_interval_hours(), "auto_sync": _auto_sync_enabled()}
+    return {"connected": bool(connection), "base_url": connection.base_url if connection else None, "workouts": count, "interval_hours": _sync_interval_hours(), "auto_sync": _auto_sync_enabled(), "last_sync_at": connection.last_sync_at.isoformat() if connection and connection.last_sync_at else None}
 
 
 @app.post("/api/opengym/sync")
@@ -1337,6 +1339,7 @@ def _sync_gym_connection(db: Session, connection: GymConnection) -> int:
         stmt = insert(GymWorkout).values(**values).on_conflict_do_update(constraint="uq_gym_workouts_user_external_id", set_={k: v for k, v in values.items() if k != "user_id" and k != "external_id"})
         db.execute(stmt)
         imported += 1
+    connection.last_sync_at = datetime.now(timezone.utc)
     return imported
 
 
