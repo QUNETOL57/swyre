@@ -572,8 +572,9 @@ body.mobile .home-meta-sync .sync-dot { margin-right: 5px; transform: none; }
 .stats-sub-controls { display: flex; gap: 8px; align-items: center; width: 100%; }
 .stats-sub-controls .segmented { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .stats-sub-controls .segmented button { text-align: center; padding: 6px 4px; }
-.day-head-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
-.day-head-meta b { color: var(--fg); font-weight: 650; }
+#statsDay { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.day-head-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 2px 2px; font-size: 11.5px; color: var(--muted); }
+.day-head-meta b { font-size: 12.5px; font-weight: 400; color: var(--muted); letter-spacing: normal; }
 .week-strip {
   display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
   background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 6px;
