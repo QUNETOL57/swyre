@@ -3162,7 +3162,15 @@ function renderXiaomi(s){
   const error=$('#xiaomiError'),message=s.last_error||(login&&login.state==='error'?login.error:'');
   error.hidden=!message;error.textContent=message||'';
   if(login&&login.state==='waiting'){const link=$('#xiaomiLoginLink');if(link)link.href=login.login_url||'#'}
-  $('#xiaomiSync').disabled=!!s.syncing;$('#xiaomiSync').textContent=s.syncing?'Синхронизация…':'Синхронизировать';
+  const syncBtn=$('#xiaomiSync');
+  if(syncBtn){
+    syncBtn.hidden=!s.connected;
+    syncBtn.disabled=!!s.syncing;
+    syncBtn.classList.toggle('is-syncing',!!s.syncing);
+    const label=s.syncing?'Синхронизация…':'Синхронизировать';
+    syncBtn.setAttribute('aria-label',label);
+    syncBtn.setAttribute('title',label);
+  }
   updateMobileTopbar();
 }
 async function loadXiaomiStatus(silent=true){try{const s=await api('/api/xiaomi/status');renderXiaomi(s);if(s.syncing||(s.login&&s.login.state==='waiting'))startXiaomiPoll();return s}catch(err){if(!silent)notice(err.message,true);return null}}
