@@ -753,7 +753,7 @@ function renderBentoCoach(day,workouts,weekRows,goals,r,rec){
   const debt=s.sleep_debt_min;
   if(debt!=null&&debt>10)hints.push({ico:'amber',icon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>',title:`Долг сна −${Math.round(debt)} мин`,body:'Добавьте +25–30 мин ко сну сегодня вечером.'});
   else hints.push({ico:'amber',icon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>',title:'Сон в норме',body:'Можно сохранять привычный режим отбоя и подъёма.'});
-  host.innerHTML=`<div class="card-head"><div><div class="card-title">Фокус дня</div><div class="card-sub">Подсказка по готовности</div></div>${score!=null?`<span class="badge good dot">${Math.round(score)}</span>`:''}</div>
+  host.innerHTML=`<div class="card-head"><div><div class="card-title">Фокус дня</div><div class="card-sub">Подсказка по готовности</div></div></div>
     <div class="hint-list">${hints.slice(0,2).map(h=>`<div class="hint-row"><div class="hint-ico ${h.ico}"><svg viewBox="0 0 24 24" aria-hidden="true">${h.icon}</svg></div><div class="hint-body"><b>${esc(h.title)}</b><p>${esc(h.body)}</p></div></div>`).join('')}</div>`;
 }
 
