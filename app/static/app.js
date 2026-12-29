@@ -706,7 +706,7 @@ function renderBentoStats(day,weekDates,priorRows,goals,r,rec){
     else if(pct!=null){const cls=pct>=95?'good':pct>=50?'warn':'bad';badge=`<span class="badge ${cls}">${pct}%</span>`;}
     const goalText=cfg.goalText?cfg.goalText({value,pct,prior,goal:cfg.goal,rec}):'';
     const trackPct=cfg.key==='rhr'?0:bentoClamp(pct??0,0,100);
-    const spark=cfg.spark?`<div class="kpi-spark-row desk-only"><span class="muted">${goalText}</span>${bentoSparkline(weekVals(cfg.key),{color:cfg.color,goal:cfg.sparkGoal||undefined,w:88,h:27})}</div><div class="kpi-foot kpi-foot-mobile mob-only"><span class="muted">${goalText}</span></div>`:`<div class="kpi-foot"><span class="muted">${goalText}</span></div>`;
+    const spark=cfg.spark?`<div class="kpi-spark-row"><span class="muted">${goalText}</span>${bentoSparkline(weekVals(cfg.key),{color:cfg.color,goal:cfg.sparkGoal||undefined,w:88,h:27})}</div>`:`<div class="kpi-foot"><span class="muted">${goalText}</span></div>`;
     const track=cfg.corridor?cfg.corridor({value,rec,prior}):`<div class="track"><i style="width:${trackPct}%;background:${cfg.color}"></i></div>`;
     host.innerHTML=`<div class="kpi-top"><span>${cfg.label}</span>${badge}</div><div class="kpi-val">${display}${unit?`<small>${unit}</small>`:''}</div>${spark}${track}`;
   };
