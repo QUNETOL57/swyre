@@ -531,6 +531,7 @@ function bentoLineChart(hostId,data,o={}){
   const ys=data.map(d=>d.y);
   const step=o.yStep||20;
   let yMin=o.yMin??Math.min(...ys),yMax=o.yMax??Math.max(...ys);
+  if(o.avg!=null){const av=Number(o.avg);if(Number.isFinite(av)){if(av<yMin)yMin=av;if(av>yMax)yMax=av;}}
   yMin=Math.floor(yMin/step)*step;yMax=Math.ceil(yMax/step)*step;
   const X=x=>pad.l+(x-xMin)/(xMax-xMin||1)*pw,Y=y=>pad.t+ph*(1-(y-yMin)/(yMax-yMin||1));
   let s='';
@@ -568,9 +569,10 @@ function bentoLineChart(hostId,data,o={}){
     s+=`<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="4" fill="${o.zoneColoring?hrZoneColor(data[0].y):(o.color||cssColor('--b-hr'))}"/>`;
   }
   if(o.avg!=null){
-    const y=Y(Number(o.avg));
+    const y=Math.max(pad.t,Math.min(pad.t+ph,Y(Number(o.avg))));
+    const lblY=y+12>pad.t+ph?y-5:y+12;
     s+=`<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" class="b-avg"/>`;
-    s+=`<text x="${W-pad.r-2}" y="${y+12}" text-anchor="end" class="b-avg-label">ср. ${esc(o.avgLabel||Math.round(o.avg))}</text>`;
+    s+=`<text x="${W-pad.r-2}" y="${lblY}" text-anchor="end" class="b-avg-label">ср. ${esc(o.avgLabel||Math.round(o.avg))}</text>`;
   }
   (o.xTicks||[]).forEach(t=>{
     s+=`<line x1="${X(t.x)}" y1="${pad.t+ph}" x2="${X(t.x)}" y2="${pad.t+ph+4}" class="b-tick"/>`;
@@ -2822,9 +2824,10 @@ function renderWorkoutHrChart(w){
     {ts:endTs,offset:endTs-w.start_ts,value:avgVal,label:'Финиш'},
   ];
   const vals=plotPts.map(p=>p.value);
-  const yMin=Math.max(40,Math.floor(Math.min(...vals)/10)*10-5);
-  const yMax=Math.max(yMin+20,Math.min(220,Math.ceil(Math.max(...vals)/10)*10+5));
   const avg=Math.round(Number(w.avg_hr||vals.reduce((a,b)=>a+b,0)/vals.length));
+  const scaleVals=Number.isFinite(avg)?[...vals,avg]:vals;
+  const yMin=Math.max(40,Math.floor(Math.min(...scaleVals)/10)*10-5);
+  const yMax=Math.max(yMin+20,Math.min(220,Math.ceil(Math.max(...scaleVals)/10)*10+5));
   const{markers,bands}=summaryOnly?{markers:[],bands:[]}:workoutHrMarkers(w,plotPts);
   const xMin=plotPts[0].ts,xMax=Math.max(xMin+60,plotPts.at(-1).ts);
   const tickCount=4;
