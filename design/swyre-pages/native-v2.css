@@ -959,5 +959,7 @@ body.mobile:not(.landscape-844) .gauge-grid { grid-template-columns: repeat(2, m
 .streak-day.hit { border-color: var(--good-bd); background: var(--good-bg); color: var(--good-fg); }
 .streak-day.today { border-color: var(--accent); color: var(--accent); }
 .dc-svg-fill { width: 100%; height: auto; display: block; overflow: visible; }
+.wo-detail-head, body.mobile .wo-detail-head { flex-direction: row !important; align-items: flex-start !important; justify-content: space-between; gap: 12px; }
+.wo-detail-badges, body.mobile .wo-detail-badges { width: auto !important; flex: none; display: inline-flex; justify-content: flex-end; gap: 6px; padding-top: 2px; }
 
 
