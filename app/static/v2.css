@@ -351,11 +351,12 @@ body.mobile .m-tb-left { display: flex; align-items: center; gap: 6px; min-width
 body.mobile .m-tb-center { font-size: 15px; font-weight: 650; letter-spacing: -.015em; color: var(--fg); text-align: center; white-space: nowrap; }
 body.mobile .m-tb-right { display: flex; align-items: center; gap: 8px; justify-self: end; }
 body.mobile .m-tb-logo svg { height: 22px; width: auto; display: block; }
-body.mobile .m-back {
+.m-back, body.mobile .m-back {
   display: inline-flex; align-items: center; gap: 2px;
   color: var(--accent); font-size: 14px; font-weight: 400; margin-left: -4px; white-space: nowrap;
+  background: none; border: 0; padding: 0; cursor: pointer;
 }
-body.mobile .m-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.m-back svg, body.mobile .m-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 body.mobile .m-sync {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 8px; border-radius: var(--r-xs);
@@ -1589,6 +1590,8 @@ body.mobile #app .card-head{flex-wrap:wrap}
 body.mobile #app .card-head>.segmented{flex:none}
 body.mobile #app .card-head>div:first-child{flex:1 1 180px}
 body.mobile #app .wo-desk-extra{display:none!important}
+body.mobile #app .wo-gauges{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.mobile #app .wo-raw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #app .heat-caption{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--muted)}
 #app .mini-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 #app .stats-row1 .card{display:grid;gap:12px;align-content:start}

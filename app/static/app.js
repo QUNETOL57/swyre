@@ -2613,14 +2613,14 @@ function renderWorkoutPage(w){
   const snowHtml=snowboardPanelHtml(w);if(snowHtml)extra.push(snowHtml);
   if(w.gym){extra.push(`<article class="card wo-desk-extra" data-dc-id="wo-progress-card"><div class="card-head"><div><div class="card-title">Сравнение с прошлыми тренировками</div><div class="card-sub">Статистика упражнений Open Gym</div></div><span class="badge pink">Open Gym</span></div><div class="gym-cmp-panel" style="padding:0;border:0;background:none">${gymComparisonHtml(w)}</div></article>`);}
   if(availMetrics.length&&sportCat(w)!=='swimming')extra.push(`<article class="card wo-desk-extra"><div class="card-head"><div><div class="card-title">Показатели за период</div><div class="card-sub">Детализация активности во время тренировки</div></div><div class="segmented" id="woMetricPills">${availMetrics.map(k=>`<button type="button" data-wmetric="${k}" class="${k===state.workoutMetricKey?'active':''}">${esc(METRIC_META[k].label)}</button>`).join('')}</div></div><div class="chart-box"><canvas id="woMetricChart"></canvas></div></article>`);
-  if(gauges.length)extra.push(`<article class="card wo-desk-extra"><div class="card-head"><div><div class="card-title">Тренировочный эффект и форма</div><div class="card-sub">Физиологические оценки занятия</div></div></div><div class="wo-gauges">${gauges.map(g=>`<div class="gauge-card">${v2RingHtml(g.val?Math.round(g.pct*100):0).replace('<small>/ 100</small>','').replace(/<b>([^<]*)<\/b>/,'<b>'+esc(g.val)+'</b>')}<div><b class="g-lbl">${esc(g.label)}</b><small>${esc(g.sub)}</small></div></div>`).join('')}</div></article>`);
+  if(gauges.length)extra.push(`<article class="card"><div class="card-head"><div><div class="card-title">Тренировочный эффект и форма</div><div class="card-sub">Физиологические оценки занятия</div></div></div><div class="wo-gauges">${gauges.map(g=>`<div class="gauge-card">${v2RingHtml(g.val?Math.round(g.pct*100):0).replace('<small>/ 100</small>','').replace(/<b>([^<]*)<\/b>/,'<b>'+esc(g.val)+'</b>')}<div><b class="g-lbl">${esc(g.label)}</b><small>${esc(g.sub)}</small></div></div>`).join('')}</div></article>`);
   if(splitsHtml)extra.push(splitsHtml);
-  if(rawRows)extra.push(`<article class="card wo-desk-extra"><div class="card-head"><div><div class="card-title">Дополнительные показатели</div><div class="card-sub">Данные, зафиксированные устройством</div></div></div><div class="wo-raw-grid">${rawRows}</div></article>`);
+  if(rawRows)extra.push(`<article class="card"><div class="card-head"><div><div class="card-title">Дополнительные показатели</div><div class="card-sub">Данные, зафиксированные устройством</div></div></div><div class="wo-raw-grid">${rawRows}</div></article>`);
 
   page.innerHTML=`<div class="wo-page">
     <div class="page-head compact wo-detail-head" data-dc-id="page-head">
       <div class="page-head-left">
-        <button class="crumb-back desk-only" type="button" id="woBackBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>История тренировок</button>
+        <button class="m-back desk-only" type="button" id="woBackBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Назад</button>
         <div class="eyebrow">${esc(eyebrow)}</div>
         <h1 class="page-title">${esc(workoutTitle(w))}</h1>
         <div class="page-sub">${mins} мин · ${kcal} ккал · ${timeFmt(w.start_ts)}</div>
