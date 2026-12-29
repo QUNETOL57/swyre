@@ -674,16 +674,19 @@ function renderBentoReadiness(day,weekRows,goals,r,rec){
   const score=r.score;
   const tone=r.tone||(score!=null?(score>=75?'good':score>=55?'warn':'bad'):'');
   const label=r.label||'—';
-  const bars=[['Вегетатика',r.autonomic,'var(--cyan)'],['Сон и долг',r.sleep,'var(--purple)'],['Баланс нагрузки',r.load,'var(--accent)']].map(([n,v,c])=>({n,v:v==null?null:Number(v),c})).filter(x=>x.v!=null);
+  const s=rec?.summary||{};
   const advice=score==null?'Недостаточно данных для оценки.':score>=75?'Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться.':score>=55?'Лучше без интенсивных нагрузок, дайте организму окно восстановления.':'Организму нужно восстановление — сегодня лучше без нагрузок.';
   host.classList.toggle('readiness-desk-card',true);
   host.innerHTML=`
-    <div class="card-head desk-only"><div><div class="card-title">Готовность</div><div class="card-sub">Оценка восстановления организма на сегодня</div></div>${tone?`<span class="badge ${esc(tone)}">${esc(label)}</span>`:''}</div>
-    <div class="readiness-desk-body desk-only">
-      ${v2RingHtml(score)}
-      <div class="readiness-desk-copy">
-        <p>${esc(advice)}</p>
-        <button type="button" class="readiness-simple-link" data-goto="recovery">Подробнее в Состоянии ›</button>
+    <div class="card-head desk-only">
+      <div><div class="card-title">Готовность организма</div><div class="card-sub">Модель Buchheit + Kitamura + PMC · 3 критерия</div></div>
+      <div class="rec-head-tools">${tone?`<span class="badge ${esc(tone)}">${esc(label)}</span>`:''}${recInfoBtn('readiness')}</div>
+    </div>
+    <div class="readiness-hero desk-only">${v2RingHtml(score)}
+      <div class="ready-bars">
+        <div class="ready-bar-row"><div class="ready-bar-lbl"><span>Вегетатика (35%)</span><b>${r.autonomic!=null?r.autonomic+'%':'—'}</b></div><div class="track"><i style="width:${bentoClamp(r.autonomic??0,0,100)}%;background:var(--cyan)"></i></div><div class="ready-bar-sub">RHR ${s.rhr!=null?Math.round(s.rhr):'—'}${s.z_rhr!=null?` (z ${s.z_rhr>=0?'+':'−'}${Math.abs(Number(s.z_rhr)).toFixed(1)})`:''} · Dip ${s.dip_pct!=null?s.dip_pct+'%':'—'} · Стресс ${s.stress_avg!=null?Math.round(s.stress_avg):'—'}</div></div>
+        <div class="ready-bar-row"><div class="ready-bar-lbl"><span>Сон и долг (35%)</span><b>${r.sleep!=null?r.sleep+'%':'—'}</b></div><div class="track"><i style="width:${bentoClamp(r.sleep??0,0,100)}%;background:var(--purple)"></i></div><div class="ready-bar-sub">${s.sleep_min!=null?recFmtMin(s.sleep_min):'—'} сегодня · Долг ${s.sleep_debt_min>0?'−'+recFmtMin(s.sleep_debt_min):'0'} · SJL ${s.sjl_min!=null?s.sjl_min+' мин':'—'}</div></div>
+        <div class="ready-bar-row"><div class="ready-bar-lbl"><span>Баланс нагрузки (30%)</span><b>${r.load!=null?r.load+'%':'—'}</b></div><div class="track"><i style="width:${bentoClamp(r.load??0,0,100)}%;background:var(--accent)"></i></div><div class="ready-bar-sub">TSB ${s.tsb!=null?(s.tsb>=0?'+':'')+Math.round(s.tsb):'—'} · ACWR ${s.acwr??'—'} · Монотонность ${s.monotony??'—'}</div></div>
       </div>
     </div>
     <div class="readiness-simple mob-only">
