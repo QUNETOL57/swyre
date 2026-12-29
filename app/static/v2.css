@@ -1407,7 +1407,20 @@ body.mobile #app .filter-actions .btn { width: 100%; }
 #app .settings-detail label { display: grid; gap: 5px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
 #app .settings-detail input:not([type=checkbox]), #app .settings-detail select { border: 1px solid var(--border-strong); border-radius: var(--r-sm); min-height: 40px; padding: 0 12px; background: var(--card-inner); color: var(--fg); width: 100%; font-size: 13px; }
 #app .settings-detail .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-#app .settings-detail .goals-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+#app .settings-detail .goals-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: stretch; }
+#app .settings-detail .goals-fields label { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; height: 100%; }
+#app .settings-detail .goals-form { gap: 14px; margin-top: 4px; }
+#app .settings-detail .goals-group { background: var(--card-inner); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 14px; display: grid; gap: 12px; }
+#app .settings-detail .goals-group-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+#app .settings-detail .goals-group-title { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--fg); }
+#app .settings-detail .goals-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+#app .settings-detail .goals-dot.day { background: var(--accent); }
+#app .settings-detail .goals-dot.week { background: var(--cyan); }
+#app .settings-detail .goals-group-hint { font-size: 11px; color: var(--subtle); }
+#app .settings-detail .goals-group input:not([type=checkbox]) { background: var(--card); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 42px; transition: border-color .15s, box-shadow .15s; }
+#app .settings-detail .goals-group input:not([type=checkbox]):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(247, 79, 158, .16); }
+#app .settings-detail .goals-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 2px; }
+#app .settings-detail .goals-foot p { margin: 0; }
 #app .settings-detail .gym-state { padding: 10px; border: 1px solid rgba(35,209,139,.26); background: rgba(35,209,139,.05); border-radius: var(--r-sm); display: grid; gap: 3px; }
 #app .settings-detail .gym-connected { display: flex; align-items: center; gap: 7px; color: var(--mint); font-size: 12px; font-weight: 600; }
 #app .settings-detail .gym-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex: none; }

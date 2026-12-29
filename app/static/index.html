@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/swyre-icon.svg?v=153">
   <link rel="stylesheet" href="/styles.css?v=153">
   <link rel="stylesheet" href="/extras.css?v=158">
-  <link rel="stylesheet" href="/v2.css?v=39">
+  <link rel="stylesheet" href="/v2.css?v=40">
 </head>
 <body>
 <main id="auth" class="auth-wrap" hidden>
@@ -443,7 +443,42 @@
         <div class="panel"><h3>Объединение тренировок</h3><p class="muted">Open Gym — основная запись тренировки. Данные Mi Fitness (пульс, калории, дистанция) дополняют её. Тренировки со стартом в пределах окна считаются одной.</p><form id="mergeForm"><label>Окно объединения, минут<input name="minutes" id="mergeWindow" type="number" min="5" max="240" step="5" value="60" required></label><div class="actions"><button class="btn primary" type="submit">Сохранить</button></div></form><p class="tiny muted">По умолчанию 60 минут. Диапазон: 5–240 минут.</p></div>
     </div>
     <div class="settings-detail-panel" data-settings-panel="goals" hidden>
-        <div class="panel"><h3>Цели</h3><p class="muted">Прогресс к целям показывается в сводке дня и в недельной прогрессии. Значение 0 отключает цель.</p><form id="goalsForm"><span class="eyebrow goals-week-label">НА ДЕНЬ</span><div class="goals-fields"><label>Шаги<input name="steps" type="number" min="0" max="100000" step="500" required></label><label>Активные калории<input name="calories" type="number" min="0" max="20000" step="50" required></label><label>Сон, часов<input name="sleep_hours" type="number" min="0" max="24" step="0.5" required></label><label>Минуты активности<input name="intensity_minutes" type="number" min="0" max="1440" step="5" required></label></div><span class="eyebrow goals-week-label">НА НЕДЕЛЮ</span><div class="goals-fields"><label>Шаги за неделю<input name="weekly_steps" type="number" min="0" max="700000" step="1000" required></label><label>Минуты активности за неделю<input name="weekly_intensity_minutes" type="number" min="0" max="10080" step="15" required></label><label>Тренировки за неделю<input name="weekly_workouts" type="number" min="0" max="50" step="1" required></label><label>Целевой вес, кг<input name="weight_kg" type="number" min="30" max="300" step="0.1" placeholder="Опционально"></label></div><p class="tiny muted">Сон на неделе считается как среднее за ночь и использует дневную цель.</p><div class="actions"><button class="btn primary" type="submit">Сохранить цели</button></div></form></div>
+        <div class="panel goals-panel">
+          <div>
+            <h3>Цели</h3>
+            <p class="muted">Прогресс к целям показывается в сводке дня и в недельной прогрессии. Значение 0 отключает цель.</p>
+          </div>
+          <form id="goalsForm" class="goals-form">
+            <div class="goals-group">
+              <div class="goals-group-head">
+                <span class="goals-group-title"><span class="goals-dot day"></span>На день</span>
+                <span class="goals-group-hint">Базовая норма на сутки</span>
+              </div>
+              <div class="goals-fields">
+                <label><span>Шаги</span><input name="steps" type="number" min="0" max="100000" step="500" required></label>
+                <label><span>Активные калории, ккал</span><input name="calories" type="number" min="0" max="20000" step="50" required></label>
+                <label><span>Сон, часов</span><input name="sleep_hours" type="number" min="0" max="24" step="0.5" required></label>
+                <label><span>Минуты активности</span><input name="intensity_minutes" type="number" min="0" max="1440" step="5" required></label>
+              </div>
+            </div>
+            <div class="goals-group">
+              <div class="goals-group-head">
+                <span class="goals-group-title"><span class="goals-dot week"></span>На неделю</span>
+                <span class="goals-group-hint">Суммарная цель за 7 дней</span>
+              </div>
+              <div class="goals-fields">
+                <label><span>Шаги</span><input name="weekly_steps" type="number" min="0" max="700000" step="1000" required></label>
+                <label><span>Минуты активности</span><input name="weekly_intensity_minutes" type="number" min="0" max="10080" step="15" required></label>
+                <label><span>Тренировки</span><input name="weekly_workouts" type="number" min="0" max="50" step="1" required></label>
+                <label><span>Целевой вес, кг</span><input name="weight_kg" type="number" min="30" max="300" step="0.1" placeholder="Опционально"></label>
+              </div>
+            </div>
+            <div class="goals-foot">
+              <p class="tiny muted">Сон на неделе считается как среднее за ночь и использует дневную цель.</p>
+              <button class="btn primary" type="submit">Сохранить цели</button>
+            </div>
+          </form>
+        </div>
     </div>
     <div class="settings-detail-panel" data-settings-panel="profile" hidden>
         <div class="panel"><h3>Физиология и модель нагрузки</h3><p class="muted">Параметры для Banister TRIMP, HRmax (Tanaka), долга сна (Kitamura) и усталости мышц.</p><form id="physiologyForm"><div class="goals-fields"><label>Возраст (лет)<input name="age" type="number" min="12" max="100" step="1" placeholder="Напр. 29"></label><label>Пол (для TRIMP и силуэта)<select name="sex"><option value="male">Мужской (k=1.92, y=0.64)</option><option value="female">Женский (k=1.67, y=0.86)</option></select></label><label>Вес тела, кг (запасной)<input name="weight_kg" type="number" min="30" max="300" step="0.1" placeholder="Из Mi Fitness"></label><label>Рост, см<input name="height_cm" type="number" min="100" max="240" step="1" placeholder="Опционально"></label><label>Норма сна (OSD), ч<input name="sleep_need_hours" type="number" min="4" max="12" step="0.25" placeholder="7.5"></label><label>HRmax, уд/мин<input name="hr_max" type="number" min="110" max="230" step="1" placeholder="Авто (Tanaka)"></label></div><label>Уровень подготовки<select name="training_level"><option value="beginner">Начальный (восстановление длиннее)</option><option value="intermediate">Средний (24 / 30 / 48 ч)</option><option value="advanced">Продвинутый (ускоренная адаптация)</option></select></label><div class="consent" style="padding:8px 0"><div style="padding-right:10px"><b style="font-size:12px">Учитывать несиловые тренировки в усталости мышц</b><p class="tiny muted">Плавание, сноуборд, бег, велосипед, теннис и скакалка из Mi Fitness</p></div><label class="switch"><input name="include_sport_fatigue" type="checkbox" checked><span></span></label></div><p class="tiny muted">Пол влияет на лактатную кривую Banister (TRIMP) и на анатомический силуэт в разделе «Состояние» → «Усталость мышц».</p><p class="tiny muted" id="physioDerived"></p><div class="actions"><button class="btn primary" type="submit">Сохранить профиль</button></div></form></div>
