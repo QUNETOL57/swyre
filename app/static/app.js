@@ -2943,7 +2943,8 @@ function renderWorkoutMetricChart(w){
 }
 function renderCompare(data){const people=data.people||[],el=$('#compareList');if(!people.length){el.innerHTML=`<div class="panel empty">${data.needs_consent?'Чтобы увидеть сравнение, сначала включите согласие на обмен сводными показателями.':'Пока другие участники не разрешили сравнение.'}</div>`;return}const me=people.find(p=>p.is_me);el.innerHTML=people.map(p=>{const delta=p.is_me?0:p.workouts-(me?.workouts||0);return `<article class="compare-card"><h3>${esc(p.username)} ${p.is_me?'<span class="unit">Вы</span>':''}</h3><div class="compare-stat"><span>Тренировки за период</span><b>${fmt(p.workouts)}${p.is_me?'':` · ${delta>0?'+':''}${fmt(delta)} к вам`}</b></div><div class="compare-stat"><span>${p.is_me?'Дней с тренировками':'Совпавшие дни тренировок'}</span><b>${fmt(p.common_workout_days)}</b></div><div class="compare-stat"><span>Шаги за 30 дней</span><b>${fmt(p.last_30_days.steps)}</b></div><div class="compare-stat"><span>Калории, ккал · 30 дней</span><b>${fmt(p.last_30_days.calories)}</b></div><div class="compare-stat"><span>Пульс, средний</span><b>${p.last_30_days.heart_rate?`${p.last_30_days.heart_rate} уд/мин`:'—'}</b></div><div class="compare-stat"><span>Сон, средний</span><b>${p.last_30_days.sleep_minutes?`${(p.last_30_days.sleep_minutes/60).toFixed(1)} ч`:'—'}</b></div></article>`}).join('')}
 const SETTINGS_CATS={
-  integrations:['Интеграции','Mi Fitness, Open Gym и импорт архива','M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1'],
+  xiaomi:['Mi Fitness','Облачная синхронизация и импорт архива','M7 6h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM9 6V3h6v3M9 18v3h6v-3'],
+  opengym:['Open Gym','Личный токен и синхронизация тренировок','M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11'],
   workouts:['Тренировки','Объединение записей Open Gym и Mi Fitness','M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11'],
   goals:['Цели','Дневные и недельные цели по активности и сну','M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z'],
   profile:['Профиль и расчёты','Физиология, пол, норма сна и модель нагрузки','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0'],
@@ -2975,7 +2976,7 @@ function setSettingsCategory(cat){
   if(sub)sub.textContent=valid?SETTINGS_CATS[valid][1]:'Интеграции, цели и профиль — три простые группы';
   if(eyebrow)eyebrow.textContent=valid?'Настройки':'Настройки';
   if(icon)icon.setAttribute('d',valid?SETTINGS_CATS[valid][2]:'M4 6h5M13 6h7M4 12h11M19 12h1M4 18h3M11 18h9');
-  const vs=$('#view-settings');if(vs)vs.classList.toggle('settings-cat-'+valid,!!valid),vs.classList.toggle('settings-is-detail',!!valid);
+  const vs=$('#view-settings');if(vs){Object.keys(SETTINGS_CATS).forEach(k=>vs.classList.toggle('settings-cat-'+k,k===valid));vs.classList.toggle('settings-is-detail',!!valid);}
   if(!valid)updateSettingsHub();
   updateMobileTopbar();
 }

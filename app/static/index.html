@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/swyre-icon.svg?v=153">
   <link rel="stylesheet" href="/styles.css?v=153">
   <link rel="stylesheet" href="/extras.css?v=158">
-  <link rel="stylesheet" href="/v2.css?v=35">
+  <link rel="stylesheet" href="/v2.css?v=36">
 </head>
 <body>
 <main id="auth" class="auth-wrap" hidden>
@@ -364,8 +364,8 @@
           <div class="settings-col">
             <div class="group-label">Данные и интеграции</div>
             <div class="list-group">
-              <button type="button" class="list-row" data-settings-cat="integrations"><span class="row-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M4 12h1M19 12h1"/></svg></span><span class="row-body"><b>Mi Fitness</b><small>Шаги, сон, пульс, стресс</small></span><span class="row-tail"><small class="muted" id="hubXiaomiSync"></small><span class="badge good" id="hubXiaomiBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
-              <button type="button" class="list-row" data-settings-cat="integrations"><span class="row-icon lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span><span class="row-body"><b>Open Gym</b><small>Тренировки Open Gym</small></span><span class="row-tail"><small class="muted" id="hubGymSync"></small><span class="badge" id="hubGymBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+              <button type="button" class="list-row" data-settings-cat="xiaomi"><span class="row-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M4 12h1M19 12h1"/></svg></span><span class="row-body"><b>Mi Fitness</b><small>Шаги, сон, пульс, стресс</small></span><span class="row-tail"><small class="muted" id="hubXiaomiSync"></small><span class="badge good" id="hubXiaomiBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+              <button type="button" class="list-row" data-settings-cat="opengym"><span class="row-icon lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span><span class="row-body"><b>Open Gym</b><small>Тренировки Open Gym</small></span><span class="row-tail"><small class="muted" id="hubGymSync"></small><span class="badge" id="hubGymBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
             </div>
           </div>
           <div class="settings-col">
@@ -385,7 +385,7 @@
           </div>
         </div>
         <div id="settingsDetail" class="settings-detail" hidden>
-    <div class="settings-detail-panel" data-settings-panel="integrations" hidden>
+    <div class="settings-detail-panel" data-settings-panel="xiaomi" hidden>
         <div class="panel">
           <h3>Mi Fitness (Xiaomi)</h3>
           <p class="muted">Шаги, сон, пульс, стресс, SpO₂, калории и тренировки. Данные можно получать из облака Xiaomi или загрузить ZIP-архивом.</p>
@@ -436,6 +436,8 @@
     </div>
   </div>
 </div>
+    </div>
+    <div class="settings-detail-panel" data-settings-panel="opengym" hidden>
         <div class="panel"><h3>Open Gym</h3><p class="muted">Подключите личный токен Open Gym с разрешением «Тренировки: просмотр». Токен хранится в зашифрованном виде.</p><p class="tiny muted" id="gymSchedule">Автообновление: раз в час · вся история по токену</p><div class="gym-state" id="gymState" hidden><div class="gym-connected"><span class="gym-dot"></span>Токен сохранён</div><p class="tiny muted">Сервер: <span id="gymServer"></span></p><p class="tiny muted">Токен: <span class="token-mask">ogt_••••••••</span></p><p class="tiny muted">Тренировок Open Gym: <span id="gymWorkouts">0</span></p></div><form id="gymForm"><label>Адрес сервера<input name="base_url" value="https://opengym.qbav.online" required></label><label>Токен Open Gym<input name="token" type="password" placeholder="ogt_…" autocomplete="off" required></label><div class="actions"><button class="btn primary" type="submit" id="gymConnect">Подключить</button></div></form><div class="actions" id="gymActions" hidden><button class="btn outline" type="button" id="gymSync">Синхронизировать</button><button class="btn outline" type="button" id="gymReplace">Заменить токен</button><button class="text-btn danger-text" type="button" id="gymDisconnect">Отключить</button></div><p class="tiny muted">Создайте токен в Open Gym → Настройки → API-токены, только чтение тренировок.</p></div>
     </div>
     <div class="settings-detail-panel" data-settings-panel="workouts" hidden>
@@ -473,6 +475,6 @@
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
   <script src="/body-geometry.js?v=149" defer></script>
-  <script src="/app.js?v=185" defer></script>
+  <script src="/app.js?v=186" defer></script>
 </body>
 </html>

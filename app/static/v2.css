@@ -1617,9 +1617,11 @@ body.mobile #app .grid.rec-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr)
 #app .ex-detail{grid-template-columns:minmax(0,1fr)}
 #app .wo-set-list{grid-template-columns:minmax(0,1fr)}
 
-body.mobile #app #view-settings.settings-cat-integrations .settings-head,
+body.mobile #app #view-settings.settings-cat-xiaomi .settings-head,
+body.mobile #app #view-settings.settings-cat-opengym .settings-head,
 body.mobile #app #view-settings.settings-cat-goals .settings-head,
 body.mobile #app #view-settings.settings-cat-workouts .settings-head,
+body.mobile #app #view-settings.settings-cat-profile .settings-head,
 body.mobile #app #view-settings.settings-cat-region .settings-head,
 body.mobile #app #view-settings.settings-cat-access .settings-head{display:none!important}
 body.mobile #app #view-workout .page-head.compact{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:8px}
