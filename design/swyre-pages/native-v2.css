@@ -678,7 +678,7 @@ body.mobile .muscle-layout { grid-template-columns: 1fr; gap: 12px; }
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; justify-items: center;
   background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 10px;
 }
-.bm-v { width: 100%; max-width: 170px; height: 220px; display: block; }
+.bm-v { width: 100%; max-width: 240px; height: 340px; display: block; }
 body.mobile .bm-v { height: 190px; }
 .bm-v path { stroke: var(--bg); stroke-width: 2.5; stroke-linejoin: round; }
 .bm-sil { fill: var(--border-strong); pointer-events: none; }
