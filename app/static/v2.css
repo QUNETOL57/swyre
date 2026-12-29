@@ -1029,7 +1029,16 @@ html { color-scheme: dark; }
 #app .btn.active { border-color: var(--accent); color: var(--accent); background: rgba(247, 79, 158, .08); }
 #app .btn.full { width: 100%; }
 #app .btn-icon { width: 34px; height: 34px; padding: 0; border-radius: var(--r-sm); position: relative; }
-#app .sync-icon-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#app .xiaomi-panel { position: relative; }
+#app .xiaomi-panel > h3, #app .xiaomi-panel > p:first-of-type { padding-right: 32px; }
+#app .sync-icon-btn {
+  position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 99px;
+  border: 1px solid var(--border-strong); background: var(--card-inner); color: var(--muted);
+  display: grid; place-items: center; padding: 0; cursor: pointer; transition: .15s;
+}
+#app .sync-icon-btn:hover, #app .sync-icon-btn:focus-visible { color: var(--fg); border-color: var(--subtle); background: var(--surface-hover); outline: none; }
+#app .sync-icon-btn:disabled { opacity: .65; cursor: default; }
+#app .sync-icon-btn svg { width: 12px; height: 12px; display: block; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes swyre-spin { to { transform: rotate(360deg); } }
 #app .sync-icon-btn.is-syncing svg { animation: swyre-spin 1s linear infinite; }
 #app .btn:disabled, #app .day-nav .btn:disabled { opacity: .38; pointer-events: none; cursor: default; filter: none; transform: none; }
