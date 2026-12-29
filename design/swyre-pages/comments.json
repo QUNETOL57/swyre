@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextNumber": 43,
+  "nextNumber": 47,
   "comments": [
     {
       "id": "c-241b5d899655",
@@ -984,6 +984,78 @@
       "sentAt": 1798468422388,
       "resolvedAt": 1798468498798,
       "resolution": "Календарь активности на stats-390 теперь с крупными ячейками 14px и горизонтальной прокруткой как в разделе «Тренировки», с автопрокруткой к последним месяцам."
+    },
+    {
+      "id": "c-814fe4aa5403",
+      "number": 44,
+      "body": "выглядит стремно перекомпануй что бы выглядел норм",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "readiness-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "84 / 100 Готовность В форме Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться. Подробнее в Состоянии ›",
+        "html": "<article class=\"card\" data-dc-id=\"readiness-card\">\n  <div class=\"readiness-simple\">\n    <div class=\"ring\" data-dc-id=\"readiness-ring\">\n      <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"var(--track-bg)\" stroke-width=\"7\"></circle><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#f74f9e\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"263.89\" stroke-dashoffset=\"42.22\" transform=\"rotate(-90 50 50)\"></circle></svg>\n      <div class=\"ring-val\"><b>84</b><small>/ 100</small></div>\n    </div>\n    <div class=\"readiness-simple-body\">\n      <div class=\"readiness-simple-top\"><b>Готовность</b><span class=\"badge good\">В форме</span></div>\n      <p class=\"readiness-simple-note\">Пульс покоя, сон и нагрузка сбалансированы. Можно тренироваться.</p>\n      <a class=\"readiness-simple-link\" href=\"recovery-1440.html\">Подробнее в Состоянии ›</a>\n    </div>\n  </div>\n</article>",
+        "rect": {
+          "x": 264,
+          "y": 110.21875,
+          "width": 669.953125,
+          "height": 259.7890625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537473204,
+      "sentAt": 1798537508899,
+      "resolvedAt": 1798537579431,
+      "resolution": "Перекомпоновал карточку готовности на dash-1440 под десктоп: заголовок и бейдж в card-head, кольцо увеличено до 108px, текст совета и ссылка «Подробнее в Состоянии ›» выровнены рядом."
+    },
+    {
+      "id": "c-7cdecb6fa4d2",
+      "number": 45,
+      "body": "убери",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "day-nav",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "18 дек 2026 Сегодня",
+        "html": "<div class=\"day-nav\" data-dc-id=\"day-nav\">\n  <button class=\"btn\" type=\"button\" aria-label=\"Предыдущий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 18l-6-6 6-6\"></path></svg></button>\n  <span class=\"day-date\">18 дек 2026</span>\n  <button class=\"btn\" type=\"button\" aria-label=\"Следующий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 18l6-6-6-6\"></path></svg></button>\n  <button class=\"btn today-btn\" type=\"button\">Сегодня</button>\n</div>",
+        "rect": {
+          "x": 1135.0234375,
+          "y": 52.21875,
+          "width": 272.9765625,
+          "height": 38
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537478542,
+      "sentAt": 1798537508899,
+      "resolvedAt": 1798537579431,
+      "resolution": "Убрал блок day-nav из шапки dash-1440.html."
+    },
+    {
+      "id": "c-783ff4cfb747",
+      "number": 46,
+      "body": "сделай строку как на меньших размеров",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "page-head",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "ЗДОРОВЬЕ Обзор Пятница, 18 декабря · Mi Fitness + Open Gym 18 дек 2026 Сегодня",
+        "html": "<div class=\"page-head \" data-dc-id=\"page-head\">\n  <div class=\"page-head-left\">\n    <div class=\"eyebrow\">Здоровье</div>\n    <h1 class=\"page-title\">Обзор</h1>\n    <div class=\"page-sub\">Пятница, 18 декабря · Mi Fitness + Open Gym</div>\n  </div>\n  <div class=\"page-actions\"><div class=\"day-nav\" data-dc-id=\"day-nav\">\n  <button class=\"btn\" type=\"button\" aria-label=\"Предыдущий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 18l-6-6 6-6\"></path></svg></button>\n  <span class=\"day-date\">18 дек 2026</span>\n  <button class=\"btn\" type=\"button\" aria-label=\"Следующий день\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 18l6-6-6-6\"></path></svg></button>\n  <button class=\"btn today-btn\" type=\"button\">Сегодня</button>\n</div></div>\n</div>",
+        "rect": {
+          "x": 264,
+          "y": 24,
+          "width": 1144,
+          "height": 70.21875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537499598,
+      "sentAt": 1798537508899,
+      "resolvedAt": 1798537579431,
+      "resolution": "Заменил десктопную шапку page-head на компактную строку home-meta с датой слева и статусом синхронизации справа, как на маленьких экранах."
     }
   ]
 }
