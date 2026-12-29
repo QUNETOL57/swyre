@@ -1029,8 +1029,8 @@ html { color-scheme: dark; }
 #app .btn.active { border-color: var(--accent); color: var(--accent); background: rgba(247, 79, 158, .08); }
 #app .btn.full { width: 100%; }
 #app .btn-icon { width: 34px; height: 34px; padding: 0; border-radius: var(--r-sm); position: relative; }
-#app .xiaomi-panel { position: relative; }
-#app .xiaomi-panel > h3, #app .xiaomi-panel > p:first-of-type { padding-right: 32px; }
+#app .sync-panel { position: relative; }
+#app .sync-panel > h3, #app .sync-panel > p:first-of-type { padding-right: 32px; }
 #app .sync-icon-btn {
   position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 99px;
   border: 1px solid var(--border-strong); background: var(--card-inner); color: var(--muted);
