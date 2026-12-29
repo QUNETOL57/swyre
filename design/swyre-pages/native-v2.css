@@ -345,7 +345,7 @@ body.mobile .m-topbar {
 body.mobile .m-topbar.is-home { grid-template-columns: auto 1fr auto; height: 60px; padding: 0 16px; }
 body.mobile .m-topbar.is-home .m-tb-logo svg { height: 24px; }
 body.mobile .m-topbar.is-home .avatar { width: 34px; height: 34px; font-size: 13px; }
-body.mobile .sync-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); margin-right: 6px; vertical-align: middle; transform: translateY(-1px); }
+.sync-dot, body.mobile .sync-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); margin-right: 6px; vertical-align: middle; transform: translateY(-1px); flex: none; }
 body.mobile.root-no-topbar .main { padding-top: 12px; }
 body.mobile.settings-page.root-no-topbar .main { padding-top: 12px; }
 body.mobile.settings-page.root-no-topbar .page-head { margin-bottom: 2px; }
@@ -566,6 +566,14 @@ body.mobile .page-head.compact-bar { gap: 8px; }
 .home-meta-date, body.mobile .home-meta-date { font-size: 12.5px; font-weight: 400; color: var(--muted); letter-spacing: normal; }
 .home-meta-sync, body.mobile .home-meta-sync { display: inline-flex; align-items: center; white-space: nowrap; }
 .home-meta-sync .sync-dot, body.mobile .home-meta-sync .sync-dot { margin-right: 5px; transform: none; }
+body.mobile .dash-bottom, body.mobile.landscape-844 .dash-bottom { grid-template-columns: 1fr; }
+.stats-filter-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; width: 100%; }
+.stats-filter-row .filter-group { min-width: 0; }
+.stats-filter-row .filter-grow { flex: 1 1 280px; }
+.stats-filter-row .segmented { display: grid; padding: 3px; width: 100%; }
+.stats-filter-row .segmented.mode-switch { grid-template-columns: 1fr 1fr; }
+.stats-filter-row .segmented.period-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stats-filter-row .segmented button { text-align: center; height: 32px; padding: 0 8px; border-radius: var(--r-xs); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .readiness-desk-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; height: 100%; }
 .readiness-desk-body { display: flex; align-items: center; gap: 24px; flex: 1; }
 .readiness-desk-body .ring { width: 108px; height: 108px; flex: none; }

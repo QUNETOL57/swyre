@@ -43,7 +43,13 @@
         </div>
       </header>
             <section class="view" id="view-statistics" data-dc-id="view-statistics">
-        <div class="toolbar" data-dc-id="stats-toolbar"><div><h2>Ваше здоровье</h2><p class="muted" id="rangeCaption">—</p></div><div class="pills" id="periods" data-dc-id="stats-periods"><button data-period="week">Неделя</button><button data-period="month">Месяц</button><button data-period="year" class="active">Год</button><button data-period="all">Всё</button></div></div>
+        <div class="toolbar" data-dc-id="stats-toolbar"><div><h2>Ваше здоровье</h2><p class="muted" id="rangeCaption">—</p></div><button class="btn btn-icon active" id="statsFilterToggle" type="button" aria-label="Фильтры" title="Фильтры" aria-expanded="true" style="width:34px;height:34px;min-width:34px;padding:0;position:relative;display:inline-flex;align-items:center;justify-content:center;border-color:var(--accent);color:var(--accent);background:var(--card-inner)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="btn-dot"></span></button></div>
+        <div class="filter-panel" data-dc-id="filter-panel">
+          <div class="stats-filter-row">
+            <div class="filter-group"><span class="filter-label">Режим</span><div class="segmented mode-switch" data-dc-id="stats-mode"><button type="button" class="active" data-stats-mode="overview">Общая</button><button type="button" data-stats-mode="day">По дням</button></div></div>
+            <div class="filter-group filter-grow"><span class="filter-label">Период</span><div class="segmented period-4" id="periods" data-dc-id="stats-periods"><button data-period="week">Неделя</button><button data-period="month">Месяц</button><button data-period="year" class="active">Год</button><button data-period="all">Всё</button></div></div>
+          </div>
+        </div>
         <div class="kpis" id="kpis" data-dc-id="stats-kpis"></div>
 
         <div class="panel" data-dc-id="steps-chart">

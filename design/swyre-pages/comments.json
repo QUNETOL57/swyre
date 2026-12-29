@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextNumber": 47,
+  "nextNumber": 54,
   "comments": [
     {
       "id": "c-241b5d899655",
@@ -1056,6 +1056,149 @@
       "sentAt": 1798537508899,
       "resolvedAt": 1798537579431,
       "resolution": "Заменил десктопную шапку page-head на компактную строку home-meta с датой слева и статусом синхронизации справа, как на маленьких экранах."
+    },
+    {
+      "id": "c-63b456a3fb53",
+      "number": 48,
+      "body": "сделай на весь экран",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "coach-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(1)",
+        "tag": "article",
+        "text": "Фокус дня Подсказка по готовности 84 Окно для силовой тренировки TSB +6 · ACWR 1.12. Можно планировать интенсивную сессию. Долг сна −52 мин Добавьте +25–30 мин ко сну сегодня вечером.",
+        "html": "<article class=\"card\" data-dc-id=\"coach-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Фокус дня</div><div class=\"card-sub\">Подсказка по готовности</div></div><span class=\"badge good dot\">84</span></div>\n    <div class=\"hint-list\">\n      <div class=\"hint-row\"><div class=\"hint-ico cyan\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7l1-8Z\"></path></svg></div><div class=\"hint-body\"><b>Окно для силовой тренировки</b><p>TSB +6 · ACWR 1.12. Можно планировать интенсивную сессию.</p></div></div>\n      <div class=\"hint-row\"><div class=\"hint-ico amber\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z\"></path></svg></div><div class=\"hint-body\"><b>Долг сна −52 мин</b><p>Добавьте +25–30 мин ко сну сегодня вечером.</p></div></div>\n    </div>\n  </article>",
+        "rect": {
+          "x": 14,
+          "y": 1066.8828125,
+          "width": 167.5,
+          "height": 354.390625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537926401,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Растянул карточку «Фокус дня» на всю ширину экрана (grid-template-columns: 1fr для .dash-bottom на мобильных)."
+    },
+    {
+      "id": "c-38abd9eac307",
+      "number": 49,
+      "body": "тут тоже на весь экран",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "week-goals-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(2)",
+        "tag": "article",
+        "text": "Шаги: текущая неделя Дневные значения и цель 10 000 4 / 7 дней 0 5k 10k Пн Вт Ср Чт Пт Сб Вс",
+        "html": "<article class=\"card\" data-dc-id=\"week-goals-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Шаги: текущая неделя</div><div class=\"card-sub\">Дневные значения и цель 10 000</div></div><span class=\"badge lime\">4 / 7 дней</span></div>\n    <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 108\" role=\"img\" aria-label=\"Шаги за неделю\">\n      <line x1=\"28\" y1=\"86.0\" x2=\"332\" y2=\"86.0\" class=\"b-grid\"></line>\n      <text x=\"23\" y=\"89.0\" text-anchor=\"end\" class=\"b-axis\">0</text>\n      <line x1=\"28\" y1=\"51.0\" x2=\"332\" y2=\"51.0\" class=\"b-grid\"></line>\n      <text x=\"23\" y=\"54.0\" text-anchor=\"end\" class=\"b-axis\">5k</text>\n      <line x1=\"28\" y1=\"16.0\" x2=\"332\" y2=\"16.0\" class=\"b-grid\"></line>\n      <text x=\"23\" y=\"19.0\" text-anchor=\"end\" class=\"b-axis\">10k</text>\n      <rect x=\"40.0\" y=\"34.2\" width=\"20\" height=\"51.8\" rx=\"3\" fill=\"var(--border-strong)\"></rect>\n      <text x=\"50.0\" y=\"102\" text-anchor=\"middle\" class=\"b-axis\">Пн</text>\n      <rect x=\"83.4\" y=\"11.8\" width=\"20\" height=\"74.2\" rx=\"3\" fill=\"var(--cyan)\" fill-opacity=\".82\"></rect>\n      <text x=\"93.4\" y=\"102\" text-anchor=\"middle\" class=\"b-axis\">Вт</text>\n      <rect x=\"126.9\" y=\"37.0\" width=\"20\" height=\"49.0\" rx=\"3\" fill=\"var(",
+        "rect": {
+          "x": 193.5,
+          "y": 1066.8828125,
+          "width": 167.5,
+          "height": 354.390625
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537941197,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Растянул карточку «Шаги: текущая неделя» на всю ширину экрана (grid-template-columns: 1fr для .dash-bottom на мобильных)."
+    },
+    {
+      "id": "c-87c704c21795",
+      "number": 50,
+      "body": "и эту на весь экран",
+      "anchor": {
+        "artboardId": "dash-390",
+        "dcId": "today-workouts-card",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3) > article:nth-of-type(3)",
+        "tag": "article",
+        "text": "Тренировки за день 18 декабря · 2 сессии Open Gym Mi Fitness Силовая: грудь и трицепс 19:05 · 62 мин · 486 ккал · Open Gym Плавание в бассейне 08:10 · 45 мин · 1 650 м · Mi Fitness",
+        "html": "<article class=\"card\" data-dc-id=\"today-workouts-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Тренировки за день</div><div class=\"card-sub\">18 декабря · 2 сессии</div></div><div class=\"row\"><span class=\"badge lime\">Open Gym</span><span class=\"badge orange\">Mi Fitness</span></div></div>\n    <div class=\"hint-list\">\n      <div class=\"hint-row\"><div class=\"hint-ico pink\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11\"></path></svg></div><div class=\"hint-body\"><b>Силовая: грудь и трицепс</b><p>19:05 · 62 мин · 486 ккал · Open Gym</p></div></div>\n      <div class=\"hint-row\"><div class=\"hint-ico cyan\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z\"></path><path d=\"M8 12h2l1.5-2.5L13 14l1.5-2H16\"></path></svg></div><div class=\"hint-body\"><b>Плавание в бассейне</b><p>08:10 · 45 мин · 1 650 м · Mi Fitness</p></div></div>\n    </div>\n  </article>",
+        "rect": {
+          "x": 14,
+          "y": 1433.2734375,
+          "width": 167.5,
+          "height": 207.6875
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537948657,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Растянул карточку «Тренировки за день» на всю ширину экрана (grid-template-columns: 1fr для .dash-bottom на мобильных)."
+    },
+    {
+      "id": "c-a078987fc173",
+      "number": 51,
+      "body": "сделай каждый витжет на всю длину",
+      "anchor": {
+        "artboardId": "dash-844",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(3)",
+        "tag": "div",
+        "text": "Фокус дня Подсказка по готовности 84 Окно для силовой тренировки TSB +6 · ACWR 1.12. Можно планировать интенсивную сессию. Долг сна −52 мин Добавьте +25–30 мин ко сну сегодня вечером. Шаги: текущая не",
+        "html": "<div class=\"grid cols-3 dash-bottom\">\n  <article class=\"card\" data-dc-id=\"coach-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Фокус дня</div><div class=\"card-sub\">Подсказка по готовности</div></div><span class=\"badge good dot\">84</span></div>\n    <div class=\"hint-list\">\n      <div class=\"hint-row\"><div class=\"hint-ico cyan\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7l1-8Z\"></path></svg></div><div class=\"hint-body\"><b>Окно для силовой тренировки</b><p>TSB +6 · ACWR 1.12. Можно планировать интенсивную сессию.</p></div></div>\n      <div class=\"hint-row\"><div class=\"hint-ico amber\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z\"></path></svg></div><div class=\"hint-body\"><b>Долг сна −52 мин</b><p>Добавьте +25–30 мин ко сну сегодня вечером.</p></div></div>\n    </div>\n  </article>\n  <article class=\"card\" data-dc-id=\"week-goals-card\">\n    <div class=\"card-head\"><div><div class=\"card-title\">Шаги: текущая неделя</div><div class=\"card-sub\">Дневные значения и цель 10 000</div></div><span class=\"badge lime\">4 / 7 дней</span></div>\n    <svg class=\"bento-chart-svg\" viewBox=\"0 0 340 108\" rol",
+        "rect": {
+          "x": 20,
+          "y": 1151.8203125,
+          "width": 789,
+          "height": 238.53125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798537976539,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Сделал все нижние виджеты .dash-bottom на dash-844 на всю ширину (grid-template-columns: 1fr)."
+    },
+    {
+      "id": "c-6207638d305b",
+      "number": 52,
+      "body": "измени фильтры на те что для маленьких экранов",
+      "anchor": {
+        "artboardId": "stats-1440",
+        "dcId": "stats-periods",
+        "path": "#periods",
+        "tag": "div",
+        "text": "Неделя Месяц Год Всё",
+        "html": "<div class=\"pills\" id=\"periods\" data-dc-id=\"stats-periods\"><button data-period=\"week\">Неделя</button><button data-period=\"month\">Месяц</button><button data-period=\"year\" class=\"active\">Год</button><button data-period=\"all\">Всё</button></div>",
+        "rect": {
+          "x": 1182.890625,
+          "y": 39,
+          "width": 218.109375,
+          "height": 36.5
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798538009853,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Заменил полосу .pills в stats-1440.html на кнопку-иконку фильтра с точкой и панель .filter-panel с «Режим» и «Период» (Неделя, Месяц, Год, Всё) как на маленьких экранах."
+    },
+    {
+      "id": "c-60419443d5eb",
+      "number": 53,
+      "body": "где зеленый кружок у синхронизации",
+      "anchor": {
+        "artboardId": "dash-1440",
+        "dcId": "page-head",
+        "path": "body > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+        "tag": "div",
+        "text": "пятница, 18 декабря Синхр. 12 мин назад",
+        "html": "<div class=\"home-meta\" data-dc-id=\"page-head\">\n  <span class=\"home-meta-date\">пятница, 18 декабря</span>\n  <span class=\"home-meta-sync\"><span class=\"sync-dot\" aria-hidden=\"true\"></span>Синхр. 12 мин назад</span>\n</div>",
+        "rect": {
+          "x": 264,
+          "y": 24,
+          "width": 1144,
+          "height": 18.125
+        }
+      },
+      "status": "resolved",
+      "createdAt": 1798538037635,
+      "sentAt": 1798538049372,
+      "resolvedAt": 1798538071730,
+      "resolution": "Убрал префикс body.mobile у .sync-dot в native-v2.css, чтобы зелёный кружок синхронизации отображался и на десктопе."
     }
   ]
 }
