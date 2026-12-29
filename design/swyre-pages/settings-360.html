@@ -7,66 +7,79 @@
 <link rel="stylesheet" href="native-v2.css">
 <link rel="stylesheet" href="tweaks.css">
 </head>
-<body class="mobile settings-page compact-360 root-no-topbar">
-<div class="shell">
+<body class="mobile settings-page root-no-topbar">
+<div id="app" class="app-shell shell">
 <div class="m-status" data-dc-id="mobile-status"><span>9:41</span><span>5G · 86%</span></div>
-<main class="main">
-
-<div class="page-head compact" data-dc-id="page-head">
+<main class="main main-area">
+<section class="view" id="view-settings">
+<div class="page-head compact settings-head" data-dc-id="page-head">
   <div class="page-head-left">
     <h1 class="page-title">Настройки</h1>
   </div>
 </div>
-<div class="group-label">Данные и интеграции</div>
-<div class="list-group">
-  <a class="list-row" href="settings-integrations-360.html" data-dc-id="settings-row">
-  <span class="row-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M4 12h1M19 12h1"/></svg></span>
-  <span class="row-body"><b>Mi Fitness</b><small>Шаги, сон, пульс, стресс</small></span>
-  <span class="row-tail"><span class="badge good dot">Подключено</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
-</a>
-  <a class="list-row" href="settings-integrations-360.html" data-dc-id="settings-row">
-  <span class="row-icon lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span>
-  <span class="row-body"><b>Open Gym</b><small>Тренировки Open Gym</small></span>
-  <span class="row-tail"><span class="badge cyan">48 трен.</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
-</a>
-  <a class="list-row" href="settings-integrations-360.html" data-dc-id="settings-row">
-  <span class="row-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span>
-  <span class="row-body"><b>Импорт архива</b><small>ZIP-архив Mi Fitness</small></span>
-  <span class="row-tail"><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
-</a>
-</div>
-<div class="group-label">Цели и тренировки</div>
-<div class="list-group">
-  <a class="list-row" href="settings-goals-360.html" data-dc-id="settings-row">
-  <span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
-  <span class="row-body"><b>Цели</b><small>Шаги, калории, сон</small></span>
-  <span class="row-tail"><span>10 000 шагов</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
-</a>
-  <a class="list-row" href="settings-workouts-360.html" data-dc-id="settings-row">
-  <span class="row-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"/></svg></span>
-  <span class="row-body"><b>Объединение тренировок</b><small>Open Gym + Mi Fitness</small></span>
-  <span class="row-tail"><span>60 мин</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
-</a>
-</div>
-<div class="group-label">Профиль</div>
-<div class="list-group">
-  <a class="list-row" href="settings-profile-360.html" data-dc-id="settings-row">
-  <span class="row-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-  <span class="row-body"><b>Профиль и расчёты</b><small>Физиология, пол, сон</small></span>
-  <span class="row-tail"><span>29 лет · М</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
-</a>
-  <a class="list-row" href="settings-region-360.html" data-dc-id="settings-row">
-  <span class="row-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-  <span class="row-body"><b>Регион и время</b><small>Часовой пояс</small></span>
-  <span class="row-tail"><span>Москва</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
-</a>
-  <a class="list-row" href="settings-access-360.html" data-dc-id="settings-row">
-  <span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
-  <span class="row-body"><b>Доступ</b><small>Приглашения</small></span>
-  <span class="row-tail"><span>1 активная</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
-</a>
-</div>
 
+<div class="settings-hub" id="settingsHub">
+  <div class="settings-col">
+    <div class="list-group">
+      <a class="list-row" href="settings-profile-1440.html" data-dc-id="settings-row">
+        <span class="row-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <span class="row-body"><b>admin</b><small>Личный профиль и выход</small></span>
+        <span class="row-tail"><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+    </div>
+  </div>
+  <div class="settings-col">
+    <div class="group-label">Данные и интеграции</div>
+    <div class="list-group">
+      <a class="list-row" href="settings-xiaomi-1440.html" data-dc-id="settings-row">
+        <span class="row-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M4 12h1M19 12h1"/></svg></span>
+        <span class="row-body"><b>Mi Fitness</b><small>Шаги, сон, пульс, стресс</small></span>
+        <span class="row-tail"><small class="muted">3 мин назад</small><span class="badge good">Подключено</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+      <a class="list-row" href="settings-opengym-1440.html" data-dc-id="settings-row">
+        <span class="row-icon lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span>
+        <span class="row-body"><b>Open Gym</b><small>Тренировки Open Gym</small></span>
+        <span class="row-tail"><small class="muted">только что</small><span class="badge good">Подключено</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+      <a class="list-row" href="settings-workouts-1440.html" data-dc-id="settings-row">
+        <span class="row-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"/></svg></span>
+        <span class="row-body"><b>Объединение тренировок</b><small>Open Gym + Mi Fitness</small></span>
+        <span class="row-tail"><span>60 мин</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+    </div>
+  </div>
+  <div class="settings-col">
+    <div class="group-label">Цели и расчёты</div>
+    <div class="list-group">
+      <a class="list-row" href="settings-goals-1440.html" data-dc-id="settings-row">
+        <span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+        <span class="row-body"><b>Цели</b><small>Шаги, калории, сон</small></span>
+        <span class="row-tail"><span>10 000 шагов</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+      <a class="list-row" href="settings-calculations-1440.html" data-dc-id="settings-row">
+        <span class="row-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>
+        <span class="row-body"><b>Расчёты</b><small>Физиология, пол, сон</small></span>
+        <span class="row-tail"><span>Пол · М</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+    </div>
+  </div>
+  <div class="settings-col">
+    <div class="group-label">Система</div>
+    <div class="list-group">
+      <a class="list-row" href="settings-region-1440.html" data-dc-id="settings-row">
+        <span class="row-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <span class="row-body"><b>Регион и время</b><small>Часовой пояс</small></span>
+        <span class="row-tail"><span>Москва</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+      <a class="list-row" href="settings-access-1440.html" data-dc-id="settings-row">
+        <span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+        <span class="row-body"><b>Доступ</b><small>Приглашения</small></span>
+        <span class="row-tail"><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</div>
+</section>
 </main>
 </div>
 <nav class="m-tabbar" data-dc-id="mobile-tabbar"><a class="tab" href="dash-360.html" data-dc-id="tab-dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Обзор</span></a><a class="tab" href="recovery-360.html" data-dc-id="tab-recovery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.4 4 9.9A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 8 2.9c0 5.5-8 10.6-8 10.6Z"/><path d="M8 12h2l1.5-2.5L13 14l1.5-2H16"/></svg><span>Состояние</span></a><a class="tab" href="workouts-360.html" data-dc-id="tab-workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Тренировки</span></a><a class="tab" href="stats-360.html" data-dc-id="tab-statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg><span>Статистика</span></a><a class="tab active" href="settings-360.html" data-dc-id="tab-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Ещё</span></a></nav>

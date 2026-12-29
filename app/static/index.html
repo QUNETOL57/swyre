@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/swyre-icon.svg?v=153">
   <link rel="stylesheet" href="/styles.css?v=153">
   <link rel="stylesheet" href="/extras.css?v=158">
-  <link rel="stylesheet" href="/v2.css?v=31">
+  <link rel="stylesheet" href="/v2.css?v=42">
 </head>
 <body>
 <main id="auth" class="auth-wrap" hidden>
@@ -63,7 +63,6 @@
           <article class="card" id="bentoHrCard">
             <div class="card-head">
               <div><div class="card-title">Пульс за день</div><div class="card-sub" id="bentoHrSub">Средний и пик — с отметками тренировок</div></div>
-              <span class="badge pink" id="bentoHrBadge">—</span>
             </div>
             <div class="bento-chart-host" id="bentoHrChart"></div>
             <div class="bento-hr-sports" id="bentoHrSports"></div>
@@ -363,34 +362,39 @@
         <svg hidden aria-hidden="true"><path id="settingsHeroIconPath" d="M4 6h5M13 6h7M4 12h11M19 12h1M4 18h3M11 18h9"/></svg>
         <div id="settingsHub" class="settings-hub">
           <div class="settings-col">
-            <div class="group-label">Данные и интеграции</div>
             <div class="list-group">
-              <button type="button" class="list-row" data-settings-cat="integrations"><span class="row-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M4 12h1M19 12h1"/></svg></span><span class="row-body"><b>Mi Fitness</b><small>Шаги, сон, пульс, стресс</small></span><span class="row-tail"><span class="badge good dot" id="hubXiaomiBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
-              <button type="button" class="list-row" data-settings-cat="integrations"><span class="row-icon lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span><span class="row-body"><b>Open Gym</b><small>Тренировки Open Gym</small></span><span class="row-tail"><span class="badge cyan" id="hubGymBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
-              <button type="button" class="list-row" data-settings-cat="integrations"><span class="row-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><span class="row-body"><b>Импорт архива</b><small>ZIP-архив Mi Fitness</small></span><span class="row-tail"><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+              <button type="button" class="list-row" data-settings-cat="profile"><span class="row-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="row-body"><b id="hubProfileName">Профиль</b><small>Личный профиль и выход</small></span><span class="row-tail"><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
             </div>
           </div>
           <div class="settings-col">
-            <div class="group-label">Цели и тренировки</div>
+            <div class="group-label">Данные и интеграции</div>
             <div class="list-group">
-              <button type="button" class="list-row" data-settings-cat="goals"><span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="row-body"><b>Цели</b><small>Шаги, калории, сон</small></span><span class="row-tail"><span id="hubGoalsValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+              <button type="button" class="list-row" data-settings-cat="xiaomi"><span class="row-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M4 12h1M19 12h1"/></svg></span><span class="row-body"><b>Mi Fitness</b><small>Шаги, сон, пульс, стресс</small></span><span class="row-tail"><small class="muted" id="hubXiaomiSync"></small><span class="badge good" id="hubXiaomiBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+              <button type="button" class="list-row" data-settings-cat="opengym"><span class="row-icon lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span><span class="row-body"><b>Open Gym</b><small>Тренировки Open Gym</small></span><span class="row-tail"><small class="muted" id="hubGymSync"></small><span class="badge" id="hubGymBadge">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
               <button type="button" class="list-row" data-settings-cat="workouts"><span class="row-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"/></svg></span><span class="row-body"><b>Объединение тренировок</b><small>Open Gym + Mi Fitness</small></span><span class="row-tail"><span id="hubMergeValue">60 мин</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
             </div>
           </div>
           <div class="settings-col">
-            <div class="group-label">Профиль</div>
+            <div class="group-label">Цели и расчёты</div>
             <div class="list-group">
-              <button type="button" class="list-row" data-settings-cat="profile"><span class="row-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="row-body"><b>Профиль и расчёты</b><small>Физиология, пол, сон</small></span><span class="row-tail"><span id="hubProfileValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+              <button type="button" class="list-row" data-settings-cat="goals"><span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="row-body"><b>Цели</b><small>Шаги, калории, сон</small></span><span class="row-tail"><span id="hubGoalsValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+              <button type="button" class="list-row" data-settings-cat="calculations"><span class="row-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span><span class="row-body"><b>Расчёты</b><small>Физиология, пол, сон</small></span><span class="row-tail"><span id="hubProfileValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
+            </div>
+          </div>
+          <div class="settings-col">
+            <div class="group-label">Система</div>
+            <div class="list-group">
               <button type="button" class="list-row" data-settings-cat="region"><span class="row-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="row-body"><b>Регион и время</b><small>Часовой пояс</small></span><span class="row-tail"><span id="hubRegionValue">—</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
               <button type="button" class="list-row" data-settings-cat="access" id="settingsAccessCategory" hidden><span class="row-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="row-body"><b>Доступ</b><small>Приглашения</small></span><span class="row-tail"><svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span></button>
             </div>
           </div>
         </div>
         <div id="settingsDetail" class="settings-detail" hidden>
-    <div class="settings-detail-panel" data-settings-panel="integrations" hidden>
-        <div class="panel">
+    <div class="settings-detail-panel" data-settings-panel="xiaomi" hidden>
+        <div class="panel sync-panel">
           <h3>Mi Fitness (Xiaomi)</h3>
-          <p class="muted">Шаги, сон, пульс, стресс, SpO₂, калории и тренировки. Данные можно получать из облака Xiaomi или загрузить ZIP-архивом.</p>
+          <button class="sync-icon-btn" type="button" id="xiaomiSync" aria-label="Синхронизировать" title="Синхронизировать" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.36L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg></button>
+          <p class="muted">Шаги, сон, пульс, стресс, SpO₂, калории и тренировки.</p>
           <p class="tiny muted" id="xiaomiSchedule">Автообновление: раз в час · последние 3 дня</p>
           <div id="xiaomiConnected" hidden>
             <div class="gym-state">
@@ -413,7 +417,7 @@
               </div>
               <form class="xiaomi-custom-days" id="xiaomiSyncDaysForm" hidden><input name="days" id="xiaomiSyncDays" type="number" min="1" max="365" placeholder="Дней (1–365)" required><button class="btn outline" type="submit">Ок</button></form>
             </div>
-            <div class="actions"><button class="btn outline" type="button" id="xiaomiSync">Синхронизировать</button><button class="btn outline" type="button" id="xiaomiRelogin">Обновить вход</button><button class="text-btn danger-text" type="button" id="xiaomiDisconnect">Отключить</button></div>
+            <div class="actions"><button class="btn outline" type="button" id="xiaomiRelogin">Обновить вход</button><button class="text-btn danger-text" type="button" id="xiaomiDisconnect">Отключить</button></div>
           </div>
           <div id="xiaomiDisconnected">
             <div class="actions"><button class="btn primary" type="button" id="xiaomiConnect">Подключить Mi Fitness</button></div>
@@ -424,30 +428,67 @@
             <p class="tiny"><a id="xiaomiLoginLink" href="#" target="_blank" rel="noopener">Подтвердить вход в Xiaomi</a></p>
             <button class="text-btn" type="button" id="xiaomiCancel">Отмена</button>
           </div>
-  <div class="settings-section" data-dc-id="settings-import">
-    <div class="eyebrow">ИМПОРТ ЧЕРЕЗ ФАЙЛ</div>
-    <div class="settings-section-body" id="importSectionBody">
-      <p class="muted">Загрузите ZIP-архив и введите пароль от него. Пароль используется только для чтения архива и не сохраняется.</p>
-      <div class="actions"><button class="btn primary" id="importOpen2">Загрузить архив</button><button class="text-btn" type="button" id="importHistoryShow" hidden>История импортов</button></div>
-      <div id="importStatus" class="import-status-inline" hidden>
-        <div class="import-status-head"><b>История импортов</b><button class="text-btn" type="button" id="importStatusClose">Скрыть</button></div>
-        <div class="import-table-wrap"><table class="import-table"><thead><tr><th>Начало</th><th>Файл</th><th>Статус</th><th>Прогресс</th></tr></thead><tbody id="importRows"></tbody></table></div>
-      </div>
-
-
+        </div>
+        <div class="panel" data-dc-id="settings-import">
+          <h3>Импорт через файл</h3>
+          <div class="settings-section-body" id="importSectionBody">
+            <p class="muted">Загрузите ZIP-архив и введите пароль от него. Пароль используется только для чтения архива и не сохраняется.</p>
+            <div class="actions"><button class="btn primary" id="importOpen2">Загрузить архив</button><button class="text-btn" type="button" id="importHistoryShow" hidden>История импортов</button></div>
+            <div id="importStatus" class="import-status-inline" hidden>
+              <div class="import-status-head"><b>История импортов</b><button class="text-btn" type="button" id="importStatusClose">Скрыть</button></div>
+              <div class="import-table-wrap"><table class="import-table"><thead><tr><th>Начало</th><th>Файл</th><th>Статус</th><th>Прогресс</th></tr></thead><tbody id="importRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
     </div>
-  </div>
-</div>
-        <div class="panel"><h3>Open Gym</h3><p class="muted">Подключите личный токен Open Gym с разрешением «Тренировки: просмотр». Токен хранится в зашифрованном виде.</p><p class="tiny muted" id="gymSchedule">Автообновление: раз в час · вся история по токену</p><div class="gym-state" id="gymState" hidden><div class="gym-connected"><span class="gym-dot"></span>Токен сохранён</div><p class="tiny muted">Сервер: <span id="gymServer"></span></p><p class="tiny muted">Токен: <span class="token-mask">ogt_••••••••</span></p><p class="tiny muted">Тренировок Open Gym: <span id="gymWorkouts">0</span></p></div><form id="gymForm"><label>Адрес сервера<input name="base_url" value="https://opengym.qbav.online" required></label><label>Токен Open Gym<input name="token" type="password" placeholder="ogt_…" autocomplete="off" required></label><div class="actions"><button class="btn primary" type="submit" id="gymConnect">Подключить</button></div></form><div class="actions" id="gymActions" hidden><button class="btn outline" type="button" id="gymSync">Синхронизировать</button><button class="btn outline" type="button" id="gymReplace">Заменить токен</button><button class="text-btn danger-text" type="button" id="gymDisconnect">Отключить</button></div><p class="tiny muted">Создайте токен в Open Gym → Настройки → API-токены, только чтение тренировок.</p></div>
+    <div class="settings-detail-panel" data-settings-panel="opengym" hidden>
+        <div class="panel sync-panel"><h3>Open Gym</h3><button class="sync-icon-btn" type="button" id="gymSync" aria-label="Синхронизировать" title="Синхронизировать" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.36L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg></button><p class="muted">Подключите личный токен Open Gym с разрешением «Тренировки: просмотр». Токен хранится в зашифрованном виде.</p><p class="tiny muted" id="gymSchedule">Автообновление: раз в час · вся история по токену</p><div class="gym-state" id="gymState" hidden><div class="gym-connected"><span class="gym-dot"></span>Токен сохранён</div><p class="tiny muted">Сервер: <span id="gymServer"></span></p><p class="tiny muted">Токен: <span class="token-mask">ogt_••••••••</span></p><p class="tiny muted">Тренировок Open Gym: <span id="gymWorkouts">0</span></p></div><form id="gymForm"><label>Адрес сервера<input name="base_url" value="https://opengym.qbav.online" required></label><label>Токен Open Gym<input name="token" type="password" placeholder="ogt_…" autocomplete="off" required></label><div class="actions"><button class="btn primary" type="submit" id="gymConnect">Подключить</button></div></form><div class="actions" id="gymActions" hidden><button class="btn outline" type="button" id="gymReplace">Заменить токен</button><button class="text-btn danger-text" type="button" id="gymDisconnect">Отключить</button></div><p class="tiny muted">Создайте токен в Open Gym → Настройки → API-токены, только чтение тренировок.</p></div>
     </div>
     <div class="settings-detail-panel" data-settings-panel="workouts" hidden>
         <div class="panel"><h3>Объединение тренировок</h3><p class="muted">Open Gym — основная запись тренировки. Данные Mi Fitness (пульс, калории, дистанция) дополняют её. Тренировки со стартом в пределах окна считаются одной.</p><form id="mergeForm"><label>Окно объединения, минут<input name="minutes" id="mergeWindow" type="number" min="5" max="240" step="5" value="60" required></label><div class="actions"><button class="btn primary" type="submit">Сохранить</button></div></form><p class="tiny muted">По умолчанию 60 минут. Диапазон: 5–240 минут.</p></div>
     </div>
     <div class="settings-detail-panel" data-settings-panel="goals" hidden>
-        <div class="panel"><h3>Цели</h3><p class="muted">Прогресс к целям показывается в сводке дня и в недельной прогрессии. Значение 0 отключает цель.</p><form id="goalsForm"><span class="eyebrow goals-week-label">НА ДЕНЬ</span><div class="goals-fields"><label>Шаги<input name="steps" type="number" min="0" max="100000" step="500" required></label><label>Активные калории<input name="calories" type="number" min="0" max="20000" step="50" required></label><label>Сон, часов<input name="sleep_hours" type="number" min="0" max="24" step="0.5" required></label><label>Минуты активности<input name="intensity_minutes" type="number" min="0" max="1440" step="5" required></label></div><span class="eyebrow goals-week-label">НА НЕДЕЛЮ</span><div class="goals-fields"><label>Шаги за неделю<input name="weekly_steps" type="number" min="0" max="700000" step="1000" required></label><label>Минуты активности за неделю<input name="weekly_intensity_minutes" type="number" min="0" max="10080" step="15" required></label><label>Тренировки за неделю<input name="weekly_workouts" type="number" min="0" max="50" step="1" required></label><label>Целевой вес, кг<input name="weight_kg" type="number" min="30" max="300" step="0.1" placeholder="Опционально"></label></div><p class="tiny muted">Сон на неделе считается как среднее за ночь и использует дневную цель.</p><div class="actions"><button class="btn primary" type="submit">Сохранить цели</button></div></form></div>
+        <div class="panel goals-panel">
+          <div>
+            <h3>Цели</h3>
+            <p class="muted">Прогресс к целям показывается в сводке дня и в недельной прогрессии. Значение 0 отключает цель.</p>
+          </div>
+          <form id="goalsForm" class="goals-form">
+            <div class="goals-group">
+              <div class="goals-group-head">
+                <span class="goals-group-title"><span class="goals-dot day"></span>На день</span>
+                <span class="goals-group-hint">Базовая норма на сутки</span>
+              </div>
+              <div class="goals-fields">
+                <label><span>Шаги</span><input name="steps" type="number" min="0" max="100000" step="500" required></label>
+                <label><span>Активные калории, ккал</span><input name="calories" type="number" min="0" max="20000" step="50" required></label>
+                <label><span>Сон, часов</span><input name="sleep_hours" type="number" min="0" max="24" step="0.5" required></label>
+                <label><span>Минуты активности</span><input name="intensity_minutes" type="number" min="0" max="1440" step="5" required></label>
+              </div>
+            </div>
+            <div class="goals-group">
+              <div class="goals-group-head">
+                <span class="goals-group-title"><span class="goals-dot week"></span>На неделю</span>
+                <span class="goals-group-hint">Суммарная цель за 7 дней</span>
+              </div>
+              <div class="goals-fields">
+                <label><span>Шаги</span><input name="weekly_steps" type="number" min="0" max="700000" step="1000" required></label>
+                <label><span>Минуты активности</span><input name="weekly_intensity_minutes" type="number" min="0" max="10080" step="15" required></label>
+                <label><span>Тренировки</span><input name="weekly_workouts" type="number" min="0" max="50" step="1" required></label>
+                <label><span>Целевой вес, кг</span><input name="weight_kg" type="number" min="30" max="300" step="0.1" placeholder="Опционально"></label>
+              </div>
+            </div>
+            <div class="goals-foot">
+              <p class="tiny muted">Сон на неделе считается как среднее за ночь и использует дневную цель.</p>
+              <button class="btn primary" type="submit">Сохранить цели</button>
+            </div>
+          </form>
+        </div>
+    </div>
+    <div class="settings-detail-panel" data-settings-panel="calculations" hidden>
+        <div class="panel"><h3>Физиология и модель нагрузки</h3><p class="muted">Параметры для Banister TRIMP, HRmax (Tanaka), долга сна (Kitamura) и усталости мышц.</p><form id="physiologyForm"><div class="goals-fields"><label>Возраст (лет)<input name="age" type="number" min="12" max="100" step="1" placeholder="Напр. 29"></label><label>Пол (для TRIMP и силуэта)<select name="sex"><option value="male">Мужской (k=1.92, y=0.64)</option><option value="female">Женский (k=1.67, y=0.86)</option></select></label><label>Вес тела, кг (запасной)<input name="weight_kg" type="number" min="30" max="300" step="0.1" placeholder="Из Mi Fitness"></label><label>Рост, см<input name="height_cm" type="number" min="100" max="240" step="1" placeholder="Опционально"></label><label>Норма сна (OSD), ч<input name="sleep_need_hours" type="number" min="4" max="12" step="0.25" placeholder="7.5"></label><label>HRmax, уд/мин<input name="hr_max" type="number" min="110" max="230" step="1" placeholder="Авто (Tanaka)"></label></div><label>Уровень подготовки<select name="training_level"><option value="beginner">Начальный (восстановление длиннее)</option><option value="intermediate">Средний (24 / 30 / 48 ч)</option><option value="advanced">Продвинутый (ускоренная адаптация)</option></select></label><div class="consent" style="padding:8px 0"><div style="padding-right:10px"><b style="font-size:12px">Учитывать несиловые тренировки в усталости мышц</b><p class="tiny muted">Плавание, сноуборд, бег, велосипед, теннис и скакалка из Mi Fitness</p></div><label class="switch"><input name="include_sport_fatigue" type="checkbox" checked><span></span></label></div><p class="tiny muted">Пол влияет на лактатную кривую Banister (TRIMP) и на анатомический силуэт в разделе «Состояние» → «Усталость мышц».</p><p class="tiny muted" id="physioDerived"></p><div class="actions"><button class="btn primary" type="submit">Сохранить профиль</button></div></form></div>
     </div>
     <div class="settings-detail-panel" data-settings-panel="profile" hidden>
-        <div class="panel"><h3>Физиология и модель нагрузки</h3><p class="muted">Параметры для Banister TRIMP, HRmax (Tanaka), долга сна (Kitamura) и усталости мышц.</p><form id="physiologyForm"><div class="goals-fields"><label>Возраст (лет)<input name="age" type="number" min="12" max="100" step="1" placeholder="Напр. 29"></label><label>Пол (для TRIMP и силуэта)<select name="sex"><option value="male">Мужской (k=1.92, y=0.64)</option><option value="female">Женский (k=1.67, y=0.86)</option></select></label><label>Вес тела, кг (запасной)<input name="weight_kg" type="number" min="30" max="300" step="0.1" placeholder="Из Mi Fitness"></label><label>Рост, см<input name="height_cm" type="number" min="100" max="240" step="1" placeholder="Опционально"></label><label>Норма сна (OSD), ч<input name="sleep_need_hours" type="number" min="4" max="12" step="0.25" placeholder="7.5"></label><label>HRmax, уд/мин<input name="hr_max" type="number" min="110" max="230" step="1" placeholder="Авто (Tanaka)"></label></div><label>Уровень подготовки<select name="training_level"><option value="beginner">Начальный (восстановление длиннее)</option><option value="intermediate">Средний (24 / 30 / 48 ч)</option><option value="advanced">Продвинутый (ускоренная адаптация)</option></select></label><div class="consent" style="padding:8px 0"><div style="padding-right:10px"><b style="font-size:12px">Учитывать несиловые тренировки в усталости мышц</b><p class="tiny muted">Плавание, сноуборд, бег, велосипед, теннис и скакалка из Mi Fitness</p></div><label class="switch"><input name="include_sport_fatigue" type="checkbox" checked><span></span></label></div><p class="tiny muted">Пол влияет на лактатную кривую Banister (TRIMP) и на анатомический силуэт в разделе «Состояние» → «Усталость мышц».</p><p class="tiny muted" id="physioDerived"></p><div class="actions"><button class="btn primary" type="submit">Сохранить профиль</button></div></form></div>
         <div class="panel account-panel">
           <h3>Аккаунт</h3>
           <div class="account-row">
@@ -466,12 +507,6 @@
         <div class="panel" id="adminPanel" hidden><h3>Приглашения</h3><p class="muted">Ссылка действует 7 дней и работает один раз. Отправьте её новому участнику.</p><button class="btn outline" id="inviteCreate">Создать ссылку-приглашение</button><a id="newInvite" class="invite-code" target="_blank" rel="noopener" hidden></a><p id="inviteMeta" class="tiny muted" hidden></p></div>
     </div>
         </div>
-        <article class="card settings-account-card desk-only" id="settingsAccountCard" style="padding:14px 18px">
-          <div class="row between wrap">
-            <div class="row"><span class="avatar" id="settingsAvatar">Q</span><div><b style="font-size:13px" id="settingsUserName">—</b><div class="card-sub">Личный профиль · данные изолированы и доступны только вашему аккаунту</div></div></div>
-            <div class="row"><button class="btn danger" type="button" id="logoutSettings">Выйти из аккаунта</button></div>
-          </div>
-        </article>
       </section>
     </section>
   </div>
@@ -481,6 +516,6 @@
   <div id="tip" class="tip"></div>
   <div id="toast" class="toast" role="status"></div>
   <script src="/body-geometry.js?v=149" defer></script>
-  <script src="/app.js?v=179" defer></script>
+  <script src="/app.js?v=190" defer></script>
 </body>
 </html>
