@@ -1,9 +1,11 @@
+name: swyre
+
 services:
   app:
     build: .
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ogd}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-ogd}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-swyre}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-swyre}
       APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN to the public HTTPS URL}
       COOKIE_SECURE: "1"
       BOOTSTRAP_INVITE: ${BOOTSTRAP_INVITE:-}
@@ -27,8 +29,8 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-ogd}
-      POSTGRES_USER: ${POSTGRES_USER:-ogd}
+      POSTGRES_DB: ${POSTGRES_DB:-swyre}
+      POSTGRES_USER: ${POSTGRES_USER:-swyre}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       TZ: Europe/Moscow
     volumes:

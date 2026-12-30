@@ -232,7 +232,7 @@ def _auth_gate(request: Request):
 
 
 def current_user(request: Request, db: Session = Depends(get_db)) -> User:
-    token = request.cookies.get("ogd_session")
+    token = request.cookies.get("swyre_session")
     if not token:
         raise HTTPException(401, "Войдите в аккаунт")
     row = db.scalar(select(LoginSession).where(LoginSession.token_hash == hashlib.sha256(token.encode()).hexdigest()))
@@ -245,7 +245,7 @@ def current_user(request: Request, db: Session = Depends(get_db)) -> User:
 
 
 def _cookie(response, token):
-    response.set_cookie("ogd_session", token, httponly=True, secure=os.getenv("COOKIE_SECURE", "0") == "1", samesite="lax", max_age=30 * 86400, path="/")
+    response.set_cookie("swyre_session", token, httponly=True, secure=os.getenv("COOKIE_SECURE", "0") == "1", samesite="lax", max_age=30 * 86400, path="/")
 
 
 class LoginInput(BaseModel):
@@ -366,7 +366,7 @@ def startup():
             if not db.scalar(select(Invite.id).where(Invite.code_hash == _invite_hash(bootstrap))):
                 db.add(Invite(code_hash=_invite_hash(bootstrap), expires_at=datetime.now(timezone.utc) + timedelta(days=INVITE_DAYS)))
                 db.commit()
-    threading.Thread(target=_sync_scheduler, name="ogd-sync", daemon=True).start()
+    threading.Thread(target=_sync_scheduler, name="swyre-sync", daemon=True).start()
 
 
 @app.middleware("http")
@@ -444,12 +444,12 @@ def login(body: LoginInput, request: Request, db: Session = Depends(get_db)):
 
 @app.post("/api/logout")
 def logout(request: Request, db: Session = Depends(get_db)):
-    token = request.cookies.get("ogd_session")
+    token = request.cookies.get("swyre_session")
     if token:
         db.query(LoginSession).filter_by(token_hash=hashlib.sha256(token.encode()).hexdigest()).delete()
         db.commit()
     result = JSONResponse({"ok": True})
-    result.delete_cookie("ogd_session", path="/")
+    result.delete_cookie("swyre_session", path="/")
     return result
 
 
@@ -703,7 +703,7 @@ def import_zip(request: Request, background_tasks: BackgroundTasks, file: Upload
         raise HTTPException(413, "Максимальный размер архива — 500 МБ")
     path = None
     try:
-        upload = tempfile.NamedTemporaryFile(prefix="ogd-import-", suffix=".zip", delete=False)
+        upload = tempfile.NamedTemporaryFile(prefix="swyre-import-", suffix=".zip", delete=False)
         path = Path(upload.name)
         with upload:
             while chunk := file.file.read(1024 * 1024):
@@ -1412,7 +1412,7 @@ def xiaomi_login(user: User = Depends(current_user)):
     threading.Thread(
         target=_xiaomi_login_worker,
         args=(user.id, http, device_id, challenge, cipher),
-        name=f"ogd-xiaomi-login-{user.id}",
+        name=f"swyre-xiaomi-login-{user.id}",
         daemon=True,
     ).start()
     return _xiaomi_state(user.id)
@@ -1463,7 +1463,7 @@ def xiaomi_sync(user: User = Depends(current_user), db: Session = Depends(get_db
         raise HTTPException(400, "Сначала подключите Mi Fitness")
     if user.id not in XIAOMI_SYNCING:
         XIAOMI_SYNCING.add(user.id)
-        threading.Thread(target=_run_xiaomi_sync, args=(user.id,), name=f"ogd-xiaomi-sync-{user.id}", daemon=True).start()
+        threading.Thread(target=_run_xiaomi_sync, args=(user.id,), name=f"swyre-xiaomi-sync-{user.id}", daemon=True).start()
     return {"ok": True, "syncing": True}
 
 

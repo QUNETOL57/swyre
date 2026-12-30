@@ -1,4 +1,4 @@
-# Design record: ogd
+# Design record: swyre
 
 - **Tier**: Review
 - **Aesthetic**: A high-contrast pitch-black personal fitness & strength-training telemetry dashboard with crisp flat `#0e0e0e` cards, `#191919` hairline borders, tabular numerals, and restrained neon telemetry accents without decorative gradients.

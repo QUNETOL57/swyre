@@ -2,7 +2,7 @@
 
 The Xiaomi Health cloud has no public API, so this module wraps the unofficial
 ``mifit`` client: QR login, session renewal, region probing and mapping the
-returned records onto the rows ``ogd`` already stores for ZIP imports.
+returned records onto the rows ``swyre`` already stores for ZIP imports.
 
 ``mifit`` is imported lazily so the rest of the app (and the pure mapping
 helpers below) work without it installed.
@@ -133,7 +133,7 @@ class Client:
     """A ``Mifit`` client with retries and manual session renewal.
 
     Auto-renewal is disabled because ``mifit`` would write the renewed session to
-    ``~/.mifit/session.json``; ``ogd`` keeps the encrypted session in its database
+    ``~/.mifit/session.json``; ``swyre`` keeps the encrypted session in its database
     instead, so renewal is done here and returned via ``session``.
     """
 
@@ -215,7 +215,7 @@ class Collected:
 
 
 def collect(session, http=None, days: int = INCREMENTAL_DAYS, tz: ZoneInfo = TZ) -> Collected:
-    """Read the last ``days`` days and map them onto ``ogd`` rows."""
+    """Read the last ``days`` days and map them onto ``swyre`` rows."""
     end = _today(tz)
     start = end - timedelta(days=days - 1)
     client = Client(session, http)

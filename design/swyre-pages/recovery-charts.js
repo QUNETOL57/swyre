@@ -112,7 +112,7 @@ function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getCom
     const host = document.getElementById('muscleBodyMap');
     const etasHost = document.getElementById('muscleReadyEtas');
     const inspHost = document.getElementById('muscleInspector');
-    if (!host || !window.OGD_BODY_GEOMETRY) return;
+    if (!host || !window.SWYRE_BODY_GEOMETRY) return;
 
     let filter = 'all';
     let body = 'male';
@@ -120,7 +120,7 @@ function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getCom
 
     const render = () => {
       const ds = DATASETS[filter] || DATASETS.all;
-      const g = window.OGD_BODY_GEOMETRY[body] || window.OGD_BODY_GEOMETRY.male;
+      const g = window.SWYRE_BODY_GEOMETRY[body] || window.SWYRE_BODY_GEOMETRY.male;
       const levels = {};
       MUSCLES.forEach(m => { levels[m] = levelOf(ds[m]?.val || 0); });
 
