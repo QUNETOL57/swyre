@@ -589,7 +589,7 @@ body.mobile .home-meta-sync .sync-dot { margin-right: 5px; transform: none; }
 .heat-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); padding-top: 2px; border-top: 1px solid var(--border); }
 .heat-link span { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600; }
 
-/* ---- Recovery hints, rich info tooltips & ogd-pages charts ---- */
+/* ---- Recovery hints, rich info tooltips & swyre-pages charts ---- */
 .card, .kpi { position: relative; }
 .rec-head-tools { display: flex; align-items: center; gap: 6px; flex: none; justify-content: flex-end; }
 .rec-kpi-tools { display: inline-flex; align-items: center; gap: 5px; flex: none; }
@@ -654,7 +654,7 @@ body.mobile .home-meta-sync .sync-dot { margin-right: 5px; transform: none; }
 .hint-tag { font-size: 9.5px; font-family: var(--mono); color: var(--muted); background: var(--surface-muted); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
 .hint-item p { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 
-/* Muscle fatigue body map & scientific charts (from ogd-pages) */
+/* Muscle fatigue body map & scientific charts (from swyre-pages) */
 .muscle-layout { display: grid; grid-template-columns: minmax(320px, 1.15fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
 body.mobile .muscle-layout { grid-template-columns: 1fr; gap: 12px; }
 .bodymap-box { display: grid; gap: 8px; }
@@ -737,7 +737,7 @@ body.mobile .chart-host { height: 168px; }
 .tokens-page .card { padding: 14px 16px; gap: 9px; }
 .tokens-page .token-swatch i { height: 34px; }
 
-/* Previous ogd-pages chart axis & overlay styles */
+/* Previous swyre-pages chart axis & overlay styles */
 .bento-chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
 .bento-chart-svg .b-grid { stroke: var(--surface-muted); stroke-width: 1; }
 .bento-chart-svg .b-axis { fill: var(--muted); font-size: 9.5px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -764,7 +764,7 @@ body.mobile .chart-host { height: 168px; }
 body.mobile .readiness-simple .ring { width: 72px; height: 72px; }
 body.mobile .readiness-simple .ring-val b { font-size: 21px; }
 
-/* Sport icon badges under pulse charts (matching ogd-pages) */
+/* Sport icon badges under pulse charts (matching swyre-pages) */
 .bento-hr-sports { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .bento-hr-sport-item { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; font-weight: 550; white-space: nowrap; }
 .bento-hr-sport { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--r-xs); flex: none; }
@@ -926,7 +926,7 @@ body.mobile:not(.landscape-844) .gauge-grid { grid-template-columns: repeat(2, m
 .gauge-card b.g-lbl { display: block; font-size: 12px; font-weight: 650; color: var(--fg); line-height: 1.2; }
 .gauge-card small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
 
-/* ---- Catalog pages (v2 native, no legacy ogd-design.css) ---- */
+/* ---- Catalog pages (v2 native, no legacy swyre-design.css) ---- */
 .cat-page { padding: 26px 34px 34px; display: grid; gap: 16px; }
 .cat-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .cat-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

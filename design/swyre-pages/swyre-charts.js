@@ -3,7 +3,7 @@
 const __cssVarCache = new Map();
 function cssColor(name){let v=__cssVarCache.get(name);if(v===undefined){v=getComputedStyle(document.documentElement).getPropertyValue(name).trim();__cssVarCache.set(name,v)}return v}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const state={user:null,period:'all',daily:[],heatDaily:[],workouts:[],allWorkouts:null,heatWorkouts:[],selectedDate:null,view:'dashboard',activeWorkout:null,workoutMetricKey:'steps',authMode:'login',invite:null,hm:'steps',woPeriod:'year',woSports:[],woSystems:[],woDay:null,woFiltersOpen:false,woSportMenuOpen:false,woSportQuery:'',woPeriodMenuOpen:false,woHeatScrollRight:true,xiaomi:null,xiaomiPoll:null,importOpen:null,dayHr:[],dayHrDate:null,imports:[],importsHidden:(()=>{try{return localStorage.getItem('ogd_imports_dismissed')==='1'}catch{return false}})(),importsPoll:null,importWatched:new Set()};
+const state={user:null,period:'all',daily:[],heatDaily:[],workouts:[],allWorkouts:null,heatWorkouts:[],selectedDate:null,view:'dashboard',activeWorkout:null,workoutMetricKey:'steps',authMode:'login',invite:null,hm:'steps',woPeriod:'year',woSports:[],woSystems:[],woDay:null,woFiltersOpen:false,woSportMenuOpen:false,woSportQuery:'',woPeriodMenuOpen:false,woHeatScrollRight:true,xiaomi:null,xiaomiPoll:null,importOpen:null,dayHr:[],dayHrDate:null,imports:[],importsHidden:(()=>{try{return localStorage.getItem('swyre_imports_dismissed')==='1'}catch{return false}})(),importsPoll:null,importWatched:new Set()};
 const userTz=()=>state.user?.timezone||'Europe/Moscow';
 const colors={blue:cssColor('--pink'),green:cssColor('--cyan'),amber:cssColor('--amber'),purple:cssColor('--purple'),red:cssColor('--red'),cyan:cssColor('--cyan'),muted:cssColor('--muted'),border:cssColor('--border')};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -399,7 +399,7 @@ function selectDashboardDate(date){
   const rows=state.heatDaily.length?state.heatDaily:state.daily;
   if(!rows.some(r=>r.date===date))return;
   state.selectedDate=date;
-  if(document.body.dataset.ogdView==='dashboard')renderDailyDashboard();
+  if(document.body.dataset.swyreView==='dashboard')renderDailyDashboard();
 }
 function renderDailyDashboard(){
   const rows=state.heatDaily.length?state.heatDaily:state.daily;
@@ -781,8 +781,8 @@ function bindChartPointer(canvas,handlePoint,onSelect,onLeave){
     if(onSelect)onSelect(e.clientX,e.clientY);
   };
 }
-if(!window.__ogdGuideListeners){
-  window.__ogdGuideListeners=true;
+if(!window.__swyreGuideListeners){
+  window.__swyreGuideListeners=true;
   document.addEventListener('pointerdown',e=>{
     if(activeChartCanvas&&!activeChartCanvas.contains(e.target))clearActiveChart(activeChartCanvas);
   },{passive:true});
@@ -2841,7 +2841,7 @@ function setImportSection(open){const body=$('#importSectionBody'),toggle=$('#im
     woFiltersOpen: true,
   });
 
-  window.OGD_DATA = { daily, allWorkouts, gymWorkout, swimWorkout, snowWorkout, dayHr };
+  window.SWYRE_DATA = { daily, allWorkouts, gymWorkout, swimWorkout, snowWorkout, dayHr };
 
   const SETTINGS_CATS={
     integrations:['Интеграции','Mi Fitness, Open Gym и импорт архива','M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1'],
@@ -2867,7 +2867,7 @@ function setImportSection(open){const body=$('#importSectionBody'),toggle=$('#im
   document.addEventListener('click',e=>{const cat=e.target.closest('[data-settings-cat]');if(cat){setSettingsCategory(cat.dataset.settingsCat);return}if(e.target.closest('#settingsBack'))setSettingsCategory(null)});
 
   const renderCurrentView = () => {
-    const view = document.body.dataset.ogdView;
+    const view = document.body.dataset.swyreView;
     if (view === 'dashboard') {
       renderDailyDashboard();
       renderBentoHr(dayHr, state.selectedDate);
@@ -2924,8 +2924,8 @@ function setImportSection(open){const body=$('#importSectionBody'),toggle=$('#im
           { username: 'marina_swim', is_me: false, workouts: 21, common_workout_days: 8, last_30_days: { steps: 312400, calories: 17900, heart_rate: 64, sleep_minutes: 475 } },
         ]
       });
-    } else if (view === 'catalog' && typeof window.OGD_RENDER_CATALOG === 'function') {
-      window.OGD_RENDER_CATALOG();
+    } else if (view === 'catalog' && typeof window.SWYRE_RENDER_CATALOG === 'function') {
+      window.SWYRE_RENDER_CATALOG();
     }
   };
 
@@ -2945,7 +2945,7 @@ function setImportSection(open){const body=$('#importSectionBody'),toggle=$('#im
     $('#dayPrev')?.addEventListener('click',()=>{const rows=(state.heatDaily.length?state.heatDaily:state.daily).map(r=>r.date).sort();const i=rows.indexOf(state.selectedDate);if(i>0)selectDashboardDate(rows[i-1])});
     $('#dayNext')?.addEventListener('click',()=>{const rows=(state.heatDaily.length?state.heatDaily:state.daily).map(r=>r.date).sort();const i=rows.indexOf(state.selectedDate);if(i>=0&&i<rows.length-1)selectDashboardDate(rows[i+1])});
     $('#dayPicker')?.addEventListener('change',e=>selectDashboardDate(e.target.value));
-    if (typeof ResizeObserver === 'function' && document.body.dataset.ogdView === 'workouts') {
+    if (typeof ResizeObserver === 'function' && document.body.dataset.swyreView === 'workouts') {
       const host = document.getElementById('woHeatPanel');
       let lastW = host ? host.clientWidth : 0;
       if (host) {
