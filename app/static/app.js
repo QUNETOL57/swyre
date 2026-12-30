@@ -737,7 +737,7 @@ function renderBentoSleep(day,weekDates,byDay,goals,rec){
   if(badge)badge.className='badge good dot';
   const sleep=Number(day.sleep_min),deep=Number(day.sleep_deep)||0,rem=Number(day.sleep_rem)||0,light=Math.max(0,sleep-deep-rem),total=deep+rem+light||1;
   const sleepNorm=effectiveSleepNorm(goals,rec);
-  if(badge){badge.textContent=bentoHours(sleep);badge.className='badge good dot'}
+  if(badge){badge.textContent=fmtMin(sleep);badge.className='badge good dot'}
   if(stages)stages.innerHTML=deep+rem>0?[deep,rem,light].map((m,i)=>`<span style="width:${(m/total*100).toFixed(2)}%;background:${['var(--b-deep)','var(--purple)','var(--b-light-bar)'][i]}"></span>`).join(''):`<span style="width:100%;background:var(--b-sleep)"></span>`;
   if(legend)legend.innerHTML=deep+rem>0?[['Глубокий',deep,'var(--b-deep)'],['REM',rem,'var(--purple)'],['Лёгкий',light,'var(--b-light-bar)']].map(([n,m,c])=>`<span><i style="background:${c}"></i>${n} ${fmtMin(m)}</span>`).join(''):`<span><i style="background:var(--b-sleep)"></i>Сон ${fmtMin(sleep)}</span>`;
   setText('bentoBedtime',fmtClock(day.sleep_bedtime));
@@ -1658,7 +1658,7 @@ async function renderStatsDay(load=true){
       if($('#sdSleepWeek'))$('#sdSleepWeek').innerHTML='';if($('#sdSleepWeekLabels'))$('#sdSleepWeekLabels').innerHTML='';
     }else{
       const sleep=Number(day.sleep_min),deep=Number(day.sleep_deep)||0,rem=Number(day.sleep_rem)||0,light=Math.max(0,sleep-deep-rem),total=deep+rem+light||1;
-      if(badge){badge.textContent=bentoHours(sleep);badge.className='badge good dot'}
+      if(badge){badge.textContent=fmtMin(sleep);badge.className='badge good dot'}
       if(stages)stages.innerHTML=deep+rem>0?[deep,rem,light].map((m,i)=>`<span style="width:${(m/total*100).toFixed(2)}%;background:${['var(--b-deep)','var(--purple)','var(--b-light-bar)'][i]}"></span>`).join(''):`<span style="width:100%;background:var(--b-sleep)"></span>`;
       if(legend)legend.innerHTML=deep+rem>0?[['Глубокий',deep,'var(--b-deep)'],['REM',rem,'var(--purple)'],['Лёгкий',light,'var(--b-light-bar)']].map(([n,m,c])=>`<span><i style="background:${c}"></i>${n} ${fmtMin(m)}</span>`).join(''):`<span><i style="background:var(--b-sleep)"></i>Сон ${fmtMin(sleep)}</span>`;
       setText('sdBedtime',fmtClock(day.sleep_bedtime));
